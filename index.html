@@ -11,7 +11,7 @@ function imgFb(el, fn) {
   var st = parseInt(el.getAttribute("data-fb") || "0", 10);
   if (st === 0) {
     el.setAttribute("data-fb", "1");
-    el.src = "https://gcore.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/" + fn;
+    el.src = "https://gcore.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/" + fn;
   } else if (st === 1) {
     el.setAttribute("data-fb", "2");
     el.src = "imgs/" + fn;
@@ -749,39 +749,38 @@ function imgFb(el, fn) {
   }
   .btn-copy-tb {
     flex: 0 0 auto;
-    border: none;
-    background: var(--orange);
+    border: 1px solid #cbd5e1;
+    background: #1e293b;
     color: #fff;
     font-size: 12px;
     font-weight: 700;
-    padding: 8px 11px;
+    padding: 8px 10px;
     border-radius: 8px;
     cursor: pointer;
     white-space: nowrap;
   }
   .btn-copy-tb.btn-copy-tb2 {
-    background: #1e293b;
+    background: #334155;
   }
   .btn-copy-tb.copied {
     background: var(--t0-fg);
+    border-color: var(--t0-fg);
   }
   .btn-open-tb {
-    display: none;
-    flex: 0 0 auto;
-    border: 1.5px solid var(--orange);
-    background: #fff7ed;
-    color: var(--orange);
-    font-size: 12px;
-    font-weight: 800;
-    padding: 7.5px 9px;
-    border-radius: 8px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  html.is-mob:not(.in-wx) .btn-open-tb {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex: 0 0 auto;
+    text-decoration: none;
+    border: none;
+    background: var(--orange);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
   }
 
   /* Dynamic Pure-CSS :checked Tier & Panel Rules */
@@ -1153,18 +1152,24 @@ function imgFb(el, fn) {
     color: var(--t0-fg);
   }
   .z-btn-copy {
-    flex: 1.45;
+    flex: 0.9;
     border: none;
-    background: var(--orange);
+    background: #1e293b;
     color: #fff;
     font-size: 12.5px;
     font-weight: 700;
-    padding: 10px 10px;
+    padding: 10px 8px;
     border-radius: 9px;
     cursor: pointer;
     white-space: nowrap;
   }
   .z-btn-copy.copied { background: var(--t0-fg); }
+  .z-actions .btn-open-tb {
+    flex: 1.25;
+    font-size: 12.5px;
+    padding: 10px 10px;
+    border-radius: 9px;
+  }
 
   .modal-box {
     background: #fff;
@@ -1281,6 +1286,7 @@ function imgFb(el, fn) {
     .sp-k { flex: 0 0 25px; }
     .sv-pill { font-size: 10px; padding: 0.5px 4px; }
     .q-inp { font-size: 11px; padding: 6.5px 7px; }
+    .btn-open-tb { font-size: 11.5px; padding: 7.5px 9px; }
     .btn-copy-tb { font-size: 11.5px; padding: 7.5px 9px; }
 
     .ess-grid { grid-template-columns: minmax(0, 1fr); gap: 6px; }
@@ -1295,7 +1301,7 @@ function imgFb(el, fn) {
   </div>
 </noscript>
 <div class="wx-runtime-tip" id="wx-local-tip">
-  💡 如需跳转手淘 App，可点右上角 <strong>「··· → 在默认浏览器中打开」</strong>
+  💡 微信限制网页直接拉起淘宝 App：点右上角 <strong>「··· → 在默认浏览器打开」</strong> 即可每款一键直跳手淘 App
 </div>
 
 <div class="top-bar">
@@ -1384,7 +1390,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-0-0">
                 <label for="zm-0-0" class="p-img-inner" onclick="onImgTap(event, 0, 0)" title="点击查看高清大图">
                   
-                  <img id="img-c0-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c00_t0.webp" decoding="async" onerror="imgFb(this,\'c00_t0.webp\')" alt="迪卡侬 BL500拉链">
+                  <img id="img-c0-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c00_t0.webp" decoding="async" onerror="imgFb(this,\'c00_t0.webp\')" alt="迪卡侬 BL500拉链">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">迪卡侬 BL500 女款半拉链滑雪保暖套装 · ¥159（再点关闭）</span>
                 </label>
@@ -1402,7 +1408,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-0-1">
                 <label for="zm-0-1" class="p-img-inner" onclick="onImgTap(event, 0, 1)" title="点击查看高清大图">
                   
-                  <img id="img-c0-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c00_t1.webp" decoding="async" onerror="imgFb(this,\'c00_t1.webp\')" alt="伯希和美利奴拉链">
+                  <img id="img-c0-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c00_t1.webp" decoding="async" onerror="imgFb(this,\'c00_t1.webp\')" alt="伯希和美利奴拉链">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">伯希和 女款美利奴羊毛半拉链肌底套装 · ¥369（再点关闭）</span>
                 </label>
@@ -1420,7 +1426,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-0-2">
                 <label for="zm-0-2" class="p-img-inner" onclick="onImgTap(event, 0, 2)" title="点击查看高清大图">
                   
-                  <img id="img-c0-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c00_t2.webp" decoding="async" onerror="imgFb(this,\'c00_t2.webp\')" alt="Smartwool 半拉链">
+                  <img id="img-c0-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c00_t2.webp" decoding="async" onerror="imgFb(this,\'c00_t2.webp\')" alt="Smartwool 半拉链">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">Smartwool 250 1/4 半拉链纯羊毛肌底套 · ¥920（再点关闭）</span>
                 </label>
@@ -1449,9 +1455,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://detail.tmall.com/item.htm?id=682165516746 【迪卡侬 BL500 女款半拉链滑雪保暖套装】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 0, 0, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(0, 0, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="https://detail.tmall.com/item.htm?id=682165516746" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://detail.tmall.com/item.htm?id=682165516746" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 0, 0, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 0, 0, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -1470,9 +1476,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://detail.tmall.com/item.htm?id=1080361961582 【伯希和 女款美利奴羊毛半拉链肌底套装】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 0, 1, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(0, 1, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="https://detail.tmall.com/item.htm?id=1080361961582" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://detail.tmall.com/item.htm?id=1080361961582" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 0, 1, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 0, 1, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -1491,9 +1497,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://s.m.taobao.com/h5?q=Smartwool%20250%201/4%20%E5%8D%8A%E6%8B%89%E9%93%BE%20%E7%BE%8E%E5%88%A9%E5%A5%B4%E7%BE%8A%E6%AF%9B%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E7%8E%B0%E8%B4%A7 【Smartwool 250 1/4 半拉链 美利奴羊毛 女 海淘 现货】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 0, 2, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(0, 2, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="Smartwool 250 1/4 半拉链 美利奴羊毛 女 海淘 现货" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=Smartwool%20250%201/4%20%E5%8D%8A%E6%8B%89%E9%93%BE%20%E7%BE%8E%E5%88%A9%E5%A5%B4%E7%BE%8A%E6%AF%9B%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E7%8E%B0%E8%B4%A7" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 0, 2, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 0, 2, 1)">📋 复制</button>
               </div>
               </div>
             </div></div>
@@ -1523,7 +1529,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-1-0">
                 <label for="zm-1-0" class="p-img-inner" onclick="onImgTap(event, 1, 0)" title="点击查看高清大图">
                   
-                  <img id="img-c1-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c01_t0.webp" decoding="async" onerror="imgFb(this,\'c01_t0.webp\')" alt="迪卡侬 MH500抓绒">
+                  <img id="img-c1-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c01_t0.webp" decoding="async" onerror="imgFb(this,\'c01_t0.webp\')" alt="迪卡侬 MH500抓绒">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">迪卡侬 MH500 女款象牙白修身抓绒衣 · ¥149（再点关闭）</span>
                 </label>
@@ -1541,7 +1547,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-1-1">
                 <label for="zm-1-1" class="p-img-inner" onclick="onImgTap(event, 1, 1)" title="点击查看高清大图">
                   
-                  <img id="img-c1-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c01_t1.webp" decoding="async" onerror="imgFb(this,\'c01_t1.webp\')" alt="伯希和 P棉/暖盾">
+                  <img id="img-c1-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c01_t1.webp" decoding="async" onerror="imgFb(this,\'c01_t1.webp\')" alt="伯希和 P棉/暖盾">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">伯希和 金标 P棉棉服（或暖盾抓绒） · ¥399（再点关闭）</span>
                 </label>
@@ -1559,7 +1565,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-1-2">
                 <label for="zm-1-2" class="p-img-inner" onclick="onImgTap(event, 1, 2)" title="点击查看高清大图">
                   
-                  <img id="img-c1-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c01_t2.webp" decoding="async" onerror="imgFb(this,\'c01_t2.webp\')" alt="Patagonia / 鸟棉服">
+                  <img id="img-c1-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c01_t2.webp" decoding="async" onerror="imgFb(this,\'c01_t2.webp\')" alt="Patagonia / 鸟棉服">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">Patagonia Nano Puff 轻量 P棉棉服 · ¥1,080（再点关闭）</span>
                 </label>
@@ -1588,9 +1594,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · 迪卡侬旗舰店 MH500 抓绒衣 女 白色 立领】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 1, 0, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(1, 0, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="迪卡侬旗舰店 MH500 抓绒衣 女 白色 立领" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20MH500%20%E6%8A%93%E7%BB%92%E8%A1%A3%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E7%AB%8B%E9%A2%86" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 1, 0, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 1, 0, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -1609,9 +1615,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=71631230 【伯希和官方旗舰店 · 伯希和 金标 P棉 棉服 暖盾 女 白色】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 1, 1, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(1, 1, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="伯希和 金标 P棉 棉服 暖盾 女 白色" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E4%BC%AF%E5%B8%8C%E5%92%8C%20%E9%87%91%E6%A0%87%20P%E6%A3%89%20%E6%A3%89%E6%9C%8D%20%E6%9A%96%E7%9B%BE%20%E5%A5%B3%20%E7%99%BD%E8%89%B2" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 1, 1, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 1, 1, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -1630,9 +1636,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://s.m.taobao.com/h5?q=Patagonia%20Nano%20Puff%20P%E6%A3%89%20%E6%A3%89%E6%9C%8D%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E7%8E%B0%E8%B4%A7 【Patagonia Nano Puff P棉 棉服 女 海淘 现货】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 1, 2, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(1, 2, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="Patagonia Nano Puff P棉 棉服 女 海淘 现货" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=Patagonia%20Nano%20Puff%20P%E6%A3%89%20%E6%A3%89%E6%9C%8D%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E7%8E%B0%E8%B4%A7" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 1, 2, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 1, 2, 1)">📋 复制</button>
               </div>
               </div>
             </div></div>
@@ -1662,7 +1668,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-2-0">
                 <label for="zm-2-0" class="p-img-inner" onclick="onImgTap(event, 2, 0)" title="点击查看高清大图">
                   
-                  <img id="img-c2-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c02_t0.webp" decoding="async" onerror="imgFb(this,\'c02_t0.webp\')" alt="迪卡侬 SNB500套">
+                  <img id="img-c2-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c02_t0.webp" decoding="async" onerror="imgFb(this,\'c02_t0.webp\')" alt="迪卡侬 SNB500套">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">迪卡侬 SNB500 女款冰川白滑雪服套装 · ¥799（再点关闭）</span>
                 </label>
@@ -1680,7 +1686,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-2-1">
                 <label for="zm-2-1" class="p-img-inner" onclick="onImgTap(event, 2, 1)" title="点击查看高清大图">
                   
-                  <img id="img-c2-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c02_t1.webp" decoding="async" onerror="imgFb(this,\'c02_t1.webp\')" alt="伯希和 3L 雪服套">
+                  <img id="img-c2-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c02_t1.webp" decoding="async" onerror="imgFb(this,\'c02_t1.webp\')" alt="伯希和 3L 雪服套">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">伯希和 女款 3L 冰川白微喇背带滑雪服 · ¥1,099（再点关闭）</span>
                 </label>
@@ -1698,7 +1704,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-2-2">
                 <label for="zm-2-2" class="p-img-inner" onclick="onImgTap(event, 2, 2)" title="点击查看高清大图">
                   
-                  <img id="img-c2-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c02_t2.webp" decoding="async" onerror="imgFb(this,\'c02_t2.webp\')" alt="凯乐石 + Burton">
+                  <img id="img-c2-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c02_t2.webp" decoding="async" onerror="imgFb(this,\'c02_t2.webp\')" alt="凯乐石 + Burton">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">凯乐石 MONT X 硬壳 + Burton 微喇雪裤 · ¥3,030（再点关闭）</span>
                 </label>
@@ -1727,9 +1733,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · 迪卡侬旗舰店 滑雪服 女 白色 背带裤】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 2, 0, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(2, 0, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="迪卡侬旗舰店 滑雪服 女 白色 背带裤" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20%E6%BB%91%E9%9B%AA%E6%9C%8D%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E8%83%8C%E5%B8%A6%E8%A3%A4" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 2, 0, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 2, 0, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -1748,9 +1754,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=71631230 【伯希和官方旗舰店 · 伯希和官方旗舰店 3L 滑雪服套装 女 白色 微喇】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 2, 1, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(2, 1, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="伯希和官方旗舰店 3L 滑雪服套装 女 白色 微喇" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E4%BC%AF%E5%B8%8C%E5%92%8C%E5%AE%98%E6%96%B9%E6%97%97%E8%88%B0%E5%BA%97%203L%20%E6%BB%91%E9%9B%AA%E6%9C%8D%E5%A5%97%E8%A3%85%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E5%BE%AE%E5%96%87" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 2, 1, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 2, 1, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -1769,14 +1775,14 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=63341844 【凯乐石官方旗舰店 · 凯乐石 MONT X 女 象牙白 GORE-TEX】" onclick="this.select()" aria-label="上装店铺直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 2, 2, 1)">📋 凯乐石链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(2, 2, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="凯乐石 MONT X 女 象牙白 GORE-TEX" onclick="this.select()" aria-label="凯乐石商品词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E5%87%AF%E4%B9%90%E7%9F%B3%20MONT%20X%20%E5%A5%B3%20%E8%B1%A1%E7%89%99%E7%99%BD%20GORE-TEX" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 2, 2, 1)">🚀 跳凯乐石</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 2, 2, 1)">📋 复制</button>
               </div>
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=34842206 【冷山雪具专营 · Burton Avalon Gloria 背带滑雪裤 女 黑色 现货】" onclick="this.select()" aria-label="下装店铺直达链">
-                <button type="button" class="btn-copy-tb btn-copy-tb2" onclick="copyTaobaoQuery(this, 2, 2, 2)">📋 Burton链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(2, 2, 2)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="Burton Avalon Gloria 背带滑雪裤 女 黑色 现货" onclick="this.select()" aria-label="Burton商品词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=Burton%20Avalon%20Gloria%20%E8%83%8C%E5%B8%A6%E6%BB%91%E9%9B%AA%E8%A3%A4%20%E5%A5%B3%20%E9%BB%91%E8%89%B2%20%E7%8E%B0%E8%B4%A7" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 2, 2, 2)">🚀 跳Burton</a>
+                <button type="button" class="btn-copy-tb btn-copy-tb2" onclick="copyTaobaoQuery(this, 2, 2, 2)">📋 复制</button>
               </div>
               </div>
             </div></div>
@@ -1806,7 +1812,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-3-0">
                 <label for="zm-3-0" class="p-img-inner" onclick="onImgTap(event, 3, 0)" title="点击查看高清大图">
                   
-                  <img id="img-c3-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c03_t0.webp" decoding="async" onerror="imgFb(this,\'c03_t0.webp\')" alt="迪卡侬奶白羽绒">
+                  <img id="img-c3-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c03_t0.webp" decoding="async" onerror="imgFb(this,\'c03_t0.webp\')" alt="迪卡侬奶白羽绒">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">迪卡侬 MT100 女款象牙白高蓬连帽羽绒 · ¥499（再点关闭）</span>
                 </label>
@@ -1824,7 +1830,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-3-1">
                 <label for="zm-3-1" class="p-img-inner" onclick="onImgTap(event, 3, 1)" title="点击查看高清大图">
                   
-                  <img id="img-c3-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c03_t1.webp" decoding="async" onerror="imgFb(this,\'c03_t1.webp\')" alt="伯希和冰川白鹅绒">
+                  <img id="img-c3-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c03_t1.webp" decoding="async" onerror="imgFb(this,\'c03_t1.webp\')" alt="伯希和冰川白鹅绒">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">伯希和 白鹿同款冰川白 700+ 鹅绒泡芙服 · ¥899（再点关闭）</span>
                 </label>
@@ -1842,7 +1848,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-3-2">
                 <label for="zm-3-2" class="p-img-inner" onclick="onImgTap(event, 3, 2)" title="点击查看高清大图">
                   
-                  <img id="img-c3-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c03_t2.webp" decoding="async" onerror="imgFb(this,\'c03_t2.webp\')" alt="lululemon 泡芙">
+                  <img id="img-c3-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c03_t2.webp" decoding="async" onerror="imgFb(this,\'c03_t2.webp\')" alt="lululemon 泡芙">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">lululemon Wunder Puff 短款鹅绒泡芙服 · ¥1,680（再点关闭）</span>
                 </label>
@@ -1871,9 +1877,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · 迪卡侬旗舰店 MT100 羽绒服 女 白色 连帽】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 3, 0, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(3, 0, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="迪卡侬旗舰店 MT100 羽绒服 女 白色 连帽" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20MT100%20%E7%BE%BD%E7%BB%92%E6%9C%8D%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E8%BF%9E%E5%B8%BD" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 3, 0, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 3, 0, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -1892,9 +1898,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=71631230 【伯希和官方旗舰店 · 伯希和 鹅绒 羽绒服 女 白色 泡芙 白鹿】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 3, 1, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(3, 1, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="伯希和 鹅绒 羽绒服 女 白色 泡芙 白鹿" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E4%BC%AF%E5%B8%8C%E5%92%8C%20%E9%B9%85%E7%BB%92%20%E7%BE%BD%E7%BB%92%E6%9C%8D%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E6%B3%A1%E8%8A%99%20%E7%99%BD%E9%B9%BF" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 3, 1, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 3, 1, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -1913,9 +1919,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://lululemon.m.tmall.com 【lululemon官方旗舰店 · lululemon Wunder Puff 短款 羽绒服 骨白 现货】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 3, 2, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(3, 2, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="lululemon Wunder Puff 短款 羽绒服 骨白 现货" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=lululemon%20Wunder%20Puff%20%E7%9F%AD%E6%AC%BE%20%E7%BE%BD%E7%BB%92%E6%9C%8D%20%E9%AA%A8%E7%99%BD%20%E7%8E%B0%E8%B4%A7" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 3, 2, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 3, 2, 1)">📋 复制</button>
               </div>
               </div>
             </div></div>
@@ -1945,7 +1951,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-4-0">
                 <label for="zm-4-0" class="p-img-inner" onclick="onImgTap(event, 4, 0)" title="点击查看高清大图">
                   
-                  <img id="img-c4-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c04_t0.webp" decoding="async" onerror="imgFb(this,\'c04_t0.webp\')" alt="迪卡侬 SH500裤">
+                  <img id="img-c4-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c04_t0.webp" decoding="async" onerror="imgFb(this,\'c04_t0.webp\')" alt="迪卡侬 SH500裤">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">迪卡侬 SH500 女款高腰防风加绒软壳裤 · ¥229（再点关闭）</span>
                 </label>
@@ -1963,7 +1969,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-4-1">
                 <label for="zm-4-1" class="p-img-inner" onclick="onImgTap(event, 4, 1)" title="点击查看高清大图">
                   
-                  <img id="img-c4-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c04_t1.webp" decoding="async" onerror="imgFb(this,\'c04_t1.webp\')" alt="伯希和软壳微喇裤">
+                  <img id="img-c4-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c04_t1.webp" decoding="async" onerror="imgFb(this,\'c04_t1.webp\')" alt="伯希和软壳微喇裤">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">伯希和 女款高腰防风加绒软壳微喇长裤 · ¥259（再点关闭）</span>
                 </label>
@@ -1981,7 +1987,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-4-2">
                 <label for="zm-4-2" class="p-img-inner" onclick="onImgTap(event, 4, 2)" title="点击查看高清大图">
                   
-                  <img id="img-c4-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c04_t2.webp" decoding="async" onerror="imgFb(this,\'c04_t2.webp\')" alt="lululemon Groove">
+                  <img id="img-c4-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c04_t2.webp" decoding="async" onerror="imgFb(this,\'c04_t2.webp\')" alt="lululemon Groove">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">lululemon Groove 亚洲版高腰微喇长裤 · ¥680（再点关闭）</span>
                 </label>
@@ -2010,9 +2016,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · 迪卡侬旗舰店 SH500 软壳裤 防风 女】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 4, 0, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(4, 0, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="迪卡侬旗舰店 SH500 软壳裤 防风 女" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20SH500%20%E8%BD%AF%E5%A3%B3%E8%A3%A4%20%E9%98%B2%E9%A3%8E%20%E5%A5%B3" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 4, 0, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 4, 0, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -2031,9 +2037,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=71631230 【伯希和官方旗舰店 · 伯希和官方旗舰店 软壳 微喇裤 女 防风 高腰】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 4, 1, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(4, 1, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="伯希和官方旗舰店 软壳 微喇裤 女 防风 高腰" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E4%BC%AF%E5%B8%8C%E5%92%8C%E5%AE%98%E6%96%B9%E6%97%97%E8%88%B0%E5%BA%97%20%E8%BD%AF%E5%A3%B3%20%E5%BE%AE%E5%96%87%E8%A3%A4%20%E5%A5%B3%20%E9%98%B2%E9%A3%8E%20%E9%AB%98%E8%85%B0" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 4, 1, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 4, 1, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -2052,9 +2058,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://lululemon.m.tmall.com 【lululemon官方旗舰店 · lululemon Groove 高腰 微喇裤 女 亚洲版 现货】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 4, 2, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(4, 2, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="lululemon Groove 高腰 微喇裤 女 亚洲版 现货" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=lululemon%20Groove%20%E9%AB%98%E8%85%B0%20%E5%BE%AE%E5%96%87%E8%A3%A4%20%E5%A5%B3%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E7%8E%B0%E8%B4%A7" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 4, 2, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 4, 2, 1)">📋 复制</button>
               </div>
               </div>
             </div></div>
@@ -2084,7 +2090,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-5-0">
                 <label for="zm-5-0" class="p-img-inner" onclick="onImgTap(event, 5, 0)" title="点击查看高清大图">
                   
-                  <img id="img-c5-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c06_t0.webp" decoding="async" onerror="imgFb(this,\'c06_t0.webp\')" alt="迪卡侬羊毛袜×2">
+                  <img id="img-c5-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c06_t0.webp" decoding="async" onerror="imgFb(this,\'c06_t0.webp\')" alt="迪卡侬羊毛袜×2">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">迪卡侬 WEDZE 500 羊毛高筒滑雪袜 2 双 · ¥120（再点关闭）</span>
                 </label>
@@ -2102,7 +2108,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-5-1">
                 <label for="zm-5-1" class="p-img-inner" onclick="onImgTap(event, 5, 1)" title="点击查看高清大图">
                   
-                  <img id="img-c5-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c06_t1.webp" decoding="async" onerror="imgFb(this,\'c06_t1.webp\')" alt="伯希和羊毛袜×2">
+                  <img id="img-c5-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c06_t1.webp" decoding="async" onerror="imgFb(this,\'c06_t1.webp\')" alt="伯希和羊毛袜×2">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">伯希和 / UTO 高比例美利奴滑雪袜 2 双 · ¥138（再点关闭）</span>
                 </label>
@@ -2120,7 +2126,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-5-2">
                 <label for="zm-5-2" class="p-img-inner" onclick="onImgTap(event, 5, 2)" title="点击查看高清大图">
                   
-                  <img id="img-c5-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c06_t2.webp" decoding="async" onerror="imgFb(this,\'c06_t2.webp\')" alt="Smartwool 袜×2">
+                  <img id="img-c5-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c06_t2.webp" decoding="async" onerror="imgFb(this,\'c06_t2.webp\')" alt="Smartwool 袜×2">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">Smartwool Performance Ski 美利奴滑雪袜 2 双 · ¥268（再点关闭）</span>
                 </label>
@@ -2149,9 +2155,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · 迪卡侬旗舰店 羊毛 滑雪袜 女 35-38 白色】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 5, 0, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(5, 0, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="迪卡侬旗舰店 羊毛 滑雪袜 女 35-38 白色" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20%E7%BE%8A%E6%AF%9B%20%E6%BB%91%E9%9B%AA%E8%A2%9C%20%E5%A5%B3%2035-38%20%E7%99%BD%E8%89%B2" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 5, 0, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 5, 0, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -2170,9 +2176,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=71631230 【伯希和官方旗舰店 · 伯希和 UTO 美利奴羊毛 滑雪袜 女 白色】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 5, 1, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(5, 1, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="伯希和 UTO 美利奴羊毛 滑雪袜 女 白色" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E4%BC%AF%E5%B8%8C%E5%92%8C%20UTO%20%E7%BE%8E%E5%88%A9%E5%A5%B4%E7%BE%8A%E6%AF%9B%20%E6%BB%91%E9%9B%AA%E8%A2%9C%20%E5%A5%B3%20%E7%99%BD%E8%89%B2" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 5, 1, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 5, 1, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -2191,9 +2197,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://s.m.taobao.com/h5?q=Smartwool%20Performance%20Ski%20%E6%BB%91%E9%9B%AA%E8%A2%9C%20%E7%BE%8E%E5%88%A9%E5%A5%B4%E7%BE%8A%E6%AF%9B%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E6%AD%A3%E5%93%81 【Smartwool Performance Ski 滑雪袜 美利奴羊毛 女 海淘 正品】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 5, 2, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(5, 2, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="Smartwool Performance Ski 滑雪袜 美利奴羊毛 女 海淘 正品" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=Smartwool%20Performance%20Ski%20%E6%BB%91%E9%9B%AA%E8%A2%9C%20%E7%BE%8E%E5%88%A9%E5%A5%B4%E7%BE%8A%E6%AF%9B%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E6%AD%A3%E5%93%81" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 5, 2, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 5, 2, 1)">📋 复制</button>
               </div>
               </div>
             </div></div>
@@ -2238,7 +2244,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-6-0">
                 <label for="zm-6-0" class="p-img-inner" onclick="onImgTap(event, 6, 0)" title="点击查看高清大图">
                   <span class="p-style-tag">山系系带</span>
-                  <img id="img-c6-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/boot_0.webp" decoding="async" onerror="imgFb(this,\'boot_0.webp\')" alt="迪卡侬毛领系带靴">
+                  <img id="img-c6-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/boot_0.webp" decoding="async" onerror="imgFb(this,\'boot_0.webp\')" alt="迪卡侬毛领系带靴">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">迪卡侬 SH500 奶油燕麦毛领系带防水靴 · ¥349（再点关闭）</span>
                 </label>
@@ -2256,7 +2262,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-6-1">
                 <label for="zm-6-1" class="p-img-inner" onclick="onImgTap(event, 6, 1)" title="点击查看高清大图">
                   <span class="p-style-tag">奶茶雪饼靴</span>
-                  <img id="img-c6-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/boot_1.webp" decoding="async" onerror="imgFb(this,\'boot_1.webp\')" alt="斯凯奇奶茶雪饼靴">
+                  <img id="img-c6-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/boot_1.webp" decoding="async" onerror="imgFb(this,\'boot_1.webp\')" alt="斯凯奇奶茶雪饼靴">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">斯凯奇 燕麦奶茶轻弹厚底保暖雪饼面包靴 · ¥369（再点关闭）</span>
                 </label>
@@ -2274,7 +2280,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-6-2">
                 <label for="zm-6-2" class="p-img-inner" onclick="onImgTap(event, 6, 2)" title="点击查看高清大图">
                   <span class="p-style-tag">韩系甜妹</span>
-                  <img id="img-c6-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/boot_2.webp" decoding="async" onerror="imgFb(this,\'boot_2.webp\')" alt="Rockfish 甜妹毛靴">
+                  <img id="img-c6-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/boot_2.webp" decoding="async" onerror="imgFb(this,\'boot_2.webp\')" alt="Rockfish 甜妹毛靴">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">Rockfish 厚底翻毛系带毛毛雪地短靴 · ¥429（再点关闭）</span>
                 </label>
@@ -2292,7 +2298,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-6-3">
                 <label for="zm-6-3" class="p-img-inner" onclick="onImgTap(event, 6, 3)" title="点击查看高清大图">
                   <span class="p-style-tag">奶茶毛领靴</span>
-                  <img id="img-c6-t3" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/boot_3.webp" decoding="async" onerror="imgFb(this,\'boot_3.webp\')" alt="哥伦比亚奶茶系带">
+                  <img id="img-c6-t3" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/boot_3.webp" decoding="async" onerror="imgFb(this,\'boot_3.webp\')" alt="哥伦比亚奶茶系带">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">Columbia Moritza 燕麦奶茶毛领系带防水靴 · ¥689（再点关闭）</span>
                 </label>
@@ -2310,7 +2316,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-6-4">
                 <label for="zm-6-4" class="p-img-inner" onclick="onImgTap(event, 6, 4)" title="点击查看高清大图">
                   <span class="p-style-tag">奶茶山系</span>
-                  <img id="img-c6-t4" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/boot_4.webp" decoding="async" onerror="imgFb(this,\'boot_4.webp\')" alt="迈乐奶茶山系短靴">
+                  <img id="img-c6-t4" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/boot_4.webp" decoding="async" onerror="imgFb(this,\'boot_4.webp\')" alt="迈乐奶茶山系短靴">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">Merrell 迈乐 Moab Mid 燕麦奶茶止滑短靴 · ¥699（再点关闭）</span>
                 </label>
@@ -2328,7 +2334,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-6-5">
                 <label for="zm-6-5" class="p-img-inner" onclick="onImgTap(event, 6, 5)" title="点击查看高清大图">
                   <span class="p-style-tag">5cm真厚底</span>
-                  <img id="img-c6-t5" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/boot_5.webp" decoding="async" onerror="imgFb(this,\'boot_5.webp\')" alt="UGG 5cm真厚底">
+                  <img id="img-c6-t5" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/boot_5.webp" decoding="async" onerror="imgFb(this,\'boot_5.webp\')" alt="UGG 5cm真厚底">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">UGG Classic Ultra Mini Platform 厚底超短筒 · ¥799（再点关闭）</span>
                 </label>
@@ -2346,7 +2352,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-6-6">
                 <label for="zm-6-6" class="p-img-inner" onclick="onImgTap(event, 6, 6)" title="点击查看高清大图">
                   <span class="p-style-tag">奶茶波浪底</span>
-                  <img id="img-c6-t6" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/boot_6.webp" decoding="async" onerror="imgFb(this,\'boot_6.webp\')" alt="SOREL 奶茶波浪底">
+                  <img id="img-c6-t6" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/boot_6.webp" decoding="async" onerror="imgFb(this,\'boot_6.webp\')" alt="SOREL 奶茶波浪底">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">SOREL Kinetic Conquest 奶茶波浪底防水靴 · ¥1,080（再点关闭）</span>
                 </label>
@@ -2364,7 +2370,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-6-7">
                 <label for="zm-6-7" class="p-img-inner" onclick="onImgTap(event, 6, 7)" title="点击查看高清大图">
                   <span class="p-style-tag">奶油系带靴</span>
-                  <img id="img-c6-t7" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/boot_7.webp" decoding="async" onerror="imgFb(this,\'boot_7.webp\')" alt="SOREL 奶油绒领靴">
+                  <img id="img-c6-t7" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/boot_7.webp" decoding="async" onerror="imgFb(this,\'boot_7.webp\')" alt="SOREL 奶油绒领靴">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">SOREL Explorer III Joan 奶油绒领系带防水靴 · ¥980（再点关闭）</span>
                 </label>
@@ -2382,7 +2388,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-6-8">
                 <label for="zm-6-8" class="p-img-inner" onclick="onImgTap(event, 6, 8)" title="点击查看高清大图">
                   <span class="p-style-tag">奶茶黄金底</span>
-                  <img id="img-c6-t8" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/boot_8.webp" decoding="async" onerror="imgFb(this,\'boot_8.webp\')" alt="HOKA 奶茶黄金底">
+                  <img id="img-c6-t8" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/boot_8.webp" decoding="async" onerror="imgFb(this,\'boot_8.webp\')" alt="HOKA 奶茶黄金底">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">HOKA Kaha 2 Low GTX 燕麦奶茶防水徒步鞋 · ¥1,280（再点关闭）</span>
                 </label>
@@ -2411,9 +2417,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · 迪卡侬旗舰店 SH500 雪地靴 女 防水 米白 系带】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 6, 0, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(6, 0, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="迪卡侬旗舰店 SH500 雪地靴 女 防水 米白 系带" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20SH500%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E7%B1%B3%E7%99%BD%20%E7%B3%BB%E5%B8%A6" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 6, 0, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 6, 0, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -2432,9 +2438,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://s.m.taobao.com/h5?q=%E6%96%AF%E5%87%AF%E5%A5%87%20%E9%9B%AA%E9%A5%BC%E9%9D%B4%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E5%8E%9A%E5%BA%95%20%E5%A5%B6%E8%8C%B6%20%E7%B1%B3%E8%89%B2%20%E4%BF%9D%E6%9A%96 【斯凯奇 雪饼靴 雪地靴 女 厚底 奶茶 米色 保暖】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 6, 1, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(6, 1, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="斯凯奇 雪饼靴 雪地靴 女 厚底 奶茶 米色 保暖" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E6%96%AF%E5%87%AF%E5%A5%87%20%E9%9B%AA%E9%A5%BC%E9%9D%B4%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E5%8E%9A%E5%BA%95%20%E5%A5%B6%E8%8C%B6%20%E7%B1%B3%E8%89%B2%20%E4%BF%9D%E6%9A%96" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 6, 1, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 6, 1, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -2453,9 +2459,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://s.m.taobao.com/h5?q=Rockfish%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E5%8E%9A%E5%BA%95%20%E9%98%B2%E6%B3%BC%E6%B0%B4%20%E6%A0%97%E8%89%B2%20%E6%AF%9B%E6%AF%9B%20%E6%AD%A3%E5%93%81 【Rockfish 雪地靴 女 厚底 防泼水 栗色 毛毛 正品】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 6, 2, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(6, 2, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="Rockfish 雪地靴 女 厚底 防泼水 栗色 毛毛 正品" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=Rockfish%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E5%8E%9A%E5%BA%95%20%E9%98%B2%E6%B3%BC%E6%B0%B4%20%E6%A0%97%E8%89%B2%20%E6%AF%9B%E6%AF%9B%20%E6%AD%A3%E5%93%81" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 6, 2, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 6, 2, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -2474,9 +2480,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://columbia.m.tmall.com 【Columbia官方旗舰店 · Columbia哥伦比亚 Moritza 雪地靴 女 防水 米色 奶茶】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 6, 3, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(6, 3, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="Columbia哥伦比亚 Moritza 雪地靴 女 防水 米色 奶茶" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=Columbia%E5%93%A5%E4%BC%A6%E6%AF%94%E4%BA%9A%20Moritza%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E7%B1%B3%E8%89%B2%20%E5%A5%B6%E8%8C%B6" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 6, 3, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 6, 3, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -2495,9 +2501,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://merrell.m.tmall.com 【Merrell迈乐官方旗舰店 · Merrell迈乐 Moab Mid 防水 徒步鞋 雪地靴 女 沙色 奶茶】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 6, 4, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(6, 4, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="Merrell迈乐 Moab Mid 防水 徒步鞋 雪地靴 女 沙色 奶茶" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=Merrell%E8%BF%88%E4%B9%90%20Moab%20Mid%20%E9%98%B2%E6%B0%B4%20%E5%BE%92%E6%AD%A5%E9%9E%8B%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E6%B2%99%E8%89%B2%20%E5%A5%B6%E8%8C%B6" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 6, 4, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 6, 4, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -2516,9 +2522,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://ugg.m.tmall.com 【UGG官方旗舰店 · UGG Ultra Mini Platform 厚底 超短筒 雪地靴 女 栗色 正品】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 6, 5, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(6, 5, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="UGG Ultra Mini Platform 厚底 超短筒 雪地靴 女 栗色 正品" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=UGG%20Ultra%20Mini%20Platform%20%E5%8E%9A%E5%BA%95%20%E8%B6%85%E7%9F%AD%E7%AD%92%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E6%A0%97%E8%89%B2%20%E6%AD%A3%E5%93%81" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 6, 5, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 6, 5, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -2537,9 +2543,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://s.m.taobao.com/h5?q=SOREL%20Kinetic%20Impact%20Conquest%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E5%A5%B6%E8%8C%B6%20%E7%B1%B3%E8%89%B2%20%E6%B5%B7%E6%B7%98 【SOREL Kinetic Impact Conquest 雪地靴 女 防水 奶茶 米色 海淘】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 6, 6, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(6, 6, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="SOREL Kinetic Impact Conquest 雪地靴 女 防水 奶茶 米色 海淘" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=SOREL%20Kinetic%20Impact%20Conquest%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E5%A5%B6%E8%8C%B6%20%E7%B1%B3%E8%89%B2%20%E6%B5%B7%E6%B7%98" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 6, 6, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 6, 6, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -2558,9 +2564,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://s.m.taobao.com/h5?q=SOREL%20Explorer%20Joan%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E7%B3%BB%E5%B8%A6%20%E5%A5%B6%E6%B2%B9%E7%99%BD%20%E7%B1%B3%E8%89%B2%20%E6%B5%B7%E6%B7%98 【SOREL Explorer Joan 雪地靴 女 防水 系带 奶油白 米色 海淘】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 6, 7, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(6, 7, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="SOREL Explorer Joan 雪地靴 女 防水 系带 奶油白 米色 海淘" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=SOREL%20Explorer%20Joan%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E7%B3%BB%E5%B8%A6%20%E5%A5%B6%E6%B2%B9%E7%99%BD%20%E7%B1%B3%E8%89%B2%20%E6%B5%B7%E6%B7%98" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 6, 7, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 6, 7, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -2579,9 +2585,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://hokaoneone.m.tmall.com 【HOKA官方旗舰店 · HOKA Kaha 2 Low GTX 徒步鞋 女 燕麦 奶茶色 防水 正品】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 6, 8, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(6, 8, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="HOKA Kaha 2 Low GTX 徒步鞋 女 燕麦 奶茶色 防水 正品" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=HOKA%20Kaha%202%20Low%20GTX%20%E5%BE%92%E6%AD%A5%E9%9E%8B%20%E5%A5%B3%20%E7%87%95%E9%BA%A6%20%E5%A5%B6%E8%8C%B6%E8%89%B2%20%E9%98%B2%E6%B0%B4%20%E6%AD%A3%E5%93%81" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 6, 8, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 6, 8, 1)">📋 复制</button>
               </div>
               </div>
             </div></div></div>
@@ -2616,7 +2622,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-7-0">
                 <label for="zm-7-0" class="p-img-inner" onclick="onImgTap(event, 7, 0)" title="点击查看高清大图">
                   
-                  <img id="img-c7-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c07_t0.webp" decoding="async" onerror="imgFb(this,\'c07_t0.webp\')" alt="迪卡侬 PST500盔">
+                  <img id="img-c7-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c07_t0.webp" decoding="async" onerror="imgFb(this,\'c07_t0.webp\')" alt="迪卡侬 PST500盔">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">迪卡侬 PST 500 女款哑光奶白轻量头盔 · ¥249（再点关闭）</span>
                 </label>
@@ -2634,7 +2640,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-7-1">
                 <label for="zm-7-1" class="p-img-inner" onclick="onImgTap(event, 7, 1)" title="点击查看高清大图">
                   
-                  <img id="img-c7-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c07_t1.webp" decoding="async" onerror="imgFb(this,\'c07_t1.webp\')" alt="GIRO / Smith 女盔">
+                  <img id="img-c7-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c07_t1.webp" decoding="async" onerror="imgFb(this,\'c07_t1.webp\')" alt="GIRO / Smith 女盔">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">GIRO Avera / Smith 亚洲版女款哑光白头盔 · ¥850（再点关闭）</span>
                 </label>
@@ -2652,7 +2658,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-7-2">
                 <label for="zm-7-2" class="p-img-inner" onclick="onImgTap(event, 7, 2)" title="点击查看高清大图">
                   
-                  <img id="img-c7-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c07_t2.webp" decoding="async" onerror="imgFb(this,\'c07_t2.webp\')" alt="Anon WaveCel 盔">
+                  <img id="img-c7-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c07_t2.webp" decoding="async" onerror="imgFb(this,\'c07_t2.webp\')" alt="Anon WaveCel 盔">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">Anon WaveCel 亚洲版奶白磁吸扣头盔 · ¥1,480（再点关闭）</span>
                 </label>
@@ -2681,9 +2687,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · 迪卡侬旗舰店 PST 500 滑雪头盔 白色】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 7, 0, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(7, 0, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="迪卡侬旗舰店 PST 500 滑雪头盔 白色" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20PST%20500%20%E6%BB%91%E9%9B%AA%E5%A4%B4%E7%9B%94%20%E7%99%BD%E8%89%B2" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 7, 0, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 7, 0, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -2702,9 +2708,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=34842206 【冷山雪具专营 · GIRO Avera MIPS 滑雪头盔 女 亚洲版 白色 现货】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 7, 1, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(7, 1, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="GIRO Avera MIPS 滑雪头盔 女 亚洲版 白色 现货" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=GIRO%20Avera%20MIPS%20%E6%BB%91%E9%9B%AA%E5%A4%B4%E7%9B%94%20%E5%A5%B3%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E7%99%BD%E8%89%B2%20%E7%8E%B0%E8%B4%A7" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 7, 1, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 7, 1, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -2723,9 +2729,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=34842206 【冷山雪具专营 · Anon Logan WaveCel 亚洲版 滑雪头盔 白色 现货】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 7, 2, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(7, 2, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="Anon Logan WaveCel 亚洲版 滑雪头盔 白色 现货" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=Anon%20Logan%20WaveCel%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E6%BB%91%E9%9B%AA%E5%A4%B4%E7%9B%94%20%E7%99%BD%E8%89%B2%20%E7%8E%B0%E8%B4%A7" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 7, 2, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 7, 2, 1)">📋 复制</button>
               </div>
               </div>
             </div></div>
@@ -2755,7 +2761,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-8-0">
                 <label for="zm-8-0" class="p-img-inner" onclick="onImgTap(event, 8, 0)" title="点击查看高清大图">
                   
-                  <img id="img-c8-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c08_t0.webp" decoding="async" onerror="imgFb(this,\'c08_t0.webp\')" alt="迪卡侬 G500雪镜">
+                  <img id="img-c8-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c08_t0.webp" decoding="async" onerror="imgFb(this,\'c08_t0.webp\')" alt="迪卡侬 G500雪镜">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">迪卡侬 G500 亚洲版白框香槟片防雾雪镜 · ¥249（再点关闭）</span>
                 </label>
@@ -2773,7 +2779,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-8-1">
                 <label for="zm-8-1" class="p-img-inner" onclick="onImgTap(event, 8, 1)" title="点击查看高清大图">
                   
-                  <img id="img-c8-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c08_t1.webp" decoding="async" onerror="imgFb(this,\'c08_t1.webp\')" alt="Oakley 白框粉金">
+                  <img id="img-c8-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c08_t1.webp" decoding="async" onerror="imgFb(this,\'c08_t1.webp\')" alt="Oakley 白框粉金">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">Oakley Line Miner M 白框玫瑰粉金雪镜 · ¥799（再点关闭）</span>
                 </label>
@@ -2791,7 +2797,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-8-2">
                 <label for="zm-8-2" class="p-img-inner" onclick="onImgTap(event, 8, 2)" title="点击查看高清大图">
                   
-                  <img id="img-c8-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c08_t2.webp" decoding="async" onerror="imgFb(this,\'c08_t2.webp\')" alt="Anon / Smith磁吸">
+                  <img id="img-c8-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c08_t2.webp" decoding="async" onerror="imgFb(this,\'c08_t2.webp\')" alt="Anon / Smith磁吸">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">Anon WM3 / Smith 4D 白框磁吸双片雪镜 · ¥1,580（再点关闭）</span>
                 </label>
@@ -2820,9 +2826,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · 迪卡侬旗舰店 G500 滑雪镜 防雾 白色】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 8, 0, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(8, 0, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="迪卡侬旗舰店 G500 滑雪镜 防雾 白色" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20G500%20%E6%BB%91%E9%9B%AA%E9%95%9C%20%E9%98%B2%E9%9B%BE%20%E7%99%BD%E8%89%B2" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 8, 0, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 8, 0, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -2841,9 +2847,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=68172606 【OAKLEY官方旗舰店 · Oakley Line Miner M 亚洲版 白框 粉金 Rose Gold 滑雪镜】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 8, 1, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(8, 1, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="Oakley Line Miner M 亚洲版 白框 粉金 Rose Gold 滑雪镜" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=Oakley%20Line%20Miner%20M%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E7%99%BD%E6%A1%86%20%E7%B2%89%E9%87%91%20Rose%20Gold%20%E6%BB%91%E9%9B%AA%E9%95%9C" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 8, 1, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 8, 1, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -2862,9 +2868,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=34842206 【冷山雪具专营 · Anon WM3 Smith 4D Mag 亚洲版 白框 滑雪镜 女 现货】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 8, 2, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(8, 2, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="Anon WM3 Smith 4D Mag 亚洲版 白框 滑雪镜 女 现货" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=Anon%20WM3%20Smith%204D%20Mag%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E7%99%BD%E6%A1%86%20%E6%BB%91%E9%9B%AA%E9%95%9C%20%E5%A5%B3%20%E7%8E%B0%E8%B4%A7" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 8, 2, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 8, 2, 1)">📋 复制</button>
               </div>
               </div>
             </div></div>
@@ -2894,7 +2900,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-9-0">
                 <label for="zm-9-0" class="p-img-inner" onclick="onImgTap(event, 9, 0)" title="点击查看高清大图">
                   
-                  <img id="img-c9-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c09_t0.webp" decoding="async" onerror="imgFb(this,\'c09_t0.webp\')" alt="迪卡侬护脸+连帽">
+                  <img id="img-c9-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c09_t0.webp" decoding="async" onerror="imgFb(this,\'c09_t0.webp\')" alt="迪卡侬护脸+连帽">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">迪卡侬透气护脸 + 奶白针织连帽围巾 · ¥139（再点关闭）</span>
                 </label>
@@ -2912,7 +2918,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-9-1">
                 <label for="zm-9-1" class="p-img-inner" onclick="onImgTap(event, 9, 1)" title="点击查看高清大图">
                   
-                  <img id="img-c9-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c09_t1.webp" decoding="async" onerror="imgFb(this,\'c09_t1.webp\')" alt="伯希和护脸+鸟帽">
+                  <img id="img-c9-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c09_t1.webp" decoding="async" onerror="imgFb(this,\'c09_t1.webp\')" alt="伯希和护脸+鸟帽">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">伯希和羊毛护脸 + 始祖鸟大鸟标针织冷帽 · ¥429（再点关闭）</span>
                 </label>
@@ -2930,7 +2936,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-9-2">
                 <label for="zm-9-2" class="p-img-inner" onclick="onImgTap(event, 9, 2)" title="点击查看高清大图">
                   
-                  <img id="img-c9-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c09_t2.webp" decoding="async" onerror="imgFb(this,\'c09_t2.webp\')" alt="Acne 围巾 + 冷帽">
+                  <img id="img-c9-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c09_t2.webp" decoding="async" onerror="imgFb(this,\'c09_t2.webp\')" alt="Acne 围巾 + 冷帽">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">Acne Studios 羊毛格纹围巾 + 浅色冷帽 · ¥1,280（再点关闭）</span>
                 </label>
@@ -2959,9 +2965,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · 巴拉克拉法帽 女 奶白 针织 连帽围巾】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 9, 0, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(9, 0, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="巴拉克拉法帽 女 奶白 针织 连帽围巾" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E5%B7%B4%E6%8B%89%E5%85%8B%E6%8B%89%E6%B3%95%E5%B8%BD%20%E5%A5%B3%20%E5%A5%B6%E7%99%BD%20%E9%92%88%E7%BB%87%20%E8%BF%9E%E5%B8%BD%E5%9B%B4%E5%B7%BE" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 9, 0, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 9, 0, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -2980,9 +2986,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=71631230 【伯希和官方旗舰店 · 始祖鸟 Bird Head Toque 冷帽 灰色 白色 黑色 海淘 正品】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 9, 1, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(9, 1, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="始祖鸟 Bird Head Toque 冷帽 灰色 白色 黑色 海淘 正品" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E5%A7%8B%E7%A5%96%E9%B8%9F%20Bird%20Head%20Toque%20%E5%86%B7%E5%B8%BD%20%E7%81%B0%E8%89%B2%20%E7%99%BD%E8%89%B2%20%E9%BB%91%E8%89%B2%20%E6%B5%B7%E6%B7%98%20%E6%AD%A3%E5%93%81" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 9, 1, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 9, 1, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -3001,9 +3007,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://s.m.taobao.com/h5?q=Acne%20Studios%20%E5%9B%B4%E5%B7%BE%20%E9%A9%AC%E6%B5%B7%E6%AF%9B%20%E6%A0%BC%E7%BA%B9%20%E7%87%95%E9%BA%A6%E7%99%BD%20%E6%B5%B7%E6%B7%98%20%E6%AD%A3%E5%93%81 【Acne Studios 围巾 马海毛 格纹 燕麦白 海淘 正品】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 9, 2, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(9, 2, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="Acne Studios 围巾 马海毛 格纹 燕麦白 海淘 正品" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=Acne%20Studios%20%E5%9B%B4%E5%B7%BE%20%E9%A9%AC%E6%B5%B7%E6%AF%9B%20%E6%A0%BC%E7%BA%B9%20%E7%87%95%E9%BA%A6%E7%99%BD%20%E6%B5%B7%E6%B7%98%20%E6%AD%A3%E5%93%81" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 9, 2, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 9, 2, 1)">📋 复制</button>
               </div>
               </div>
             </div></div>
@@ -3033,7 +3039,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-10-0">
                 <label for="zm-10-0" class="p-img-inner" onclick="onImgTap(event, 10, 0)" title="点击查看高清大图">
                   
-                  <img id="img-c10-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c10_t0.webp" decoding="async" onerror="imgFb(this,\'c10_t0.webp\')" alt="迪卡侬双层手套">
+                  <img id="img-c10-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c10_t0.webp" decoding="async" onerror="imgFb(this,\'c10_t0.webp\')" alt="迪卡侬双层手套">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">迪卡侬 奶油白防水闷指手套 + 触屏胆 · ¥189（再点关闭）</span>
                 </label>
@@ -3051,7 +3057,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-10-1">
                 <label for="zm-10-1" class="p-img-inner" onclick="onImgTap(event, 10, 1)" title="点击查看高清大图">
                   
-                  <img id="img-c10-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c10_t1.webp" decoding="async" onerror="imgFb(this,\'c10_t1.webp\')" alt="Burton 奶白闷指">
+                  <img id="img-c10-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c10_t1.webp" decoding="async" onerror="imgFb(this,\'c10_t1.webp\')" alt="Burton 奶白闷指">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">Burton GORE-TEX 奶白闷指手套 · ¥459（再点关闭）</span>
                 </label>
@@ -3069,7 +3075,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-10-2">
                 <label for="zm-10-2" class="p-img-inner" onclick="onImgTap(event, 10, 2)" title="点击查看高清大图">
                   
-                  <img id="img-c10-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c10_t2.webp" decoding="async" onerror="imgFb(this,\'c10_t2.webp\')" alt="Hestra 奶白山羊皮">
+                  <img id="img-c10-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c10_t2.webp" decoding="async" onerror="imgFb(this,\'c10_t2.webp\')" alt="Hestra 奶白山羊皮">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">Hestra 奶白软山羊皮滑雪手套 · ¥899（再点关闭）</span>
                 </label>
@@ -3098,9 +3104,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · 迪卡侬旗舰店 滑雪手套 女 白色 并指 触屏内胆】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 10, 0, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(10, 0, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="迪卡侬旗舰店 滑雪手套 女 白色 并指 触屏内胆" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20%E6%BB%91%E9%9B%AA%E6%89%8B%E5%A5%97%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E5%B9%B6%E6%8C%87%20%E8%A7%A6%E5%B1%8F%E5%86%85%E8%83%86" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 10, 0, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 10, 0, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -3119,9 +3125,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=34842206 【冷山雪具专营 · Burton GORE-TEX Under Mitt 手套 女 白色 现货】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 10, 1, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(10, 1, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="Burton GORE-TEX Under Mitt 手套 女 白色 现货" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=Burton%20GORE-TEX%20Under%20Mitt%20%E6%89%8B%E5%A5%97%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E7%8E%B0%E8%B4%A7" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 10, 1, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 10, 1, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -3140,9 +3146,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=34842206 【冷山雪具专营 · Hestra 滑雪手套 女 白色 Off White 三指 并指 海淘】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 10, 2, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(10, 2, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="Hestra 滑雪手套 女 白色 Off White 三指 并指 海淘" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=Hestra%20%E6%BB%91%E9%9B%AA%E6%89%8B%E5%A5%97%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20Off%20White%20%E4%B8%89%E6%8C%87%20%E5%B9%B6%E6%8C%87%20%E6%B5%B7%E6%B7%98" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 10, 2, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 10, 2, 1)">📋 复制</button>
               </div>
               </div>
             </div></div>
@@ -3172,7 +3178,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-11-0">
                 <label for="zm-11-0" class="p-img-inner" onclick="onImgTap(event, 11, 0)" title="点击查看高清大图">
                   
-                  <img id="img-c11-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c11_t0.webp" decoding="async" onerror="imgFb(this,\'c11_t0.webp\')" alt="轻薄内穿护具套">
+                  <img id="img-c11-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c11_t0.webp" decoding="async" onerror="imgFb(this,\'c11_t0.webp\')" alt="轻薄内穿护具套">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">迪卡侬 / veboot 轻薄内穿隐形护臀护膝 · ¥159（再点关闭）</span>
                 </label>
@@ -3190,7 +3196,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-11-1">
                 <label for="zm-11-1" class="p-img-inner" onclick="onImgTap(event, 11, 1)" title="点击查看高清大图">
                   
-                  <img id="img-c11-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c11_t1.webp" decoding="async" onerror="imgFb(this,\'c11_t1.webp\')" alt="PROPRO 超薄护具">
+                  <img id="img-c11-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c11_t1.webp" decoding="async" onerror="imgFb(this,\'c11_t1.webp\')" alt="PROPRO 超薄护具">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">PROPRO 8mm 超薄无痕 D3O 护臀护膝 · ¥368（再点关闭）</span>
                 </label>
@@ -3208,7 +3214,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-11-2">
                 <label for="zm-11-2" class="p-img-inner" onclick="onImgTap(event, 11, 2)" title="点击查看高清大图">
                   
-                  <img id="img-c11-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c11_t2.webp" decoding="async" onerror="imgFb(this,\'c11_t2.webp\')" alt="铠武者 / Sidas XRD">
+                  <img id="img-c11-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c11_t2.webp" decoding="async" onerror="imgFb(this,\'c11_t2.webp\')" alt="铠武者 / Sidas XRD">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">铠武者 / Sidas 双层 XRD 隐形护臀护膝 · ¥1,150（再点关闭）</span>
                 </label>
@@ -3237,9 +3243,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · veboot旗舰店 滑雪 护臀 护膝 女 隐形 轻薄】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 11, 0, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(11, 0, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="veboot旗舰店 滑雪 护臀 护膝 女 隐形 轻薄" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=veboot%E6%97%97%E8%88%B0%E5%BA%97%20%E6%BB%91%E9%9B%AA%20%E6%8A%A4%E8%87%80%20%E6%8A%A4%E8%86%9D%20%E5%A5%B3%20%E9%9A%90%E5%BD%A2%20%E8%BD%BB%E8%96%84" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 11, 0, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 11, 0, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -3258,9 +3264,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=156125466 【PROPRO旗舰店 · PROPRO D3O XRD 滑雪 隐形 护臀裤 女 超薄】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 11, 1, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(11, 1, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="PROPRO D3O XRD 滑雪 隐形 护臀裤 女 超薄" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=PROPRO%20D3O%20XRD%20%E6%BB%91%E9%9B%AA%20%E9%9A%90%E5%BD%A2%20%E6%8A%A4%E8%87%80%E8%A3%A4%20%E5%A5%B3%20%E8%B6%85%E8%96%84" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 11, 1, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 11, 1, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -3279,9 +3285,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=34842206 【冷山雪具专营 · 铠武者 Sidas 滑雪 护臀 女 XRD 隐形 防摔短裤 现货】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 11, 2, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(11, 2, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="铠武者 Sidas 滑雪 护臀 女 XRD 隐形 防摔短裤 现货" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E9%93%A0%E6%AD%A6%E8%80%85%20Sidas%20%E6%BB%91%E9%9B%AA%20%E6%8A%A4%E8%87%80%20%E5%A5%B3%20XRD%20%E9%9A%90%E5%BD%A2%20%E9%98%B2%E6%91%94%E7%9F%AD%E8%A3%A4%20%E7%8E%B0%E8%B4%A7" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 11, 2, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 11, 2, 1)">📋 复制</button>
               </div>
               </div>
             </div></div>
@@ -3311,7 +3317,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-12-0">
                 <label for="zm-12-0" class="p-img-inner" onclick="onImgTap(event, 12, 0)" title="点击查看高清大图">
                   
-                  <img id="img-c12-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c12_t0.webp" decoding="async" onerror="imgFb(this,\'c12_t0.webp\')" alt="基础暖贴冰爪包">
+                  <img id="img-c12-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c12_t0.webp" decoding="async" onerror="imgFb(this,\'c12_t0.webp\')" alt="基础暖贴冰爪包">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">分部位暖贴组 + 曼秀雷敦唇膏 + 防滑冰爪 · ¥89（再点关闭）</span>
                 </label>
@@ -3329,7 +3335,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-12-1">
                 <label for="zm-12-1" class="p-img-inner" onclick="onImgTap(event, 12, 1)" title="点击查看高清大图">
                   
-                  <img id="img-c12-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c12_t1.webp" decoding="async" onerror="imgFb(this,\'c12_t1.webp\')" alt="小林暖贴护肤包">
+                  <img id="img-c12-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c12_t1.webp" decoding="async" onerror="imgFb(this,\'c12_t1.webp\')" alt="小林暖贴护肤包">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">小林分部位暖贴 + 防晒唇膏护鼻防雾包 · ¥199（再点关闭）</span>
                 </label>
@@ -3347,7 +3353,7 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-12-2">
                 <label for="zm-12-2" class="p-img-inner" onclick="onImgTap(event, 12, 2)" title="点击查看高清大图">
                   
-                  <img id="img-c12-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.0.0/imgs/c12_t2.webp" decoding="async" onerror="imgFb(this,\'c12_t2.webp\')" alt="象印杯+全套护理">
+                  <img id="img-c12-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.1.0/imgs/c12_t2.webp" decoding="async" onerror="imgFb(this,\'c12_t2.webp\')" alt="象印杯+全套护理">
                   <span class="p-zoom">🔍</span>
                   <span class="nojs-zbar">象印 170g 奶白超轻杯 + 极寒护理全套 · ¥369（再点关闭）</span>
                 </label>
@@ -3376,9 +3382,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://chaoshi.m.tmall.com 【天猫超市自营 · 天猫超市 小林 袋鼠医生 暖足贴 迷你暖贴 润唇膏】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 12, 0, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(12, 0, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="天猫超市 小林 袋鼠医生 暖足贴 迷你暖贴 润唇膏" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E5%A4%A9%E7%8C%AB%E8%B6%85%E5%B8%82%20%E5%B0%8F%E6%9E%97%20%E8%A2%8B%E9%BC%A0%E5%8C%BB%E7%94%9F%20%E6%9A%96%E8%B6%B3%E8%B4%B4%20%E8%BF%B7%E4%BD%A0%E6%9A%96%E8%B4%B4%20%E6%B6%A6%E5%94%87%E8%86%8F" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 12, 0, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 12, 0, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -3397,9 +3403,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://chaoshi.m.tmall.com 【天猫超市自营 · 小林制药 暖足贴 依泉润唇膏 蔡司防雾湿巾】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 12, 1, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(12, 1, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="小林制药 暖足贴 依泉润唇膏 蔡司防雾湿巾" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E5%B0%8F%E6%9E%97%E5%88%B6%E8%8D%AF%20%E6%9A%96%E8%B6%B3%E8%B4%B4%20%E4%BE%9D%E6%B3%89%E6%B6%A6%E5%94%87%E8%86%8F%20%E8%94%A1%E5%8F%B8%E9%98%B2%E9%9B%BE%E6%B9%BF%E5%B7%BE" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 12, 1, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 12, 1, 1)">📋 复制</button>
               </div>
               </div>
             </div>
@@ -3418,9 +3424,9 @@ function imgFb(el, fn) {
               </details>
               <div class="act-col">
               <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://shop.m.taobao.com/shop/shop_index.htm?shop_id=61360986 【象印官方旗舰店 · 象印 保温杯 轻量 360ml 白色 奶油白 百亿补贴】" onclick="this.select()" aria-label="淘宝店铺分享直达链">
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 12, 2, 1)">📋 复制分享链</button>
-                <button type="button" class="btn-open-tb" onclick="openTaobaoDirect(12, 2, 1)">🚀 跳手淘</button>
+                <input type="text" class="q-inp" readonly value="象印 保温杯 轻量 360ml 白色 奶油白 百亿补贴" onclick="this.select()" aria-label="淘宝商品直达词">
+                <a class="btn-open-tb" href="https://main.m.taobao.com/search/index.html?search=%E8%B1%A1%E5%8D%B0%20%E4%BF%9D%E6%B8%A9%E6%9D%AF%20%E8%BD%BB%E9%87%8F%20360ml%20%E7%99%BD%E8%89%B2%20%E5%A5%B6%E6%B2%B9%E7%99%BD%20%E7%99%BE%E4%BA%BF%E8%A1%A5%E8%B4%B4" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 12, 2, 1)">🚀 跳转淘宝</a>
+                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 12, 2, 1)">📋 复制</button>
               </div>
               </div>
             </div></div>
@@ -3524,8 +3530,29 @@ function imgFb(el, fn) {
     </div>
     <div class="z-actions">
       <button type="button" class="z-btn-pick" id="zoom-pick-btn" onclick="pickFromZoom()">✓ 选入清单</button>
-      <button type="button" class="z-btn-copy" id="zoom-copy-btn" onclick="copyFromZoom(this)">📋 复制店铺分享链</button>
-      <button type="button" class="btn-open-tb" onclick="openFromZoom()">🚀 跳手淘</button>
+      <a class="btn-open-tb" id="zoom-jump-btn" href="#" target="_blank" rel="noopener" onclick="return openFromZoom(event)">🚀 跳转淘宝</a>
+      <button type="button" class="z-btn-copy" id="zoom-copy-btn" onclick="copyFromZoom(this)">📋 复制</button>
+    </div>
+  </div>
+</div>
+
+<!-- WeChat Direct H5 / Safari App Jump Modal -->
+<div class="modal-mask" id="wx-jump-modal" onclick="closeWxJumpModal()">
+  <div class="modal-box" onclick="stopEv(event)">
+    <div class="modal-head">
+      <span class="modal-title" id="wx-jump-title">🚀 前往淘宝查看同款</span>
+      <button type="button" class="modal-close" onclick="closeWxJumpModal()">×</button>
+    </div>
+    <div style="font-size:12.5px;color:#334155;line-height:1.55;margin-bottom:10px;">
+      ✅ 已自动复制精准商品词：<strong id="wx-jump-kw" style="color:#0d7a52;"></strong>
+    </div>
+    <a id="wx-jump-h5" href="#" style="display:block;text-decoration:none;text-align:center;padding:11px 12px;border-radius:10px;background:#ff5000;color:#fff;font-size:13.5px;font-weight:800;margin-bottom:10px;">
+      🌐 直接在微信内打开淘宝网页版
+    </a>
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 11px;font-size:12px;color:#475569;line-height:1.5;">
+      💡 <strong>想一键直接唤起手机淘宝 App？</strong><br>
+      ① 点微信右上角 <strong>「···」→「在默认浏览器打开」</strong>（Safari 内点「🚀 跳转淘宝」直接拉起手淘 App）；<br>
+      ② 或现在切去手机淘宝 App，在顶部搜索框粘贴刚复制的商品词即达。
     </div>
   </div>
 </div>
@@ -3547,7 +3574,7 @@ function imgFb(el, fn) {
 
 <script>
 /* Ultra-Compatible ES5 Mobile Script — Zero DOM Rebuilds, Zero Base64 Duplication */
-var META = [{"num": "01", "short_cat": "半拉链保暖速干肌底套", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 BL500拉链", "fn": "迪卡侬 BL500 女款半拉链滑雪保暖套装", "sz": "女款 S（160/84A）· 雪山奶白 / 经典黑半拉链", "sp": "迪卡侬官方旗舰店", "price": 159, "raw_query": "迪卡侬旗舰店 BL500 半拉链 保暖内衣 女 白色", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=682165516746 【迪卡侬 BL500 女款半拉链滑雪保暖套装】", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=682165516746", "app_scheme_2": ""}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和美利奴拉链", "fn": "伯希和 女款美利奴羊毛半拉链肌底套装", "sz": "女款 S（160/84A）· 冰川奶白 / 燕麦灰半拉链", "sp": "伯希和官旗（叠券）", "price": 369, "raw_query": "伯希和官方旗舰店 美利奴羊毛 半拉链 保暖内衣 女", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=1080361961582 【伯希和 女款美利奴羊毛半拉链肌底套装】", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1080361961582", "app_scheme_2": ""}, {"tg": 2, "tier_name": "旗舰", "sb": "Smartwool 半拉链", "fn": "Smartwool 250 1/4 半拉链纯羊毛肌底套", "sz": "女款 XS · 雪山白 / 燕麦灰 / 经典黑半拉链", "sp": "亚马逊海外购 / 北美海淘现货", "price": 920, "raw_query": "Smartwool 250 1/4 半拉链 美利奴羊毛 女 海淘 现货", "raw_query_2": "", "share_text": "https://s.m.taobao.com/h5?q=Smartwool%20250%201/4%20%E5%8D%8A%E6%8B%89%E9%93%BE%20%E7%BE%8E%E5%88%A9%E5%A5%B4%E7%BE%8A%E6%AF%9B%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E7%8E%B0%E8%B4%A7 【Smartwool 250 1/4 半拉链 美利奴羊毛 女 海淘 现货】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Smartwool%20250%201/4%20%E5%8D%8A%E6%8B%89%E9%93%BE%20%E7%BE%8E%E5%88%A9%E5%A5%B4%E7%BE%8A%E6%AF%9B%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E7%8E%B0%E8%B4%A7", "app_scheme_2": ""}]}, {"num": "02", "short_cat": "暖盾抓绒 / P棉锁温中层", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 MH500抓绒", "fn": "迪卡侬 MH500 女款象牙白修身抓绒衣", "sz": "女款 S（160/84A）· 象牙白 / 燕麦米立领", "sp": "迪卡侬官方旗舰店", "price": 149, "raw_query": "迪卡侬旗舰店 MH500 抓绒衣 女 白色 立领", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · 迪卡侬旗舰店 MH500 抓绒衣 女 白色 立领】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20MH500%20%E6%8A%93%E7%BB%92%E8%A1%A3%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E7%AB%8B%E9%A2%86", "app_scheme_2": ""}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和 P棉/暖盾", "fn": "伯希和 金标 P棉棉服（或暖盾抓绒）", "sz": "女款 S · 冰川奶白 / 象牙白（轻薄拒水锁温）", "sp": "伯希和官旗 / 百亿补贴", "price": 399, "raw_query": "伯希和 金标 P棉 棉服 暖盾 女 白色", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=71631230 【伯希和官方旗舰店 · 伯希和 金标 P棉 棉服 暖盾 女 白色】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E4%BC%AF%E5%B8%8C%E5%92%8C%20%E9%87%91%E6%A0%87%20P%E6%A3%89%20%E6%A3%89%E6%9C%8D%20%E6%9A%96%E7%9B%BE%20%E5%A5%B3%20%E7%99%BD%E8%89%B2", "app_scheme_2": ""}, {"tg": 2, "tier_name": "旗舰", "sb": "Patagonia / 鸟棉服", "fn": "Patagonia Nano Puff 轻量 P棉棉服", "sz": "女款 XS · 雾灰 / 象牙白（或始祖鸟 Atom）", "sp": "亚马逊海外购 / 北美户外老店", "price": 1080, "raw_query": "Patagonia Nano Puff P棉 棉服 女 海淘 现货", "raw_query_2": "", "share_text": "https://s.m.taobao.com/h5?q=Patagonia%20Nano%20Puff%20P%E6%A3%89%20%E6%A3%89%E6%9C%8D%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E7%8E%B0%E8%B4%A7 【Patagonia Nano Puff P棉 棉服 女 海淘 现货】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Patagonia%20Nano%20Puff%20P%E6%A3%89%20%E6%A3%89%E6%9C%8D%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E7%8E%B0%E8%B4%A7", "app_scheme_2": ""}]}, {"num": "03", "short_cat": "修身微喇 3L 滑雪服", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 SNB500套", "fn": "迪卡侬 SNB500 女款冰川白滑雪服套装", "sz": "女款 XS/S · 冰川纯白上衣 + 高腰防风背带裤", "sp": "迪卡侬官方旗舰店", "price": 799, "raw_query": "迪卡侬旗舰店 滑雪服 女 白色 背带裤", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · 迪卡侬旗舰店 滑雪服 女 白色 背带裤】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20%E6%BB%91%E9%9B%AA%E6%9C%8D%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E8%83%8C%E5%B8%A6%E8%A3%A4", "app_scheme_2": ""}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和 3L 雪服套", "fn": "伯希和 女款 3L 冰川白微喇背带滑雪服", "sz": "女款 XS/S · 冰川白 / 燕麦白微喇背带套", "sp": "伯希和官旗（叠券）", "price": 1099, "raw_query": "伯希和官方旗舰店 3L 滑雪服套装 女 白色 微喇", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=71631230 【伯希和官方旗舰店 · 伯希和官方旗舰店 3L 滑雪服套装 女 白色 微喇】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E4%BC%AF%E5%B8%8C%E5%92%8C%E5%AE%98%E6%96%B9%E6%97%97%E8%88%B0%E5%BA%97%203L%20%E6%BB%91%E9%9B%AA%E6%9C%8D%E5%A5%97%E8%A3%85%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E5%BE%AE%E5%96%87", "app_scheme_2": ""}, {"tg": 2, "tier_name": "旗舰", "sb": "凯乐石 + Burton", "fn": "凯乐石 MONT X 硬壳 + Burton 微喇雪裤", "sz": "MONT X 象牙白 XS/S + Burton 黑背带裤 XS/S", "sp": "百亿补贴 + 北美雪具买手店", "price": 3030, "raw_query": "凯乐石 MONT X 女 象牙白 GORE-TEX", "raw_query_2": "Burton Avalon Gloria 背带滑雪裤 女 黑色 现货", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=63341844 【凯乐石官方旗舰店 · 凯乐石 MONT X 女 象牙白 GORE-TEX】", "share_text_2": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=34842206 【冷山雪具专营 · Burton Avalon Gloria 背带滑雪裤 女 黑色 现货】", "app_scheme": "taobao://s.taobao.com/search?q=%E5%87%AF%E4%B9%90%E7%9F%B3%20MONT%20X%20%E5%A5%B3%20%E8%B1%A1%E7%89%99%E7%99%BD%20GORE-TEX", "app_scheme_2": "taobao://s.taobao.com/search?q=Burton%20Avalon%20Gloria%20%E8%83%8C%E5%B8%A6%E6%BB%91%E9%9B%AA%E8%A3%A4%20%E5%A5%B3%20%E9%BB%91%E8%89%B2%20%E7%8E%B0%E8%B4%A7"}]}, {"num": "04", "short_cat": "奶油白短款泡芙羽绒", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬奶白羽绒", "fn": "迪卡侬 MT100 女款象牙白高蓬连帽羽绒", "sz": "女款 S（160/84A）· 哑光象牙白连帽款", "sp": "迪卡侬官方旗舰店", "price": 499, "raw_query": "迪卡侬旗舰店 MT100 羽绒服 女 白色 连帽", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · 迪卡侬旗舰店 MT100 羽绒服 女 白色 连帽】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20MT100%20%E7%BE%BD%E7%BB%92%E6%9C%8D%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E8%BF%9E%E5%B8%BD", "app_scheme_2": ""}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和冰川白鹅绒", "fn": "伯希和 白鹿同款冰川白 700+ 鹅绒泡芙服", "sz": "女款 S（160/84A）· 冰川奶白短廓形", "sp": "伯希和官旗 / 百亿补贴", "price": 899, "raw_query": "伯希和 鹅绒 羽绒服 女 白色 泡芙 白鹿", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=71631230 【伯希和官方旗舰店 · 伯希和 鹅绒 羽绒服 女 白色 泡芙 白鹿】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E4%BC%AF%E5%B8%8C%E5%92%8C%20%E9%B9%85%E7%BB%92%20%E7%BE%BD%E7%BB%92%E6%9C%8D%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E6%B3%A1%E8%8A%99%20%E7%99%BD%E9%B9%BF", "app_scheme_2": ""}, {"tg": 2, "tier_name": "旗舰", "sb": "lululemon 泡芙", "fn": "lululemon Wunder Puff 短款鹅绒泡芙服", "sz": "女款 2/4 码 · Bone 骨白色（可拆帽）", "sp": "加澳海淘现货 / 百亿补贴", "price": 1680, "raw_query": "lululemon Wunder Puff 短款 羽绒服 骨白 现货", "raw_query_2": "", "share_text": "https://lululemon.m.tmall.com 【lululemon官方旗舰店 · lululemon Wunder Puff 短款 羽绒服 骨白 现货】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=lululemon%20Wunder%20Puff%20%E7%9F%AD%E6%AC%BE%20%E7%BE%BD%E7%BB%92%E6%9C%8D%20%E9%AA%A8%E7%99%BD%20%E7%8E%B0%E8%B4%A7", "app_scheme_2": ""}]}, {"num": "05", "short_cat": "高腰防风软壳微喇裤", "preset_idx": [0, 1, 2], "sweet_idx": 2, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 SH500裤", "fn": "迪卡侬 SH500 女款高腰防风加绒软壳裤", "sz": "女款 S（160/68A）· 燕麦米白 / 经典黑", "sp": "迪卡侬官方旗舰店", "price": 229, "raw_query": "迪卡侬旗舰店 SH500 软壳裤 防风 女", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · 迪卡侬旗舰店 SH500 软壳裤 防风 女】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20SH500%20%E8%BD%AF%E5%A3%B3%E8%A3%A4%20%E9%98%B2%E9%A3%8E%20%E5%A5%B3", "app_scheme_2": ""}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和软壳微喇裤", "fn": "伯希和 女款高腰防风加绒软壳微喇长裤", "sz": "女款 S 常规九分款 · 奶白 / 烟灰黑", "sp": "伯希和官旗（叠券）", "price": 259, "raw_query": "伯希和官方旗舰店 软壳 微喇裤 女 防风 高腰", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=71631230 【伯希和官方旗舰店 · 伯希和官方旗舰店 软壳 微喇裤 女 防风 高腰】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E4%BC%AF%E5%B8%8C%E5%92%8C%E5%AE%98%E6%96%B9%E6%97%97%E8%88%B0%E5%BA%97%20%E8%BD%AF%E5%A3%B3%20%E5%BE%AE%E5%96%87%E8%A3%A4%20%E5%A5%B3%20%E9%98%B2%E9%A3%8E%20%E9%AB%98%E8%85%B0", "app_scheme_2": ""}, {"tg": 2, "tier_name": "旗舰", "sb": "lululemon Groove", "fn": "lululemon Groove 亚洲版高腰微喇长裤", "sz": "Asia Fit S 码（或 28\" 2/4 码）· 黑/骨白", "sp": "澳加海淘现货 / 百亿补贴", "price": 680, "raw_query": "lululemon Groove 高腰 微喇裤 女 亚洲版 现货", "raw_query_2": "", "share_text": "https://lululemon.m.tmall.com 【lululemon官方旗舰店 · lululemon Groove 高腰 微喇裤 女 亚洲版 现货】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=lululemon%20Groove%20%E9%AB%98%E8%85%B0%20%E5%BE%AE%E5%96%87%E8%A3%A4%20%E5%A5%B3%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E7%8E%B0%E8%B4%A7", "app_scheme_2": ""}]}, {"num": "06", "short_cat": "雪花羊毛滑雪袜（2双）", "preset_idx": [0, 1, 2], "sweet_idx": 0, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬羊毛袜×2", "fn": "迪卡侬 WEDZE 500 羊毛高筒滑雪袜 2 双", "sz": "35-38 码 · 奶油白 / 燕麦浅灰 × 2 双", "sp": "迪卡侬官方旗舰店", "price": 120, "raw_query": "迪卡侬旗舰店 羊毛 滑雪袜 女 35-38 白色", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · 迪卡侬旗舰店 羊毛 滑雪袜 女 35-38 白色】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20%E7%BE%8A%E6%AF%9B%20%E6%BB%91%E9%9B%AA%E8%A2%9C%20%E5%A5%B3%2035-38%20%E7%99%BD%E8%89%B2", "app_scheme_2": ""}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和羊毛袜×2", "fn": "伯希和 / UTO 高比例美利奴滑雪袜 2 双", "sz": "35-38 码 · 雪山奶白 / 燕麦浅灰 × 2 双", "sp": "伯希和 / UTO官旗（叠券）", "price": 138, "raw_query": "伯希和 UTO 美利奴羊毛 滑雪袜 女 白色", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=71631230 【伯希和官方旗舰店 · 伯希和 UTO 美利奴羊毛 滑雪袜 女 白色】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E4%BC%AF%E5%B8%8C%E5%92%8C%20UTO%20%E7%BE%8E%E5%88%A9%E5%A5%B4%E7%BE%8A%E6%AF%9B%20%E6%BB%91%E9%9B%AA%E8%A2%9C%20%E5%A5%B3%20%E7%99%BD%E8%89%B2", "app_scheme_2": ""}, {"tg": 2, "tier_name": "旗舰", "sb": "Smartwool 袜×2", "fn": "Smartwool Performance Ski 美利奴滑雪袜 2 双", "sz": "女款 S/M（35-38 码）· 雪山印花 / 燕麦冰灰 × 2双", "sp": "亚马逊海外购 / 北美海淘现货", "price": 268, "raw_query": "Smartwool Performance Ski 滑雪袜 美利奴羊毛 女 海淘 正品", "raw_query_2": "", "share_text": "https://s.m.taobao.com/h5?q=Smartwool%20Performance%20Ski%20%E6%BB%91%E9%9B%AA%E8%A2%9C%20%E7%BE%8E%E5%88%A9%E5%A5%B4%E7%BE%8A%E6%AF%9B%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E6%AD%A3%E5%93%81 【Smartwool Performance Ski 滑雪袜 美利奴羊毛 女 海淘 正品】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Smartwool%20Performance%20Ski%20%E6%BB%91%E9%9B%AA%E8%A2%9C%20%E7%BE%8E%E5%88%A9%E5%A5%B4%E7%BE%8A%E6%AF%9B%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E6%AD%A3%E5%93%81", "app_scheme_2": ""}]}, {"num": "07", "short_cat": "高颜值防滑雪地靴（9款）", "preset_idx": [0, 3, 6], "sweet_idx": 3, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬毛领系带靴", "fn": "迪卡侬 SH500 奶油燕麦毛领系带防水靴", "sz": "拍大 1 码（37/38）· 奶油燕麦白 + 羊毛毡毛领止滑底", "sp": "迪卡侬官方旗舰店", "price": 349, "raw_query": "迪卡侬旗舰店 SH500 雪地靴 女 防水 米白 系带", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · 迪卡侬旗舰店 SH500 雪地靴 女 防水 米白 系带】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20SH500%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E7%B1%B3%E7%99%BD%20%E7%B3%BB%E5%B8%A6", "app_scheme_2": ""}, {"tg": 0, "tier_name": "入门", "sb": "斯凯奇奶茶雪饼靴", "fn": "斯凯奇 燕麦奶茶轻弹厚底保暖雪饼面包靴", "sz": "拍大 1 码（37/38）· 燕麦奶茶泡芙面 + 轻弹锯齿厚底", "sp": "百亿补贴 / 斯凯奇官旗", "price": 369, "raw_query": "斯凯奇 雪饼靴 雪地靴 女 厚底 奶茶 米色 保暖", "raw_query_2": "", "share_text": "https://s.m.taobao.com/h5?q=%E6%96%AF%E5%87%AF%E5%A5%87%20%E9%9B%AA%E9%A5%BC%E9%9D%B4%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E5%8E%9A%E5%BA%95%20%E5%A5%B6%E8%8C%B6%20%E7%B1%B3%E8%89%B2%20%E4%BF%9D%E6%9A%96 【斯凯奇 雪饼靴 雪地靴 女 厚底 奶茶 米色 保暖】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E6%96%AF%E5%87%AF%E5%A5%87%20%E9%9B%AA%E9%A5%BC%E9%9D%B4%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E5%8E%9A%E5%BA%95%20%E5%A5%B6%E8%8C%B6%20%E7%B1%B3%E8%89%B2%20%E4%BF%9D%E6%9A%96", "app_scheme_2": ""}, {"tg": 0, "tier_name": "入门", "sb": "Rockfish 甜妹毛靴", "fn": "Rockfish 厚底翻毛系带毛毛雪地短靴", "sz": "拍大 1 码（37/38）· 栗棕翻毛皮 + 奶油白羊羔绒护领", "sp": "韩国免税直邮 / 百亿补贴", "price": 429, "raw_query": "Rockfish 雪地靴 女 厚底 防泼水 栗色 毛毛 正品", "raw_query_2": "", "share_text": "https://s.m.taobao.com/h5?q=Rockfish%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E5%8E%9A%E5%BA%95%20%E9%98%B2%E6%B3%BC%E6%B0%B4%20%E6%A0%97%E8%89%B2%20%E6%AF%9B%E6%AF%9B%20%E6%AD%A3%E5%93%81 【Rockfish 雪地靴 女 厚底 防泼水 栗色 毛毛 正品】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Rockfish%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E5%8E%9A%E5%BA%95%20%E9%98%B2%E6%B3%BC%E6%B0%B4%20%E6%A0%97%E8%89%B2%20%E6%AF%9B%E6%AF%9B%20%E6%AD%A3%E5%93%81", "app_scheme_2": ""}, {"tg": 1, "tier_name": "进阶", "sb": "哥伦比亚奶茶系带", "fn": "Columbia Moritza 燕麦奶茶毛领系带防水靴", "sz": "拍大 1 码（37.5/38）· 燕麦奶茶色 + 热反射防水内里", "sp": "亚马逊海外购 / Columbia官旗", "price": 689, "raw_query": "Columbia哥伦比亚 Moritza 雪地靴 女 防水 米色 奶茶", "raw_query_2": "", "share_text": "https://columbia.m.tmall.com 【Columbia官方旗舰店 · Columbia哥伦比亚 Moritza 雪地靴 女 防水 米色 奶茶】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Columbia%E5%93%A5%E4%BC%A6%E6%AF%94%E4%BA%9A%20Moritza%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E7%B1%B3%E8%89%B2%20%E5%A5%B6%E8%8C%B6", "app_scheme_2": ""}, {"tg": 1, "tier_name": "进阶", "sb": "迈乐奶茶山系短靴", "fn": "Merrell 迈乐 Moab Mid 燕麦奶茶止滑短靴", "sz": "拍大 1 码（37.5/38）· 燕麦奶茶沙色 + Vibram 止滑底", "sp": "亚马逊海外购 / 迈乐官旗", "price": 699, "raw_query": "Merrell迈乐 Moab Mid 防水 徒步鞋 雪地靴 女 沙色 奶茶", "raw_query_2": "", "share_text": "https://merrell.m.tmall.com 【Merrell迈乐官方旗舰店 · Merrell迈乐 Moab Mid 防水 徒步鞋 雪地靴 女 沙色 奶茶】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Merrell%E8%BF%88%E4%B9%90%20Moab%20Mid%20%E9%98%B2%E6%B0%B4%20%E5%BE%92%E6%AD%A5%E9%9E%8B%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E6%B2%99%E8%89%B2%20%E5%A5%B6%E8%8C%B6", "app_scheme_2": ""}, {"tg": 1, "tier_name": "进阶", "sb": "UGG 5cm真厚底", "fn": "UGG Classic Ultra Mini Platform 厚底超短筒", "sz": "拍大 1 码（37/38）· 经典栗色 + 5cm 三层厚底超短筒", "sp": "百亿补贴 / 亚马逊海外购", "price": 799, "raw_query": "UGG Ultra Mini Platform 厚底 超短筒 雪地靴 女 栗色 正品", "raw_query_2": "", "share_text": "https://ugg.m.tmall.com 【UGG官方旗舰店 · UGG Ultra Mini Platform 厚底 超短筒 雪地靴 女 栗色 正品】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=UGG%20Ultra%20Mini%20Platform%20%E5%8E%9A%E5%BA%95%20%E8%B6%85%E7%9F%AD%E7%AD%92%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E6%A0%97%E8%89%B2%20%E6%AD%A3%E5%93%81", "app_scheme_2": ""}, {"tg": 2, "tier_name": "旗舰", "sb": "SOREL 奶茶波浪底", "fn": "SOREL Kinetic Conquest 奶茶波浪底防水靴", "sz": "拍大 1 码（37.5/38）· 浅奶茶毛毡领 + 白色波浪锯齿底", "sp": "亚马逊海外购 / 北美海淘", "price": 1080, "raw_query": "SOREL Kinetic Impact Conquest 雪地靴 女 防水 奶茶 米色 海淘", "raw_query_2": "", "share_text": "https://s.m.taobao.com/h5?q=SOREL%20Kinetic%20Impact%20Conquest%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E5%A5%B6%E8%8C%B6%20%E7%B1%B3%E8%89%B2%20%E6%B5%B7%E6%B7%98 【SOREL Kinetic Impact Conquest 雪地靴 女 防水 奶茶 米色 海淘】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=SOREL%20Kinetic%20Impact%20Conquest%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E5%A5%B6%E8%8C%B6%20%E7%B1%B3%E8%89%B2%20%E6%B5%B7%E6%B7%98", "app_scheme_2": ""}, {"tg": 2, "tier_name": "旗舰", "sb": "SOREL 奶油绒领靴", "fn": "SOREL Explorer III Joan 奶油绒领系带防水靴", "sz": "拍大 1 码（37.5/38）· 奶油燕麦麂皮 + 软绒护踝生胶底", "sp": "亚马逊海外购 / 北美海淘", "price": 980, "raw_query": "SOREL Explorer Joan 雪地靴 女 防水 系带 奶油白 米色 海淘", "raw_query_2": "", "share_text": "https://s.m.taobao.com/h5?q=SOREL%20Explorer%20Joan%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E7%B3%BB%E5%B8%A6%20%E5%A5%B6%E6%B2%B9%E7%99%BD%20%E7%B1%B3%E8%89%B2%20%E6%B5%B7%E6%B7%98 【SOREL Explorer Joan 雪地靴 女 防水 系带 奶油白 米色 海淘】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=SOREL%20Explorer%20Joan%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E7%B3%BB%E5%B8%A6%20%E5%A5%B6%E6%B2%B9%E7%99%BD%20%E7%B1%B3%E8%89%B2%20%E6%B5%B7%E6%B7%98", "app_scheme_2": ""}, {"tg": 2, "tier_name": "旗舰", "sb": "HOKA 奶茶黄金底", "fn": "HOKA Kaha 2 Low GTX 燕麦奶茶防水徒步鞋", "sz": "拍大 1 码（37.5/38）· 燕麦奶茶色 + Vibram 黄金防滑底", "sp": "HOKA官旗 / 百亿补贴", "price": 1280, "raw_query": "HOKA Kaha 2 Low GTX 徒步鞋 女 燕麦 奶茶色 防水 正品", "raw_query_2": "", "share_text": "https://hokaoneone.m.tmall.com 【HOKA官方旗舰店 · HOKA Kaha 2 Low GTX 徒步鞋 女 燕麦 奶茶色 防水 正品】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=HOKA%20Kaha%202%20Low%20GTX%20%E5%BE%92%E6%AD%A5%E9%9E%8B%20%E5%A5%B3%20%E7%87%95%E9%BA%A6%20%E5%A5%B6%E8%8C%B6%E8%89%B2%20%E9%98%B2%E6%B0%B4%20%E6%AD%A3%E5%93%81", "app_scheme_2": ""}]}, {"num": "08", "short_cat": "奶茶/奶白轻量头盔", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 PST500盔", "fn": "迪卡侬 PST 500 女款哑光奶白轻量头盔", "sz": "S 码（52-55cm）· 哑光奶油白 / 燕麦白", "sp": "迪卡侬官方旗舰店", "price": 249, "raw_query": "迪卡侬旗舰店 PST 500 滑雪头盔 白色", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · 迪卡侬旗舰店 PST 500 滑雪头盔 白色】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20PST%20500%20%E6%BB%91%E9%9B%AA%E5%A4%B4%E7%9B%94%20%E7%99%BD%E8%89%B2", "app_scheme_2": ""}, {"tg": 1, "tier_name": "进阶", "sb": "GIRO / Smith 女盔", "fn": "GIRO Avera / Smith 亚洲版女款哑光白头盔", "sz": "S 码（52-55.5cm）· 哑光珍珠白 / 燕麦奶茶色", "sp": "日美海淘现货 / 百亿补贴", "price": 850, "raw_query": "GIRO Avera MIPS 滑雪头盔 女 亚洲版 白色 现货", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=34842206 【冷山雪具专营 · GIRO Avera MIPS 滑雪头盔 女 亚洲版 白色 现货】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=GIRO%20Avera%20MIPS%20%E6%BB%91%E9%9B%AA%E5%A4%B4%E7%9B%94%20%E5%A5%B3%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E7%99%BD%E8%89%B2%20%E7%8E%B0%E8%B4%A7", "app_scheme_2": ""}, {"tg": 2, "tier_name": "旗舰", "sb": "Anon WaveCel 盔", "fn": "Anon WaveCel 亚洲版奶白磁吸扣头盔", "sz": "S 码（52-55cm）· 哑光奶白 + 单手磁吸扣", "sp": "北美雪具海淘现货 / 冷山", "price": 1480, "raw_query": "Anon Logan WaveCel 亚洲版 滑雪头盔 白色 现货", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=34842206 【冷山雪具专营 · Anon Logan WaveCel 亚洲版 滑雪头盔 白色 现货】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Anon%20Logan%20WaveCel%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E6%BB%91%E9%9B%AA%E5%A4%B4%E7%9B%94%20%E7%99%BD%E8%89%B2%20%E7%8E%B0%E8%B4%A7", "app_scheme_2": ""}]}, {"num": "09", "short_cat": "白框香槟金大框防雾雪镜", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 G500雪镜", "fn": "迪卡侬 G500 亚洲版白框香槟片防雾雪镜", "sz": "亚洲版 S/M · 纯白框香槟玫瑰片（可卡近视）", "sp": "迪卡侬官方旗舰店", "price": 249, "raw_query": "迪卡侬旗舰店 G500 滑雪镜 防雾 白色", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · 迪卡侬旗舰店 G500 滑雪镜 防雾 白色】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20G500%20%E6%BB%91%E9%9B%AA%E9%95%9C%20%E9%98%B2%E9%9B%BE%20%E7%99%BD%E8%89%B2", "app_scheme_2": ""}, {"tg": 1, "tier_name": "进阶", "sb": "Oakley 白框粉金", "fn": "Oakley Line Miner M 白框玫瑰粉金雪镜", "sz": "M 号亚版（Low Bridge Fit）· 哑光纯白框 + Prizm 粉金片", "sp": "百亿补贴 / 亚马逊海外购", "price": 799, "raw_query": "Oakley Line Miner M 亚洲版 白框 粉金 Rose Gold 滑雪镜", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=68172606 【OAKLEY官方旗舰店 · Oakley Line Miner M 亚洲版 白框 粉金 Rose Gold 滑雪镜】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Oakley%20Line%20Miner%20M%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E7%99%BD%E6%A1%86%20%E7%B2%89%E9%87%91%20Rose%20Gold%20%E6%BB%91%E9%9B%AA%E9%95%9C", "app_scheme_2": ""}, {"tg": 2, "tier_name": "旗舰", "sb": "Anon / Smith磁吸", "fn": "Anon WM3 / Smith 4D 白框磁吸双片雪镜", "sz": "亚洲版女款 · 纯白框 + 香槟银/增光双镜片", "sp": "北美雪具海淘老店 / 冷山", "price": 1580, "raw_query": "Anon WM3 Smith 4D Mag 亚洲版 白框 滑雪镜 女 现货", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=34842206 【冷山雪具专营 · Anon WM3 Smith 4D Mag 亚洲版 白框 滑雪镜 女 现货】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Anon%20WM3%20Smith%204D%20Mag%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E7%99%BD%E6%A1%86%20%E6%BB%91%E9%9B%AA%E9%95%9C%20%E5%A5%B3%20%E7%8E%B0%E8%B4%A7", "app_scheme_2": ""}]}, {"num": "10", "short_cat": "V脸护脸 & 针织帽巾", "preset_idx": [0, 1, 2], "sweet_idx": 0, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬护脸+连帽", "fn": "迪卡侬透气护脸 + 奶白针织连帽围巾", "sz": "女款均码 · 透气导气护脸 + 奶白连帽围巾", "sp": "迪卡侬官旗 + 针织买手店", "price": 139, "raw_query": "巴拉克拉法帽 女 奶白 针织 连帽围巾", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · 巴拉克拉法帽 女 奶白 针织 连帽围巾】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E5%B7%B4%E6%8B%89%E5%85%8B%E6%8B%89%E6%B3%95%E5%B8%BD%20%E5%A5%B3%20%E5%A5%B6%E7%99%BD%20%E9%92%88%E7%BB%87%20%E8%BF%9E%E5%B8%BD%E5%9B%B4%E5%B7%BE", "app_scheme_2": ""}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和护脸+鸟帽", "fn": "伯希和羊毛护脸 + 始祖鸟大鸟标针织冷帽", "sz": "奶白羊毛护脸 + Bird Head 经典灰白/黑白冷帽", "sp": "伯希和官旗 + 北美海淘店", "price": 429, "raw_query": "始祖鸟 Bird Head Toque 冷帽 灰色 白色 黑色 海淘 正品", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=71631230 【伯希和官方旗舰店 · 始祖鸟 Bird Head Toque 冷帽 灰色 白色 黑色 海淘 正品】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E5%A7%8B%E7%A5%96%E9%B8%9F%20Bird%20Head%20Toque%20%E5%86%B7%E5%B8%BD%20%E7%81%B0%E8%89%B2%20%E7%99%BD%E8%89%B2%20%E9%BB%91%E8%89%B2%20%E6%B5%B7%E6%B7%98%20%E6%AD%A3%E5%93%81", "app_scheme_2": ""}, {"tg": 2, "tier_name": "旗舰", "sb": "Acne 围巾 + 冷帽", "fn": "Acne Studios 羊毛格纹围巾 + 浅色冷帽", "sz": "Acne 粉蓝格纹/燕麦围巾 + 浅灰白针织冷帽", "sp": "SSENSE / Cettire 海淘现货", "price": 1280, "raw_query": "Acne Studios 围巾 马海毛 格纹 燕麦白 海淘 正品", "raw_query_2": "", "share_text": "https://s.m.taobao.com/h5?q=Acne%20Studios%20%E5%9B%B4%E5%B7%BE%20%E9%A9%AC%E6%B5%B7%E6%AF%9B%20%E6%A0%BC%E7%BA%B9%20%E7%87%95%E9%BA%A6%E7%99%BD%20%E6%B5%B7%E6%B7%98%20%E6%AD%A3%E5%93%81 【Acne Studios 围巾 马海毛 格纹 燕麦白 海淘 正品】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Acne%20Studios%20%E5%9B%B4%E5%B7%BE%20%E9%A9%AC%E6%B5%B7%E6%AF%9B%20%E6%A0%BC%E7%BA%B9%20%E7%87%95%E9%BA%A6%E7%99%BD%20%E6%B5%B7%E6%B7%98%20%E6%AD%A3%E5%93%81", "app_scheme_2": ""}]}, {"num": "11", "short_cat": "奶白闷指手套 + 触屏胆", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬双层手套", "fn": "迪卡侬 奶油白防水闷指手套 + 触屏胆", "sz": "女款 S 码 · 奶油白闷指外层 + 触屏内胆", "sp": "迪卡侬官方旗舰店", "price": 189, "raw_query": "迪卡侬旗舰店 滑雪手套 女 白色 并指 触屏内胆", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · 迪卡侬旗舰店 滑雪手套 女 白色 并指 触屏内胆】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20%E6%BB%91%E9%9B%AA%E6%89%8B%E5%A5%97%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E5%B9%B6%E6%8C%87%20%E8%A7%A6%E5%B1%8F%E5%86%85%E8%83%86", "app_scheme_2": ""}, {"tg": 1, "tier_name": "进阶", "sb": "Burton 奶白闷指", "fn": "Burton GORE-TEX 奶白闷指手套", "sz": "女款 S 码 · 奶油杏白 / 纯白（含可拆触屏胆）", "sp": "北美海淘现货 / 冷山雪具", "price": 459, "raw_query": "Burton GORE-TEX Under Mitt 手套 女 白色 现货", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=34842206 【冷山雪具专营 · Burton GORE-TEX Under Mitt 手套 女 白色 现货】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Burton%20GORE-TEX%20Under%20Mitt%20%E6%89%8B%E5%A5%97%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E7%8E%B0%E8%B4%A7", "app_scheme_2": ""}, {"tg": 2, "tier_name": "旗舰", "sb": "Hestra 奶白山羊皮", "fn": "Hestra 奶白软山羊皮滑雪手套", "sz": "女款 6~6.5 码 · 奶白 / 杏仁色三指或并指", "sp": "日本乐天海淘 / 欧洲雪具店", "price": 899, "raw_query": "Hestra 滑雪手套 女 白色 Off White 三指 并指 海淘", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=34842206 【冷山雪具专营 · Hestra 滑雪手套 女 白色 Off White 三指 并指 海淘】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Hestra%20%E6%BB%91%E9%9B%AA%E6%89%8B%E5%A5%97%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20Off%20White%20%E4%B8%89%E6%8C%87%20%E5%B9%B6%E6%8C%87%20%E6%B5%B7%E6%B7%98", "app_scheme_2": ""}]}, {"num": "12", "short_cat": "超薄无痕隐形护臀护膝", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "轻薄内穿护具套", "fn": "迪卡侬 / veboot 轻薄内穿隐形护臀护膝", "sz": "女款 S 码 · 高弹透气网布贴身无痕", "sp": "veboot旗舰店 / 迪卡侬", "price": 159, "raw_query": "veboot旗舰店 滑雪 护臀 护膝 女 隐形 轻薄", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=59991203 【迪卡侬官方旗舰店 · veboot旗舰店 滑雪 护臀 护膝 女 隐形 轻薄】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=veboot%E6%97%97%E8%88%B0%E5%BA%97%20%E6%BB%91%E9%9B%AA%20%E6%8A%A4%E8%87%80%20%E6%8A%A4%E8%86%9D%20%E5%A5%B3%20%E9%9A%90%E5%BD%A2%20%E8%BD%BB%E8%96%84", "app_scheme_2": ""}, {"tg": 1, "tier_name": "进阶", "sb": "PROPRO 超薄护具", "fn": "PROPRO 8mm 超薄无痕 D3O 护臀护膝", "sz": "女款 S 码 · 8mm 高腰无痕剪裁，内穿不显形", "sp": "PROPRO旗舰店（叠券）", "price": 368, "raw_query": "PROPRO D3O XRD 滑雪 隐形 护臀裤 女 超薄", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=156125466 【PROPRO旗舰店 · PROPRO D3O XRD 滑雪 隐形 护臀裤 女 超薄】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=PROPRO%20D3O%20XRD%20%E6%BB%91%E9%9B%AA%20%E9%9A%90%E5%BD%A2%20%E6%8A%A4%E8%87%80%E8%A3%A4%20%E5%A5%B3%20%E8%B6%85%E8%96%84", "app_scheme_2": ""}, {"tg": 2, "tier_name": "旗舰", "sb": "铠武者 / Sidas XRD", "fn": "铠武者 / Sidas 双层 XRD 隐形护臀护膝", "sz": "女款 XS 码 · 贴合尾椎与膝盖不易下滑", "sp": "日本乐天海淘 / 日代雪具店", "price": 1150, "raw_query": "铠武者 Sidas 滑雪 护臀 女 XRD 隐形 防摔短裤 现货", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=34842206 【冷山雪具专营 · 铠武者 Sidas 滑雪 护臀 女 XRD 隐形 防摔短裤 现货】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E9%93%A0%E6%AD%A6%E8%80%85%20Sidas%20%E6%BB%91%E9%9B%AA%20%E6%8A%A4%E8%87%80%20%E5%A5%B3%20XRD%20%E9%9A%90%E5%BD%A2%20%E9%98%B2%E6%91%94%E7%9F%AD%E8%A3%A4%20%E7%8E%B0%E8%B4%A7", "app_scheme_2": ""}]}, {"num": "13", "short_cat": "东北极寒贴心小物包", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "基础暖贴冰爪包", "fn": "分部位暖贴组 + 曼秀雷敦唇膏 + 防滑冰爪", "sz": "暖足15双+手机贴15片+腰腹20片+唇膏冰爪", "sp": "天猫超市（满减次日达）", "price": 89, "raw_query": "天猫超市 小林 袋鼠医生 暖足贴 迷你暖贴 润唇膏", "raw_query_2": "", "share_text": "https://chaoshi.m.tmall.com 【天猫超市自营 · 天猫超市 小林 袋鼠医生 暖足贴 迷你暖贴 润唇膏】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E5%A4%A9%E7%8C%AB%E8%B6%85%E5%B8%82%20%E5%B0%8F%E6%9E%97%20%E8%A2%8B%E9%BC%A0%E5%8C%BB%E7%94%9F%20%E6%9A%96%E8%B6%B3%E8%B4%B4%20%E8%BF%B7%E4%BD%A0%E6%9A%96%E8%B4%B4%20%E6%B6%A6%E5%94%87%E8%86%8F", "app_scheme_2": ""}, {"tg": 1, "tier_name": "进阶", "sb": "小林暖贴护肤包", "fn": "小林分部位暖贴 + 防晒唇膏护鼻防雾包", "sz": "小林暖贴组+安热沙+依泉+护鼻盐水+冰爪", "sp": "百亿补贴 + 天猫超市", "price": 199, "raw_query": "小林制药 暖足贴 依泉润唇膏 蔡司防雾湿巾", "raw_query_2": "", "share_text": "https://chaoshi.m.tmall.com 【天猫超市自营 · 小林制药 暖足贴 依泉润唇膏 蔡司防雾湿巾】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E5%B0%8F%E6%9E%97%E5%88%B6%E8%8D%AF%20%E6%9A%96%E8%B6%B3%E8%B4%B4%20%E4%BE%9D%E6%B3%89%E6%B6%A6%E5%94%87%E8%86%8F%20%E8%94%A1%E5%8F%B8%E9%98%B2%E9%9B%BE%E6%B9%BF%E5%B7%BE", "app_scheme_2": ""}, {"tg": 2, "tier_name": "旗舰", "sb": "象印杯+全套护理", "fn": "象印 170g 奶白超轻杯 + 极寒护理全套", "sz": "360ml 梦重力奶白杯 + 小林暖贴与护肤冰爪", "sp": "亚马逊海外购 + 百亿补贴", "price": 369, "raw_query": "象印 保温杯 轻量 360ml 白色 奶油白 百亿补贴", "raw_query_2": "", "share_text": "https://shop.m.taobao.com/shop/shop_index.htm?shop_id=61360986 【象印官方旗舰店 · 象印 保温杯 轻量 360ml 白色 奶油白 百亿补贴】", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E8%B1%A1%E5%8D%B0%20%E4%BF%9D%E6%B8%A9%E6%9D%AF%20%E8%BD%BB%E9%87%8F%20360ml%20%E7%99%BD%E8%89%B2%20%E5%A5%B6%E6%B2%B9%E7%99%BD%20%E7%99%BE%E4%BA%BF%E8%A1%A5%E8%B4%B4", "app_scheme_2": ""}]}];
+var META = [{"num": "01", "short_cat": "半拉链保暖速干肌底套", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 BL500拉链", "fn": "迪卡侬 BL500 女款半拉链滑雪保暖套装", "sz": "女款 S（160/84A）· 雪山奶白 / 经典黑半拉链", "sp": "迪卡侬官方旗舰店", "price": 159, "raw_query": "迪卡侬旗舰店 BL500 半拉链 保暖内衣 女 白色", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=682165516746", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=682165516746", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=682165516746", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=682165516746", "pc_url_2": "", "exact_id": true, "exact_id_2": false}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和美利奴拉链", "fn": "伯希和 女款美利奴羊毛半拉链肌底套装", "sz": "女款 S（160/84A）· 冰川奶白 / 燕麦灰半拉链", "sp": "伯希和官旗（叠券）", "price": 369, "raw_query": "伯希和官方旗舰店 美利奴羊毛 半拉链 保暖内衣 女", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=1080361961582", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1080361961582", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=1080361961582", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=1080361961582", "pc_url_2": "", "exact_id": true, "exact_id_2": false}, {"tg": 2, "tier_name": "旗舰", "sb": "Smartwool 半拉链", "fn": "Smartwool 250 1/4 半拉链纯羊毛肌底套", "sz": "女款 XS · 雪山白 / 燕麦灰 / 经典黑半拉链", "sp": "亚马逊海外购 / 北美海淘现货", "price": 920, "raw_query": "Smartwool 250 1/4 半拉链 美利奴羊毛 女 海淘 现货", "raw_query_2": "", "share_text": "Smartwool 250 1/4 半拉链 美利奴羊毛 女 海淘 现货", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Smartwool%20250%201/4%20%E5%8D%8A%E6%8B%89%E9%93%BE%20%E7%BE%8E%E5%88%A9%E5%A5%B4%E7%BE%8A%E6%AF%9B%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E7%8E%B0%E8%B4%A7", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=Smartwool%20250%201/4%20%E5%8D%8A%E6%8B%89%E9%93%BE%20%E7%BE%8E%E5%88%A9%E5%A5%B4%E7%BE%8A%E6%AF%9B%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E7%8E%B0%E8%B4%A7", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=Smartwool%20250%201/4%20%E5%8D%8A%E6%8B%89%E9%93%BE%20%E7%BE%8E%E5%88%A9%E5%A5%B4%E7%BE%8A%E6%AF%9B%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E7%8E%B0%E8%B4%A7", "pc_url_2": "", "exact_id": false, "exact_id_2": false}]}, {"num": "02", "short_cat": "暖盾抓绒 / P棉锁温中层", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 MH500抓绒", "fn": "迪卡侬 MH500 女款象牙白修身抓绒衣", "sz": "女款 S（160/84A）· 象牙白 / 燕麦米立领", "sp": "迪卡侬官方旗舰店", "price": 149, "raw_query": "迪卡侬旗舰店 MH500 抓绒衣 女 白色 立领", "raw_query_2": "", "share_text": "迪卡侬旗舰店 MH500 抓绒衣 女 白色 立领", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20MH500%20%E6%8A%93%E7%BB%92%E8%A1%A3%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E7%AB%8B%E9%A2%86", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20MH500%20%E6%8A%93%E7%BB%92%E8%A1%A3%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E7%AB%8B%E9%A2%86", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20MH500%20%E6%8A%93%E7%BB%92%E8%A1%A3%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E7%AB%8B%E9%A2%86", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和 P棉/暖盾", "fn": "伯希和 金标 P棉棉服（或暖盾抓绒）", "sz": "女款 S · 冰川奶白 / 象牙白（轻薄拒水锁温）", "sp": "伯希和官旗 / 百亿补贴", "price": 399, "raw_query": "伯希和 金标 P棉 棉服 暖盾 女 白色", "raw_query_2": "", "share_text": "伯希和 金标 P棉 棉服 暖盾 女 白色", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E4%BC%AF%E5%B8%8C%E5%92%8C%20%E9%87%91%E6%A0%87%20P%E6%A3%89%20%E6%A3%89%E6%9C%8D%20%E6%9A%96%E7%9B%BE%20%E5%A5%B3%20%E7%99%BD%E8%89%B2", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E4%BC%AF%E5%B8%8C%E5%92%8C%20%E9%87%91%E6%A0%87%20P%E6%A3%89%20%E6%A3%89%E6%9C%8D%20%E6%9A%96%E7%9B%BE%20%E5%A5%B3%20%E7%99%BD%E8%89%B2", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E4%BC%AF%E5%B8%8C%E5%92%8C%20%E9%87%91%E6%A0%87%20P%E6%A3%89%20%E6%A3%89%E6%9C%8D%20%E6%9A%96%E7%9B%BE%20%E5%A5%B3%20%E7%99%BD%E8%89%B2", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 2, "tier_name": "旗舰", "sb": "Patagonia / 鸟棉服", "fn": "Patagonia Nano Puff 轻量 P棉棉服", "sz": "女款 XS · 雾灰 / 象牙白（或始祖鸟 Atom）", "sp": "亚马逊海外购 / 北美户外老店", "price": 1080, "raw_query": "Patagonia Nano Puff P棉 棉服 女 海淘 现货", "raw_query_2": "", "share_text": "Patagonia Nano Puff P棉 棉服 女 海淘 现货", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Patagonia%20Nano%20Puff%20P%E6%A3%89%20%E6%A3%89%E6%9C%8D%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E7%8E%B0%E8%B4%A7", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=Patagonia%20Nano%20Puff%20P%E6%A3%89%20%E6%A3%89%E6%9C%8D%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E7%8E%B0%E8%B4%A7", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=Patagonia%20Nano%20Puff%20P%E6%A3%89%20%E6%A3%89%E6%9C%8D%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E7%8E%B0%E8%B4%A7", "pc_url_2": "", "exact_id": false, "exact_id_2": false}]}, {"num": "03", "short_cat": "修身微喇 3L 滑雪服", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 SNB500套", "fn": "迪卡侬 SNB500 女款冰川白滑雪服套装", "sz": "女款 XS/S · 冰川纯白上衣 + 高腰防风背带裤", "sp": "迪卡侬官方旗舰店", "price": 799, "raw_query": "迪卡侬旗舰店 滑雪服 女 白色 背带裤", "raw_query_2": "", "share_text": "迪卡侬旗舰店 滑雪服 女 白色 背带裤", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20%E6%BB%91%E9%9B%AA%E6%9C%8D%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E8%83%8C%E5%B8%A6%E8%A3%A4", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20%E6%BB%91%E9%9B%AA%E6%9C%8D%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E8%83%8C%E5%B8%A6%E8%A3%A4", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20%E6%BB%91%E9%9B%AA%E6%9C%8D%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E8%83%8C%E5%B8%A6%E8%A3%A4", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和 3L 雪服套", "fn": "伯希和 女款 3L 冰川白微喇背带滑雪服", "sz": "女款 XS/S · 冰川白 / 燕麦白微喇背带套", "sp": "伯希和官旗（叠券）", "price": 1099, "raw_query": "伯希和官方旗舰店 3L 滑雪服套装 女 白色 微喇", "raw_query_2": "", "share_text": "伯希和官方旗舰店 3L 滑雪服套装 女 白色 微喇", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E4%BC%AF%E5%B8%8C%E5%92%8C%E5%AE%98%E6%96%B9%E6%97%97%E8%88%B0%E5%BA%97%203L%20%E6%BB%91%E9%9B%AA%E6%9C%8D%E5%A5%97%E8%A3%85%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E5%BE%AE%E5%96%87", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E4%BC%AF%E5%B8%8C%E5%92%8C%E5%AE%98%E6%96%B9%E6%97%97%E8%88%B0%E5%BA%97%203L%20%E6%BB%91%E9%9B%AA%E6%9C%8D%E5%A5%97%E8%A3%85%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E5%BE%AE%E5%96%87", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E4%BC%AF%E5%B8%8C%E5%92%8C%E5%AE%98%E6%96%B9%E6%97%97%E8%88%B0%E5%BA%97%203L%20%E6%BB%91%E9%9B%AA%E6%9C%8D%E5%A5%97%E8%A3%85%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E5%BE%AE%E5%96%87", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 2, "tier_name": "旗舰", "sb": "凯乐石 + Burton", "fn": "凯乐石 MONT X 硬壳 + Burton 微喇雪裤", "sz": "MONT X 象牙白 XS/S + Burton 黑背带裤 XS/S", "sp": "百亿补贴 + 北美雪具买手店", "price": 3030, "raw_query": "凯乐石 MONT X 女 象牙白 GORE-TEX", "raw_query_2": "Burton Avalon Gloria 背带滑雪裤 女 黑色 现货", "share_text": "凯乐石 MONT X 女 象牙白 GORE-TEX", "share_text_2": "Burton Avalon Gloria 背带滑雪裤 女 黑色 现货", "app_scheme": "taobao://s.taobao.com/search?q=%E5%87%AF%E4%B9%90%E7%9F%B3%20MONT%20X%20%E5%A5%B3%20%E8%B1%A1%E7%89%99%E7%99%BD%20GORE-TEX", "app_scheme_2": "taobao://s.taobao.com/search?q=Burton%20Avalon%20Gloria%20%E8%83%8C%E5%B8%A6%E6%BB%91%E9%9B%AA%E8%A3%A4%20%E5%A5%B3%20%E9%BB%91%E8%89%B2%20%E7%8E%B0%E8%B4%A7", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E5%87%AF%E4%B9%90%E7%9F%B3%20MONT%20X%20%E5%A5%B3%20%E8%B1%A1%E7%89%99%E7%99%BD%20GORE-TEX", "m_h5_url_2": "https://main.m.taobao.com/search/index.html?search=Burton%20Avalon%20Gloria%20%E8%83%8C%E5%B8%A6%E6%BB%91%E9%9B%AA%E8%A3%A4%20%E5%A5%B3%20%E9%BB%91%E8%89%B2%20%E7%8E%B0%E8%B4%A7", "pc_url": "https://s.taobao.com/search?q=%E5%87%AF%E4%B9%90%E7%9F%B3%20MONT%20X%20%E5%A5%B3%20%E8%B1%A1%E7%89%99%E7%99%BD%20GORE-TEX", "pc_url_2": "https://s.taobao.com/search?q=Burton%20Avalon%20Gloria%20%E8%83%8C%E5%B8%A6%E6%BB%91%E9%9B%AA%E8%A3%A4%20%E5%A5%B3%20%E9%BB%91%E8%89%B2%20%E7%8E%B0%E8%B4%A7", "exact_id": false, "exact_id_2": false}]}, {"num": "04", "short_cat": "奶油白短款泡芙羽绒", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬奶白羽绒", "fn": "迪卡侬 MT100 女款象牙白高蓬连帽羽绒", "sz": "女款 S（160/84A）· 哑光象牙白连帽款", "sp": "迪卡侬官方旗舰店", "price": 499, "raw_query": "迪卡侬旗舰店 MT100 羽绒服 女 白色 连帽", "raw_query_2": "", "share_text": "迪卡侬旗舰店 MT100 羽绒服 女 白色 连帽", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20MT100%20%E7%BE%BD%E7%BB%92%E6%9C%8D%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E8%BF%9E%E5%B8%BD", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20MT100%20%E7%BE%BD%E7%BB%92%E6%9C%8D%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E8%BF%9E%E5%B8%BD", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20MT100%20%E7%BE%BD%E7%BB%92%E6%9C%8D%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E8%BF%9E%E5%B8%BD", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和冰川白鹅绒", "fn": "伯希和 白鹿同款冰川白 700+ 鹅绒泡芙服", "sz": "女款 S（160/84A）· 冰川奶白短廓形", "sp": "伯希和官旗 / 百亿补贴", "price": 899, "raw_query": "伯希和 鹅绒 羽绒服 女 白色 泡芙 白鹿", "raw_query_2": "", "share_text": "伯希和 鹅绒 羽绒服 女 白色 泡芙 白鹿", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E4%BC%AF%E5%B8%8C%E5%92%8C%20%E9%B9%85%E7%BB%92%20%E7%BE%BD%E7%BB%92%E6%9C%8D%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E6%B3%A1%E8%8A%99%20%E7%99%BD%E9%B9%BF", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E4%BC%AF%E5%B8%8C%E5%92%8C%20%E9%B9%85%E7%BB%92%20%E7%BE%BD%E7%BB%92%E6%9C%8D%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E6%B3%A1%E8%8A%99%20%E7%99%BD%E9%B9%BF", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E4%BC%AF%E5%B8%8C%E5%92%8C%20%E9%B9%85%E7%BB%92%20%E7%BE%BD%E7%BB%92%E6%9C%8D%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E6%B3%A1%E8%8A%99%20%E7%99%BD%E9%B9%BF", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 2, "tier_name": "旗舰", "sb": "lululemon 泡芙", "fn": "lululemon Wunder Puff 短款鹅绒泡芙服", "sz": "女款 2/4 码 · Bone 骨白色（可拆帽）", "sp": "加澳海淘现货 / 百亿补贴", "price": 1680, "raw_query": "lululemon Wunder Puff 短款 羽绒服 骨白 现货", "raw_query_2": "", "share_text": "lululemon Wunder Puff 短款 羽绒服 骨白 现货", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=lululemon%20Wunder%20Puff%20%E7%9F%AD%E6%AC%BE%20%E7%BE%BD%E7%BB%92%E6%9C%8D%20%E9%AA%A8%E7%99%BD%20%E7%8E%B0%E8%B4%A7", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=lululemon%20Wunder%20Puff%20%E7%9F%AD%E6%AC%BE%20%E7%BE%BD%E7%BB%92%E6%9C%8D%20%E9%AA%A8%E7%99%BD%20%E7%8E%B0%E8%B4%A7", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=lululemon%20Wunder%20Puff%20%E7%9F%AD%E6%AC%BE%20%E7%BE%BD%E7%BB%92%E6%9C%8D%20%E9%AA%A8%E7%99%BD%20%E7%8E%B0%E8%B4%A7", "pc_url_2": "", "exact_id": false, "exact_id_2": false}]}, {"num": "05", "short_cat": "高腰防风软壳微喇裤", "preset_idx": [0, 1, 2], "sweet_idx": 2, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 SH500裤", "fn": "迪卡侬 SH500 女款高腰防风加绒软壳裤", "sz": "女款 S（160/68A）· 燕麦米白 / 经典黑", "sp": "迪卡侬官方旗舰店", "price": 229, "raw_query": "迪卡侬旗舰店 SH500 软壳裤 防风 女", "raw_query_2": "", "share_text": "迪卡侬旗舰店 SH500 软壳裤 防风 女", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20SH500%20%E8%BD%AF%E5%A3%B3%E8%A3%A4%20%E9%98%B2%E9%A3%8E%20%E5%A5%B3", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20SH500%20%E8%BD%AF%E5%A3%B3%E8%A3%A4%20%E9%98%B2%E9%A3%8E%20%E5%A5%B3", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20SH500%20%E8%BD%AF%E5%A3%B3%E8%A3%A4%20%E9%98%B2%E9%A3%8E%20%E5%A5%B3", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和软壳微喇裤", "fn": "伯希和 女款高腰防风加绒软壳微喇长裤", "sz": "女款 S 常规九分款 · 奶白 / 烟灰黑", "sp": "伯希和官旗（叠券）", "price": 259, "raw_query": "伯希和官方旗舰店 软壳 微喇裤 女 防风 高腰", "raw_query_2": "", "share_text": "伯希和官方旗舰店 软壳 微喇裤 女 防风 高腰", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E4%BC%AF%E5%B8%8C%E5%92%8C%E5%AE%98%E6%96%B9%E6%97%97%E8%88%B0%E5%BA%97%20%E8%BD%AF%E5%A3%B3%20%E5%BE%AE%E5%96%87%E8%A3%A4%20%E5%A5%B3%20%E9%98%B2%E9%A3%8E%20%E9%AB%98%E8%85%B0", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E4%BC%AF%E5%B8%8C%E5%92%8C%E5%AE%98%E6%96%B9%E6%97%97%E8%88%B0%E5%BA%97%20%E8%BD%AF%E5%A3%B3%20%E5%BE%AE%E5%96%87%E8%A3%A4%20%E5%A5%B3%20%E9%98%B2%E9%A3%8E%20%E9%AB%98%E8%85%B0", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E4%BC%AF%E5%B8%8C%E5%92%8C%E5%AE%98%E6%96%B9%E6%97%97%E8%88%B0%E5%BA%97%20%E8%BD%AF%E5%A3%B3%20%E5%BE%AE%E5%96%87%E8%A3%A4%20%E5%A5%B3%20%E9%98%B2%E9%A3%8E%20%E9%AB%98%E8%85%B0", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 2, "tier_name": "旗舰", "sb": "lululemon Groove", "fn": "lululemon Groove 亚洲版高腰微喇长裤", "sz": "Asia Fit S 码（或 28\" 2/4 码）· 黑/骨白", "sp": "澳加海淘现货 / 百亿补贴", "price": 680, "raw_query": "lululemon Groove 高腰 微喇裤 女 亚洲版 现货", "raw_query_2": "", "share_text": "lululemon Groove 高腰 微喇裤 女 亚洲版 现货", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=lululemon%20Groove%20%E9%AB%98%E8%85%B0%20%E5%BE%AE%E5%96%87%E8%A3%A4%20%E5%A5%B3%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E7%8E%B0%E8%B4%A7", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=lululemon%20Groove%20%E9%AB%98%E8%85%B0%20%E5%BE%AE%E5%96%87%E8%A3%A4%20%E5%A5%B3%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E7%8E%B0%E8%B4%A7", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=lululemon%20Groove%20%E9%AB%98%E8%85%B0%20%E5%BE%AE%E5%96%87%E8%A3%A4%20%E5%A5%B3%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E7%8E%B0%E8%B4%A7", "pc_url_2": "", "exact_id": false, "exact_id_2": false}]}, {"num": "06", "short_cat": "雪花羊毛滑雪袜（2双）", "preset_idx": [0, 1, 2], "sweet_idx": 0, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬羊毛袜×2", "fn": "迪卡侬 WEDZE 500 羊毛高筒滑雪袜 2 双", "sz": "35-38 码 · 奶油白 / 燕麦浅灰 × 2 双", "sp": "迪卡侬官方旗舰店", "price": 120, "raw_query": "迪卡侬旗舰店 羊毛 滑雪袜 女 35-38 白色", "raw_query_2": "", "share_text": "迪卡侬旗舰店 羊毛 滑雪袜 女 35-38 白色", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20%E7%BE%8A%E6%AF%9B%20%E6%BB%91%E9%9B%AA%E8%A2%9C%20%E5%A5%B3%2035-38%20%E7%99%BD%E8%89%B2", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20%E7%BE%8A%E6%AF%9B%20%E6%BB%91%E9%9B%AA%E8%A2%9C%20%E5%A5%B3%2035-38%20%E7%99%BD%E8%89%B2", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20%E7%BE%8A%E6%AF%9B%20%E6%BB%91%E9%9B%AA%E8%A2%9C%20%E5%A5%B3%2035-38%20%E7%99%BD%E8%89%B2", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和羊毛袜×2", "fn": "伯希和 / UTO 高比例美利奴滑雪袜 2 双", "sz": "35-38 码 · 雪山奶白 / 燕麦浅灰 × 2 双", "sp": "伯希和 / UTO官旗（叠券）", "price": 138, "raw_query": "伯希和 UTO 美利奴羊毛 滑雪袜 女 白色", "raw_query_2": "", "share_text": "伯希和 UTO 美利奴羊毛 滑雪袜 女 白色", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E4%BC%AF%E5%B8%8C%E5%92%8C%20UTO%20%E7%BE%8E%E5%88%A9%E5%A5%B4%E7%BE%8A%E6%AF%9B%20%E6%BB%91%E9%9B%AA%E8%A2%9C%20%E5%A5%B3%20%E7%99%BD%E8%89%B2", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E4%BC%AF%E5%B8%8C%E5%92%8C%20UTO%20%E7%BE%8E%E5%88%A9%E5%A5%B4%E7%BE%8A%E6%AF%9B%20%E6%BB%91%E9%9B%AA%E8%A2%9C%20%E5%A5%B3%20%E7%99%BD%E8%89%B2", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E4%BC%AF%E5%B8%8C%E5%92%8C%20UTO%20%E7%BE%8E%E5%88%A9%E5%A5%B4%E7%BE%8A%E6%AF%9B%20%E6%BB%91%E9%9B%AA%E8%A2%9C%20%E5%A5%B3%20%E7%99%BD%E8%89%B2", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 2, "tier_name": "旗舰", "sb": "Smartwool 袜×2", "fn": "Smartwool Performance Ski 美利奴滑雪袜 2 双", "sz": "女款 S/M（35-38 码）· 雪山印花 / 燕麦冰灰 × 2双", "sp": "亚马逊海外购 / 北美海淘现货", "price": 268, "raw_query": "Smartwool Performance Ski 滑雪袜 美利奴羊毛 女 海淘 正品", "raw_query_2": "", "share_text": "Smartwool Performance Ski 滑雪袜 美利奴羊毛 女 海淘 正品", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Smartwool%20Performance%20Ski%20%E6%BB%91%E9%9B%AA%E8%A2%9C%20%E7%BE%8E%E5%88%A9%E5%A5%B4%E7%BE%8A%E6%AF%9B%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E6%AD%A3%E5%93%81", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=Smartwool%20Performance%20Ski%20%E6%BB%91%E9%9B%AA%E8%A2%9C%20%E7%BE%8E%E5%88%A9%E5%A5%B4%E7%BE%8A%E6%AF%9B%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E6%AD%A3%E5%93%81", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=Smartwool%20Performance%20Ski%20%E6%BB%91%E9%9B%AA%E8%A2%9C%20%E7%BE%8E%E5%88%A9%E5%A5%B4%E7%BE%8A%E6%AF%9B%20%E5%A5%B3%20%E6%B5%B7%E6%B7%98%20%E6%AD%A3%E5%93%81", "pc_url_2": "", "exact_id": false, "exact_id_2": false}]}, {"num": "07", "short_cat": "高颜值防滑雪地靴（9款）", "preset_idx": [0, 3, 6], "sweet_idx": 3, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬毛领系带靴", "fn": "迪卡侬 SH500 奶油燕麦毛领系带防水靴", "sz": "拍大 1 码（37/38）· 奶油燕麦白 + 羊毛毡毛领止滑底", "sp": "迪卡侬官方旗舰店", "price": 349, "raw_query": "迪卡侬旗舰店 SH500 雪地靴 女 防水 米白 系带", "raw_query_2": "", "share_text": "迪卡侬旗舰店 SH500 雪地靴 女 防水 米白 系带", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20SH500%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E7%B1%B3%E7%99%BD%20%E7%B3%BB%E5%B8%A6", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20SH500%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E7%B1%B3%E7%99%BD%20%E7%B3%BB%E5%B8%A6", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20SH500%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E7%B1%B3%E7%99%BD%20%E7%B3%BB%E5%B8%A6", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 0, "tier_name": "入门", "sb": "斯凯奇奶茶雪饼靴", "fn": "斯凯奇 燕麦奶茶轻弹厚底保暖雪饼面包靴", "sz": "拍大 1 码（37/38）· 燕麦奶茶泡芙面 + 轻弹锯齿厚底", "sp": "百亿补贴 / 斯凯奇官旗", "price": 369, "raw_query": "斯凯奇 雪饼靴 雪地靴 女 厚底 奶茶 米色 保暖", "raw_query_2": "", "share_text": "斯凯奇 雪饼靴 雪地靴 女 厚底 奶茶 米色 保暖", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E6%96%AF%E5%87%AF%E5%A5%87%20%E9%9B%AA%E9%A5%BC%E9%9D%B4%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E5%8E%9A%E5%BA%95%20%E5%A5%B6%E8%8C%B6%20%E7%B1%B3%E8%89%B2%20%E4%BF%9D%E6%9A%96", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E6%96%AF%E5%87%AF%E5%A5%87%20%E9%9B%AA%E9%A5%BC%E9%9D%B4%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E5%8E%9A%E5%BA%95%20%E5%A5%B6%E8%8C%B6%20%E7%B1%B3%E8%89%B2%20%E4%BF%9D%E6%9A%96", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E6%96%AF%E5%87%AF%E5%A5%87%20%E9%9B%AA%E9%A5%BC%E9%9D%B4%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E5%8E%9A%E5%BA%95%20%E5%A5%B6%E8%8C%B6%20%E7%B1%B3%E8%89%B2%20%E4%BF%9D%E6%9A%96", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 0, "tier_name": "入门", "sb": "Rockfish 甜妹毛靴", "fn": "Rockfish 厚底翻毛系带毛毛雪地短靴", "sz": "拍大 1 码（37/38）· 栗棕翻毛皮 + 奶油白羊羔绒护领", "sp": "韩国免税直邮 / 百亿补贴", "price": 429, "raw_query": "Rockfish 雪地靴 女 厚底 防泼水 栗色 毛毛 正品", "raw_query_2": "", "share_text": "Rockfish 雪地靴 女 厚底 防泼水 栗色 毛毛 正品", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Rockfish%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E5%8E%9A%E5%BA%95%20%E9%98%B2%E6%B3%BC%E6%B0%B4%20%E6%A0%97%E8%89%B2%20%E6%AF%9B%E6%AF%9B%20%E6%AD%A3%E5%93%81", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=Rockfish%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E5%8E%9A%E5%BA%95%20%E9%98%B2%E6%B3%BC%E6%B0%B4%20%E6%A0%97%E8%89%B2%20%E6%AF%9B%E6%AF%9B%20%E6%AD%A3%E5%93%81", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=Rockfish%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E5%8E%9A%E5%BA%95%20%E9%98%B2%E6%B3%BC%E6%B0%B4%20%E6%A0%97%E8%89%B2%20%E6%AF%9B%E6%AF%9B%20%E6%AD%A3%E5%93%81", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 1, "tier_name": "进阶", "sb": "哥伦比亚奶茶系带", "fn": "Columbia Moritza 燕麦奶茶毛领系带防水靴", "sz": "拍大 1 码（37.5/38）· 燕麦奶茶色 + 热反射防水内里", "sp": "亚马逊海外购 / Columbia官旗", "price": 689, "raw_query": "Columbia哥伦比亚 Moritza 雪地靴 女 防水 米色 奶茶", "raw_query_2": "", "share_text": "Columbia哥伦比亚 Moritza 雪地靴 女 防水 米色 奶茶", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Columbia%E5%93%A5%E4%BC%A6%E6%AF%94%E4%BA%9A%20Moritza%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E7%B1%B3%E8%89%B2%20%E5%A5%B6%E8%8C%B6", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=Columbia%E5%93%A5%E4%BC%A6%E6%AF%94%E4%BA%9A%20Moritza%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E7%B1%B3%E8%89%B2%20%E5%A5%B6%E8%8C%B6", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=Columbia%E5%93%A5%E4%BC%A6%E6%AF%94%E4%BA%9A%20Moritza%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E7%B1%B3%E8%89%B2%20%E5%A5%B6%E8%8C%B6", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 1, "tier_name": "进阶", "sb": "迈乐奶茶山系短靴", "fn": "Merrell 迈乐 Moab Mid 燕麦奶茶止滑短靴", "sz": "拍大 1 码（37.5/38）· 燕麦奶茶沙色 + Vibram 止滑底", "sp": "亚马逊海外购 / 迈乐官旗", "price": 699, "raw_query": "Merrell迈乐 Moab Mid 防水 徒步鞋 雪地靴 女 沙色 奶茶", "raw_query_2": "", "share_text": "Merrell迈乐 Moab Mid 防水 徒步鞋 雪地靴 女 沙色 奶茶", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Merrell%E8%BF%88%E4%B9%90%20Moab%20Mid%20%E9%98%B2%E6%B0%B4%20%E5%BE%92%E6%AD%A5%E9%9E%8B%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E6%B2%99%E8%89%B2%20%E5%A5%B6%E8%8C%B6", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=Merrell%E8%BF%88%E4%B9%90%20Moab%20Mid%20%E9%98%B2%E6%B0%B4%20%E5%BE%92%E6%AD%A5%E9%9E%8B%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E6%B2%99%E8%89%B2%20%E5%A5%B6%E8%8C%B6", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=Merrell%E8%BF%88%E4%B9%90%20Moab%20Mid%20%E9%98%B2%E6%B0%B4%20%E5%BE%92%E6%AD%A5%E9%9E%8B%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E6%B2%99%E8%89%B2%20%E5%A5%B6%E8%8C%B6", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 1, "tier_name": "进阶", "sb": "UGG 5cm真厚底", "fn": "UGG Classic Ultra Mini Platform 厚底超短筒", "sz": "拍大 1 码（37/38）· 经典栗色 + 5cm 三层厚底超短筒", "sp": "百亿补贴 / 亚马逊海外购", "price": 799, "raw_query": "UGG Ultra Mini Platform 厚底 超短筒 雪地靴 女 栗色 正品", "raw_query_2": "", "share_text": "UGG Ultra Mini Platform 厚底 超短筒 雪地靴 女 栗色 正品", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=UGG%20Ultra%20Mini%20Platform%20%E5%8E%9A%E5%BA%95%20%E8%B6%85%E7%9F%AD%E7%AD%92%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E6%A0%97%E8%89%B2%20%E6%AD%A3%E5%93%81", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=UGG%20Ultra%20Mini%20Platform%20%E5%8E%9A%E5%BA%95%20%E8%B6%85%E7%9F%AD%E7%AD%92%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E6%A0%97%E8%89%B2%20%E6%AD%A3%E5%93%81", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=UGG%20Ultra%20Mini%20Platform%20%E5%8E%9A%E5%BA%95%20%E8%B6%85%E7%9F%AD%E7%AD%92%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E6%A0%97%E8%89%B2%20%E6%AD%A3%E5%93%81", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 2, "tier_name": "旗舰", "sb": "SOREL 奶茶波浪底", "fn": "SOREL Kinetic Conquest 奶茶波浪底防水靴", "sz": "拍大 1 码（37.5/38）· 浅奶茶毛毡领 + 白色波浪锯齿底", "sp": "亚马逊海外购 / 北美海淘", "price": 1080, "raw_query": "SOREL Kinetic Impact Conquest 雪地靴 女 防水 奶茶 米色 海淘", "raw_query_2": "", "share_text": "SOREL Kinetic Impact Conquest 雪地靴 女 防水 奶茶 米色 海淘", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=SOREL%20Kinetic%20Impact%20Conquest%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E5%A5%B6%E8%8C%B6%20%E7%B1%B3%E8%89%B2%20%E6%B5%B7%E6%B7%98", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=SOREL%20Kinetic%20Impact%20Conquest%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E5%A5%B6%E8%8C%B6%20%E7%B1%B3%E8%89%B2%20%E6%B5%B7%E6%B7%98", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=SOREL%20Kinetic%20Impact%20Conquest%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E5%A5%B6%E8%8C%B6%20%E7%B1%B3%E8%89%B2%20%E6%B5%B7%E6%B7%98", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 2, "tier_name": "旗舰", "sb": "SOREL 奶油绒领靴", "fn": "SOREL Explorer III Joan 奶油绒领系带防水靴", "sz": "拍大 1 码（37.5/38）· 奶油燕麦麂皮 + 软绒护踝生胶底", "sp": "亚马逊海外购 / 北美海淘", "price": 980, "raw_query": "SOREL Explorer Joan 雪地靴 女 防水 系带 奶油白 米色 海淘", "raw_query_2": "", "share_text": "SOREL Explorer Joan 雪地靴 女 防水 系带 奶油白 米色 海淘", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=SOREL%20Explorer%20Joan%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E7%B3%BB%E5%B8%A6%20%E5%A5%B6%E6%B2%B9%E7%99%BD%20%E7%B1%B3%E8%89%B2%20%E6%B5%B7%E6%B7%98", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=SOREL%20Explorer%20Joan%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E7%B3%BB%E5%B8%A6%20%E5%A5%B6%E6%B2%B9%E7%99%BD%20%E7%B1%B3%E8%89%B2%20%E6%B5%B7%E6%B7%98", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=SOREL%20Explorer%20Joan%20%E9%9B%AA%E5%9C%B0%E9%9D%B4%20%E5%A5%B3%20%E9%98%B2%E6%B0%B4%20%E7%B3%BB%E5%B8%A6%20%E5%A5%B6%E6%B2%B9%E7%99%BD%20%E7%B1%B3%E8%89%B2%20%E6%B5%B7%E6%B7%98", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 2, "tier_name": "旗舰", "sb": "HOKA 奶茶黄金底", "fn": "HOKA Kaha 2 Low GTX 燕麦奶茶防水徒步鞋", "sz": "拍大 1 码（37.5/38）· 燕麦奶茶色 + Vibram 黄金防滑底", "sp": "HOKA官旗 / 百亿补贴", "price": 1280, "raw_query": "HOKA Kaha 2 Low GTX 徒步鞋 女 燕麦 奶茶色 防水 正品", "raw_query_2": "", "share_text": "HOKA Kaha 2 Low GTX 徒步鞋 女 燕麦 奶茶色 防水 正品", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=HOKA%20Kaha%202%20Low%20GTX%20%E5%BE%92%E6%AD%A5%E9%9E%8B%20%E5%A5%B3%20%E7%87%95%E9%BA%A6%20%E5%A5%B6%E8%8C%B6%E8%89%B2%20%E9%98%B2%E6%B0%B4%20%E6%AD%A3%E5%93%81", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=HOKA%20Kaha%202%20Low%20GTX%20%E5%BE%92%E6%AD%A5%E9%9E%8B%20%E5%A5%B3%20%E7%87%95%E9%BA%A6%20%E5%A5%B6%E8%8C%B6%E8%89%B2%20%E9%98%B2%E6%B0%B4%20%E6%AD%A3%E5%93%81", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=HOKA%20Kaha%202%20Low%20GTX%20%E5%BE%92%E6%AD%A5%E9%9E%8B%20%E5%A5%B3%20%E7%87%95%E9%BA%A6%20%E5%A5%B6%E8%8C%B6%E8%89%B2%20%E9%98%B2%E6%B0%B4%20%E6%AD%A3%E5%93%81", "pc_url_2": "", "exact_id": false, "exact_id_2": false}]}, {"num": "08", "short_cat": "奶茶/奶白轻量头盔", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 PST500盔", "fn": "迪卡侬 PST 500 女款哑光奶白轻量头盔", "sz": "S 码（52-55cm）· 哑光奶油白 / 燕麦白", "sp": "迪卡侬官方旗舰店", "price": 249, "raw_query": "迪卡侬旗舰店 PST 500 滑雪头盔 白色", "raw_query_2": "", "share_text": "迪卡侬旗舰店 PST 500 滑雪头盔 白色", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20PST%20500%20%E6%BB%91%E9%9B%AA%E5%A4%B4%E7%9B%94%20%E7%99%BD%E8%89%B2", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20PST%20500%20%E6%BB%91%E9%9B%AA%E5%A4%B4%E7%9B%94%20%E7%99%BD%E8%89%B2", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20PST%20500%20%E6%BB%91%E9%9B%AA%E5%A4%B4%E7%9B%94%20%E7%99%BD%E8%89%B2", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 1, "tier_name": "进阶", "sb": "GIRO / Smith 女盔", "fn": "GIRO Avera / Smith 亚洲版女款哑光白头盔", "sz": "S 码（52-55.5cm）· 哑光珍珠白 / 燕麦奶茶色", "sp": "日美海淘现货 / 百亿补贴", "price": 850, "raw_query": "GIRO Avera MIPS 滑雪头盔 女 亚洲版 白色 现货", "raw_query_2": "", "share_text": "GIRO Avera MIPS 滑雪头盔 女 亚洲版 白色 现货", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=GIRO%20Avera%20MIPS%20%E6%BB%91%E9%9B%AA%E5%A4%B4%E7%9B%94%20%E5%A5%B3%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E7%99%BD%E8%89%B2%20%E7%8E%B0%E8%B4%A7", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=GIRO%20Avera%20MIPS%20%E6%BB%91%E9%9B%AA%E5%A4%B4%E7%9B%94%20%E5%A5%B3%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E7%99%BD%E8%89%B2%20%E7%8E%B0%E8%B4%A7", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=GIRO%20Avera%20MIPS%20%E6%BB%91%E9%9B%AA%E5%A4%B4%E7%9B%94%20%E5%A5%B3%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E7%99%BD%E8%89%B2%20%E7%8E%B0%E8%B4%A7", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 2, "tier_name": "旗舰", "sb": "Anon WaveCel 盔", "fn": "Anon WaveCel 亚洲版奶白磁吸扣头盔", "sz": "S 码（52-55cm）· 哑光奶白 + 单手磁吸扣", "sp": "北美雪具海淘现货 / 冷山", "price": 1480, "raw_query": "Anon Logan WaveCel 亚洲版 滑雪头盔 白色 现货", "raw_query_2": "", "share_text": "Anon Logan WaveCel 亚洲版 滑雪头盔 白色 现货", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Anon%20Logan%20WaveCel%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E6%BB%91%E9%9B%AA%E5%A4%B4%E7%9B%94%20%E7%99%BD%E8%89%B2%20%E7%8E%B0%E8%B4%A7", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=Anon%20Logan%20WaveCel%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E6%BB%91%E9%9B%AA%E5%A4%B4%E7%9B%94%20%E7%99%BD%E8%89%B2%20%E7%8E%B0%E8%B4%A7", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=Anon%20Logan%20WaveCel%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E6%BB%91%E9%9B%AA%E5%A4%B4%E7%9B%94%20%E7%99%BD%E8%89%B2%20%E7%8E%B0%E8%B4%A7", "pc_url_2": "", "exact_id": false, "exact_id_2": false}]}, {"num": "09", "short_cat": "白框香槟金大框防雾雪镜", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 G500雪镜", "fn": "迪卡侬 G500 亚洲版白框香槟片防雾雪镜", "sz": "亚洲版 S/M · 纯白框香槟玫瑰片（可卡近视）", "sp": "迪卡侬官方旗舰店", "price": 249, "raw_query": "迪卡侬旗舰店 G500 滑雪镜 防雾 白色", "raw_query_2": "", "share_text": "迪卡侬旗舰店 G500 滑雪镜 防雾 白色", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20G500%20%E6%BB%91%E9%9B%AA%E9%95%9C%20%E9%98%B2%E9%9B%BE%20%E7%99%BD%E8%89%B2", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20G500%20%E6%BB%91%E9%9B%AA%E9%95%9C%20%E9%98%B2%E9%9B%BE%20%E7%99%BD%E8%89%B2", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20G500%20%E6%BB%91%E9%9B%AA%E9%95%9C%20%E9%98%B2%E9%9B%BE%20%E7%99%BD%E8%89%B2", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 1, "tier_name": "进阶", "sb": "Oakley 白框粉金", "fn": "Oakley Line Miner M 白框玫瑰粉金雪镜", "sz": "M 号亚版（Low Bridge Fit）· 哑光纯白框 + Prizm 粉金片", "sp": "百亿补贴 / 亚马逊海外购", "price": 799, "raw_query": "Oakley Line Miner M 亚洲版 白框 粉金 Rose Gold 滑雪镜", "raw_query_2": "", "share_text": "Oakley Line Miner M 亚洲版 白框 粉金 Rose Gold 滑雪镜", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Oakley%20Line%20Miner%20M%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E7%99%BD%E6%A1%86%20%E7%B2%89%E9%87%91%20Rose%20Gold%20%E6%BB%91%E9%9B%AA%E9%95%9C", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=Oakley%20Line%20Miner%20M%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E7%99%BD%E6%A1%86%20%E7%B2%89%E9%87%91%20Rose%20Gold%20%E6%BB%91%E9%9B%AA%E9%95%9C", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=Oakley%20Line%20Miner%20M%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E7%99%BD%E6%A1%86%20%E7%B2%89%E9%87%91%20Rose%20Gold%20%E6%BB%91%E9%9B%AA%E9%95%9C", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 2, "tier_name": "旗舰", "sb": "Anon / Smith磁吸", "fn": "Anon WM3 / Smith 4D 白框磁吸双片雪镜", "sz": "亚洲版女款 · 纯白框 + 香槟银/增光双镜片", "sp": "北美雪具海淘老店 / 冷山", "price": 1580, "raw_query": "Anon WM3 Smith 4D Mag 亚洲版 白框 滑雪镜 女 现货", "raw_query_2": "", "share_text": "Anon WM3 Smith 4D Mag 亚洲版 白框 滑雪镜 女 现货", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Anon%20WM3%20Smith%204D%20Mag%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E7%99%BD%E6%A1%86%20%E6%BB%91%E9%9B%AA%E9%95%9C%20%E5%A5%B3%20%E7%8E%B0%E8%B4%A7", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=Anon%20WM3%20Smith%204D%20Mag%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E7%99%BD%E6%A1%86%20%E6%BB%91%E9%9B%AA%E9%95%9C%20%E5%A5%B3%20%E7%8E%B0%E8%B4%A7", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=Anon%20WM3%20Smith%204D%20Mag%20%E4%BA%9A%E6%B4%B2%E7%89%88%20%E7%99%BD%E6%A1%86%20%E6%BB%91%E9%9B%AA%E9%95%9C%20%E5%A5%B3%20%E7%8E%B0%E8%B4%A7", "pc_url_2": "", "exact_id": false, "exact_id_2": false}]}, {"num": "10", "short_cat": "V脸护脸 & 针织帽巾", "preset_idx": [0, 1, 2], "sweet_idx": 0, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬护脸+连帽", "fn": "迪卡侬透气护脸 + 奶白针织连帽围巾", "sz": "女款均码 · 透气导气护脸 + 奶白连帽围巾", "sp": "迪卡侬官旗 + 针织买手店", "price": 139, "raw_query": "巴拉克拉法帽 女 奶白 针织 连帽围巾", "raw_query_2": "", "share_text": "巴拉克拉法帽 女 奶白 针织 连帽围巾", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E5%B7%B4%E6%8B%89%E5%85%8B%E6%8B%89%E6%B3%95%E5%B8%BD%20%E5%A5%B3%20%E5%A5%B6%E7%99%BD%20%E9%92%88%E7%BB%87%20%E8%BF%9E%E5%B8%BD%E5%9B%B4%E5%B7%BE", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E5%B7%B4%E6%8B%89%E5%85%8B%E6%8B%89%E6%B3%95%E5%B8%BD%20%E5%A5%B3%20%E5%A5%B6%E7%99%BD%20%E9%92%88%E7%BB%87%20%E8%BF%9E%E5%B8%BD%E5%9B%B4%E5%B7%BE", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E5%B7%B4%E6%8B%89%E5%85%8B%E6%8B%89%E6%B3%95%E5%B8%BD%20%E5%A5%B3%20%E5%A5%B6%E7%99%BD%20%E9%92%88%E7%BB%87%20%E8%BF%9E%E5%B8%BD%E5%9B%B4%E5%B7%BE", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和护脸+鸟帽", "fn": "伯希和羊毛护脸 + 始祖鸟大鸟标针织冷帽", "sz": "奶白羊毛护脸 + Bird Head 经典灰白/黑白冷帽", "sp": "伯希和官旗 + 北美海淘店", "price": 429, "raw_query": "始祖鸟 Bird Head Toque 冷帽 灰色 白色 黑色 海淘 正品", "raw_query_2": "", "share_text": "始祖鸟 Bird Head Toque 冷帽 灰色 白色 黑色 海淘 正品", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E5%A7%8B%E7%A5%96%E9%B8%9F%20Bird%20Head%20Toque%20%E5%86%B7%E5%B8%BD%20%E7%81%B0%E8%89%B2%20%E7%99%BD%E8%89%B2%20%E9%BB%91%E8%89%B2%20%E6%B5%B7%E6%B7%98%20%E6%AD%A3%E5%93%81", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E5%A7%8B%E7%A5%96%E9%B8%9F%20Bird%20Head%20Toque%20%E5%86%B7%E5%B8%BD%20%E7%81%B0%E8%89%B2%20%E7%99%BD%E8%89%B2%20%E9%BB%91%E8%89%B2%20%E6%B5%B7%E6%B7%98%20%E6%AD%A3%E5%93%81", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E5%A7%8B%E7%A5%96%E9%B8%9F%20Bird%20Head%20Toque%20%E5%86%B7%E5%B8%BD%20%E7%81%B0%E8%89%B2%20%E7%99%BD%E8%89%B2%20%E9%BB%91%E8%89%B2%20%E6%B5%B7%E6%B7%98%20%E6%AD%A3%E5%93%81", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 2, "tier_name": "旗舰", "sb": "Acne 围巾 + 冷帽", "fn": "Acne Studios 羊毛格纹围巾 + 浅色冷帽", "sz": "Acne 粉蓝格纹/燕麦围巾 + 浅灰白针织冷帽", "sp": "SSENSE / Cettire 海淘现货", "price": 1280, "raw_query": "Acne Studios 围巾 马海毛 格纹 燕麦白 海淘 正品", "raw_query_2": "", "share_text": "Acne Studios 围巾 马海毛 格纹 燕麦白 海淘 正品", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Acne%20Studios%20%E5%9B%B4%E5%B7%BE%20%E9%A9%AC%E6%B5%B7%E6%AF%9B%20%E6%A0%BC%E7%BA%B9%20%E7%87%95%E9%BA%A6%E7%99%BD%20%E6%B5%B7%E6%B7%98%20%E6%AD%A3%E5%93%81", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=Acne%20Studios%20%E5%9B%B4%E5%B7%BE%20%E9%A9%AC%E6%B5%B7%E6%AF%9B%20%E6%A0%BC%E7%BA%B9%20%E7%87%95%E9%BA%A6%E7%99%BD%20%E6%B5%B7%E6%B7%98%20%E6%AD%A3%E5%93%81", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=Acne%20Studios%20%E5%9B%B4%E5%B7%BE%20%E9%A9%AC%E6%B5%B7%E6%AF%9B%20%E6%A0%BC%E7%BA%B9%20%E7%87%95%E9%BA%A6%E7%99%BD%20%E6%B5%B7%E6%B7%98%20%E6%AD%A3%E5%93%81", "pc_url_2": "", "exact_id": false, "exact_id_2": false}]}, {"num": "11", "short_cat": "奶白闷指手套 + 触屏胆", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬双层手套", "fn": "迪卡侬 奶油白防水闷指手套 + 触屏胆", "sz": "女款 S 码 · 奶油白闷指外层 + 触屏内胆", "sp": "迪卡侬官方旗舰店", "price": 189, "raw_query": "迪卡侬旗舰店 滑雪手套 女 白色 并指 触屏内胆", "raw_query_2": "", "share_text": "迪卡侬旗舰店 滑雪手套 女 白色 并指 触屏内胆", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20%E6%BB%91%E9%9B%AA%E6%89%8B%E5%A5%97%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E5%B9%B6%E6%8C%87%20%E8%A7%A6%E5%B1%8F%E5%86%85%E8%83%86", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20%E6%BB%91%E9%9B%AA%E6%89%8B%E5%A5%97%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E5%B9%B6%E6%8C%87%20%E8%A7%A6%E5%B1%8F%E5%86%85%E8%83%86", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC%E6%97%97%E8%88%B0%E5%BA%97%20%E6%BB%91%E9%9B%AA%E6%89%8B%E5%A5%97%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E5%B9%B6%E6%8C%87%20%E8%A7%A6%E5%B1%8F%E5%86%85%E8%83%86", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 1, "tier_name": "进阶", "sb": "Burton 奶白闷指", "fn": "Burton GORE-TEX 奶白闷指手套", "sz": "女款 S 码 · 奶油杏白 / 纯白（含可拆触屏胆）", "sp": "北美海淘现货 / 冷山雪具", "price": 459, "raw_query": "Burton GORE-TEX Under Mitt 手套 女 白色 现货", "raw_query_2": "", "share_text": "Burton GORE-TEX Under Mitt 手套 女 白色 现货", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Burton%20GORE-TEX%20Under%20Mitt%20%E6%89%8B%E5%A5%97%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E7%8E%B0%E8%B4%A7", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=Burton%20GORE-TEX%20Under%20Mitt%20%E6%89%8B%E5%A5%97%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E7%8E%B0%E8%B4%A7", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=Burton%20GORE-TEX%20Under%20Mitt%20%E6%89%8B%E5%A5%97%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20%E7%8E%B0%E8%B4%A7", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 2, "tier_name": "旗舰", "sb": "Hestra 奶白山羊皮", "fn": "Hestra 奶白软山羊皮滑雪手套", "sz": "女款 6~6.5 码 · 奶白 / 杏仁色三指或并指", "sp": "日本乐天海淘 / 欧洲雪具店", "price": 899, "raw_query": "Hestra 滑雪手套 女 白色 Off White 三指 并指 海淘", "raw_query_2": "", "share_text": "Hestra 滑雪手套 女 白色 Off White 三指 并指 海淘", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=Hestra%20%E6%BB%91%E9%9B%AA%E6%89%8B%E5%A5%97%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20Off%20White%20%E4%B8%89%E6%8C%87%20%E5%B9%B6%E6%8C%87%20%E6%B5%B7%E6%B7%98", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=Hestra%20%E6%BB%91%E9%9B%AA%E6%89%8B%E5%A5%97%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20Off%20White%20%E4%B8%89%E6%8C%87%20%E5%B9%B6%E6%8C%87%20%E6%B5%B7%E6%B7%98", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=Hestra%20%E6%BB%91%E9%9B%AA%E6%89%8B%E5%A5%97%20%E5%A5%B3%20%E7%99%BD%E8%89%B2%20Off%20White%20%E4%B8%89%E6%8C%87%20%E5%B9%B6%E6%8C%87%20%E6%B5%B7%E6%B7%98", "pc_url_2": "", "exact_id": false, "exact_id_2": false}]}, {"num": "12", "short_cat": "超薄无痕隐形护臀护膝", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "轻薄内穿护具套", "fn": "迪卡侬 / veboot 轻薄内穿隐形护臀护膝", "sz": "女款 S 码 · 高弹透气网布贴身无痕", "sp": "veboot旗舰店 / 迪卡侬", "price": 159, "raw_query": "veboot旗舰店 滑雪 护臀 护膝 女 隐形 轻薄", "raw_query_2": "", "share_text": "veboot旗舰店 滑雪 护臀 护膝 女 隐形 轻薄", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=veboot%E6%97%97%E8%88%B0%E5%BA%97%20%E6%BB%91%E9%9B%AA%20%E6%8A%A4%E8%87%80%20%E6%8A%A4%E8%86%9D%20%E5%A5%B3%20%E9%9A%90%E5%BD%A2%20%E8%BD%BB%E8%96%84", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=veboot%E6%97%97%E8%88%B0%E5%BA%97%20%E6%BB%91%E9%9B%AA%20%E6%8A%A4%E8%87%80%20%E6%8A%A4%E8%86%9D%20%E5%A5%B3%20%E9%9A%90%E5%BD%A2%20%E8%BD%BB%E8%96%84", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=veboot%E6%97%97%E8%88%B0%E5%BA%97%20%E6%BB%91%E9%9B%AA%20%E6%8A%A4%E8%87%80%20%E6%8A%A4%E8%86%9D%20%E5%A5%B3%20%E9%9A%90%E5%BD%A2%20%E8%BD%BB%E8%96%84", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 1, "tier_name": "进阶", "sb": "PROPRO 超薄护具", "fn": "PROPRO 8mm 超薄无痕 D3O 护臀护膝", "sz": "女款 S 码 · 8mm 高腰无痕剪裁，内穿不显形", "sp": "PROPRO旗舰店（叠券）", "price": 368, "raw_query": "PROPRO D3O XRD 滑雪 隐形 护臀裤 女 超薄", "raw_query_2": "", "share_text": "PROPRO D3O XRD 滑雪 隐形 护臀裤 女 超薄", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=PROPRO%20D3O%20XRD%20%E6%BB%91%E9%9B%AA%20%E9%9A%90%E5%BD%A2%20%E6%8A%A4%E8%87%80%E8%A3%A4%20%E5%A5%B3%20%E8%B6%85%E8%96%84", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=PROPRO%20D3O%20XRD%20%E6%BB%91%E9%9B%AA%20%E9%9A%90%E5%BD%A2%20%E6%8A%A4%E8%87%80%E8%A3%A4%20%E5%A5%B3%20%E8%B6%85%E8%96%84", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=PROPRO%20D3O%20XRD%20%E6%BB%91%E9%9B%AA%20%E9%9A%90%E5%BD%A2%20%E6%8A%A4%E8%87%80%E8%A3%A4%20%E5%A5%B3%20%E8%B6%85%E8%96%84", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 2, "tier_name": "旗舰", "sb": "铠武者 / Sidas XRD", "fn": "铠武者 / Sidas 双层 XRD 隐形护臀护膝", "sz": "女款 XS 码 · 贴合尾椎与膝盖不易下滑", "sp": "日本乐天海淘 / 日代雪具店", "price": 1150, "raw_query": "铠武者 Sidas 滑雪 护臀 女 XRD 隐形 防摔短裤 现货", "raw_query_2": "", "share_text": "铠武者 Sidas 滑雪 护臀 女 XRD 隐形 防摔短裤 现货", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E9%93%A0%E6%AD%A6%E8%80%85%20Sidas%20%E6%BB%91%E9%9B%AA%20%E6%8A%A4%E8%87%80%20%E5%A5%B3%20XRD%20%E9%9A%90%E5%BD%A2%20%E9%98%B2%E6%91%94%E7%9F%AD%E8%A3%A4%20%E7%8E%B0%E8%B4%A7", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E9%93%A0%E6%AD%A6%E8%80%85%20Sidas%20%E6%BB%91%E9%9B%AA%20%E6%8A%A4%E8%87%80%20%E5%A5%B3%20XRD%20%E9%9A%90%E5%BD%A2%20%E9%98%B2%E6%91%94%E7%9F%AD%E8%A3%A4%20%E7%8E%B0%E8%B4%A7", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E9%93%A0%E6%AD%A6%E8%80%85%20Sidas%20%E6%BB%91%E9%9B%AA%20%E6%8A%A4%E8%87%80%20%E5%A5%B3%20XRD%20%E9%9A%90%E5%BD%A2%20%E9%98%B2%E6%91%94%E7%9F%AD%E8%A3%A4%20%E7%8E%B0%E8%B4%A7", "pc_url_2": "", "exact_id": false, "exact_id_2": false}]}, {"num": "13", "short_cat": "东北极寒贴心小物包", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "基础暖贴冰爪包", "fn": "分部位暖贴组 + 曼秀雷敦唇膏 + 防滑冰爪", "sz": "暖足15双+手机贴15片+腰腹20片+唇膏冰爪", "sp": "天猫超市（满减次日达）", "price": 89, "raw_query": "天猫超市 小林 袋鼠医生 暖足贴 迷你暖贴 润唇膏", "raw_query_2": "", "share_text": "天猫超市 小林 袋鼠医生 暖足贴 迷你暖贴 润唇膏", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E5%A4%A9%E7%8C%AB%E8%B6%85%E5%B8%82%20%E5%B0%8F%E6%9E%97%20%E8%A2%8B%E9%BC%A0%E5%8C%BB%E7%94%9F%20%E6%9A%96%E8%B6%B3%E8%B4%B4%20%E8%BF%B7%E4%BD%A0%E6%9A%96%E8%B4%B4%20%E6%B6%A6%E5%94%87%E8%86%8F", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E5%A4%A9%E7%8C%AB%E8%B6%85%E5%B8%82%20%E5%B0%8F%E6%9E%97%20%E8%A2%8B%E9%BC%A0%E5%8C%BB%E7%94%9F%20%E6%9A%96%E8%B6%B3%E8%B4%B4%20%E8%BF%B7%E4%BD%A0%E6%9A%96%E8%B4%B4%20%E6%B6%A6%E5%94%87%E8%86%8F", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E5%A4%A9%E7%8C%AB%E8%B6%85%E5%B8%82%20%E5%B0%8F%E6%9E%97%20%E8%A2%8B%E9%BC%A0%E5%8C%BB%E7%94%9F%20%E6%9A%96%E8%B6%B3%E8%B4%B4%20%E8%BF%B7%E4%BD%A0%E6%9A%96%E8%B4%B4%20%E6%B6%A6%E5%94%87%E8%86%8F", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 1, "tier_name": "进阶", "sb": "小林暖贴护肤包", "fn": "小林分部位暖贴 + 防晒唇膏护鼻防雾包", "sz": "小林暖贴组+安热沙+依泉+护鼻盐水+冰爪", "sp": "百亿补贴 + 天猫超市", "price": 199, "raw_query": "小林制药 暖足贴 依泉润唇膏 蔡司防雾湿巾", "raw_query_2": "", "share_text": "小林制药 暖足贴 依泉润唇膏 蔡司防雾湿巾", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E5%B0%8F%E6%9E%97%E5%88%B6%E8%8D%AF%20%E6%9A%96%E8%B6%B3%E8%B4%B4%20%E4%BE%9D%E6%B3%89%E6%B6%A6%E5%94%87%E8%86%8F%20%E8%94%A1%E5%8F%B8%E9%98%B2%E9%9B%BE%E6%B9%BF%E5%B7%BE", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E5%B0%8F%E6%9E%97%E5%88%B6%E8%8D%AF%20%E6%9A%96%E8%B6%B3%E8%B4%B4%20%E4%BE%9D%E6%B3%89%E6%B6%A6%E5%94%87%E8%86%8F%20%E8%94%A1%E5%8F%B8%E9%98%B2%E9%9B%BE%E6%B9%BF%E5%B7%BE", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E5%B0%8F%E6%9E%97%E5%88%B6%E8%8D%AF%20%E6%9A%96%E8%B6%B3%E8%B4%B4%20%E4%BE%9D%E6%B3%89%E6%B6%A6%E5%94%87%E8%86%8F%20%E8%94%A1%E5%8F%B8%E9%98%B2%E9%9B%BE%E6%B9%BF%E5%B7%BE", "pc_url_2": "", "exact_id": false, "exact_id_2": false}, {"tg": 2, "tier_name": "旗舰", "sb": "象印杯+全套护理", "fn": "象印 170g 奶白超轻杯 + 极寒护理全套", "sz": "360ml 梦重力奶白杯 + 小林暖贴与护肤冰爪", "sp": "亚马逊海外购 + 百亿补贴", "price": 369, "raw_query": "象印 保温杯 轻量 360ml 白色 奶油白 百亿补贴", "raw_query_2": "", "share_text": "象印 保温杯 轻量 360ml 白色 奶油白 百亿补贴", "share_text_2": "", "app_scheme": "taobao://s.taobao.com/search?q=%E8%B1%A1%E5%8D%B0%20%E4%BF%9D%E6%B8%A9%E6%9D%AF%20%E8%BD%BB%E9%87%8F%20360ml%20%E7%99%BD%E8%89%B2%20%E5%A5%B6%E6%B2%B9%E7%99%BD%20%E7%99%BE%E4%BA%BF%E8%A1%A5%E8%B4%B4", "app_scheme_2": "", "m_h5_url": "https://main.m.taobao.com/search/index.html?search=%E8%B1%A1%E5%8D%B0%20%E4%BF%9D%E6%B8%A9%E6%9D%AF%20%E8%BD%BB%E9%87%8F%20360ml%20%E7%99%BD%E8%89%B2%20%E5%A5%B6%E6%B2%B9%E7%99%BD%20%E7%99%BE%E4%BA%BF%E8%A1%A5%E8%B4%B4", "m_h5_url_2": "", "pc_url": "https://s.taobao.com/search?q=%E8%B1%A1%E5%8D%B0%20%E4%BF%9D%E6%B8%A9%E6%9D%AF%20%E8%BD%BB%E9%87%8F%20360ml%20%E7%99%BD%E8%89%B2%20%E5%A5%B6%E6%B2%B9%E7%99%BD%20%E7%99%BE%E4%BA%BF%E8%A1%A5%E8%B4%B4", "pc_url_2": "", "exact_id": false, "exact_id_2": false}]}];
 var STORAGE_KEY = "jilin_ski_wardrobe_v16_fast";
 var ESS_KEY = "jilin_ski_essentials_v16";
 var curZoom = { cIdx: 0, tIdx: 0, magnified: false };
@@ -3561,7 +3588,7 @@ var toastTimer = null;
     var isMob = /iPhone|iPad|iPod|Android|Mobile/i.test(ua);
     if (isWx) document.documentElement.className += " in-wx";
     if (isMob) document.documentElement.className += " is-mob";
-    if (isWx && (proto === "file:" || proto === "content:")) {
+    if (isWx) {
       var tip = document.getElementById("wx-local-tip");
       if (tip) tip.style.display = "block";
     }
@@ -3732,6 +3759,7 @@ function syncCopyText(text) {
 function copyTaobaoQuery(btnEl, cIdx, tIdx, which) {
   var item = META[cIdx].tiers[tIdx];
   var qText = (which === 2 && item.share_text_2) ? item.share_text_2 : item.share_text;
+  var isExact = (which === 2) ? !!item.exact_id_2 : !!item.exact_id;
   var ok = syncCopyText(qText);
   if (ok) {
     if (btnEl) {
@@ -3744,7 +3772,11 @@ function copyTaobaoQuery(btnEl, cIdx, tIdx, which) {
         btnEl.textContent = orig;
       }, 2200);
     }
-    showToast("✅ 已复制分享链！打开手机淘宝自动弹窗跳转");
+    if (isExact) {
+      showToast("✅ 已复制商品直链！打开手机淘宝自动弹窗");
+    } else {
+      showToast("✅ 已复制精准商品词！去淘宝搜索框粘贴即达");
+    }
   } else {
     var box = document.getElementById("tb-copy-box");
     if (box) {
@@ -3756,21 +3788,58 @@ function copyTaobaoQuery(btnEl, cIdx, tIdx, which) {
   }
 }
 
-/* Direct Native App Deep-Link (Mobile Safari/Browser Only — Zero Web Browser Redirect!) */
-function openTaobaoDirect(cIdx, tIdx, which) {
+function closeWxJumpModal() {
+  var m = document.getElementById("wx-jump-modal");
+  if (m) m.className = m.className.replace(/\s*open/g, "");
+}
+
+/* Universal Smart Jump:
+   - Mobile Browser (Safari/Chrome/Edge): Instant native Taobao App wakeup via taobao:// + H5 fallback
+   - WeChat Built-in Browser: Direct 1-tap H5 Taobao Web open + auto-copy + Safari wakeup hint
+   - Desktop Browser: Opens Taobao/Tmall web page in new tab */
+function openTaobaoDirect(ev, cIdx, tIdx, which) {
   var item = META[cIdx].tiers[tIdx];
   var qText = (which === 2 && item.share_text_2) ? item.share_text_2 : item.share_text;
   var scheme = (which === 2 && item.app_scheme_2) ? item.app_scheme_2 : item.app_scheme;
+  var h5Url = (which === 2 && item.m_h5_url_2) ? item.m_h5_url_2 : item.m_h5_url;
+  var pcUrl = (which === 2 && item.pc_url_2) ? item.pc_url_2 : item.pc_url;
+  var ua = navigator.userAgent || "";
+  var isWx = /MicroMessenger/i.test(ua);
+  var isMob = /iPhone|iPad|iPod|Android|Mobile/i.test(ua);
+
   syncCopyText(qText);
-  if (/MicroMessenger/i.test(navigator.userAgent || "")) {
-    showToast("✅ 已复制分享链，请打开手机淘宝自动跳转");
-    return;
+
+  if (isWx) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var kwEl = document.getElementById("wx-jump-kw");
+    if (kwEl) kwEl.textContent = item.sb;
+    var h5Btn = document.getElementById("wx-jump-h5");
+    if (h5Btn) h5Btn.href = h5Url;
+    var m = document.getElementById("wx-jump-modal");
+    if (m && m.className.indexOf("open") === -1) m.className += " open";
+    return false;
   }
-  window.location.href = scheme;
+
+  if (isMob) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var t0 = Date.now();
+    window.location.href = scheme;
+    setTimeout(function () {
+      if (!document.hidden && (Date.now() - t0) < 2300) {
+        window.location.href = h5Url;
+      }
+    }, 1500);
+    return false;
+  }
+
+  if (ev && ev.currentTarget) {
+    ev.currentTarget.href = pcUrl;
+  }
+  return true;
 }
 
-function openFromZoom() {
-  openTaobaoDirect(curZoom.cIdx, curZoom.tIdx, 1);
+function openFromZoom(ev) {
+  return openTaobaoDirect(ev, curZoom.cIdx, curZoom.tIdx, 1);
 }
 
 function reCopyFromModal() {
@@ -3855,7 +3924,9 @@ function updateZoomView() {
 
   var copyBtn = document.getElementById("zoom-copy-btn");
   copyBtn.className = "z-btn-copy";
-  copyBtn.textContent = "📋 复制店铺分享链";
+  copyBtn.textContent = "📋 复制";
+  var jumpBtn = document.getElementById("zoom-jump-btn");
+  if (jumpBtn) jumpBtn.href = item.m_h5_url;
 }
 
 function closeZoomModal() {
