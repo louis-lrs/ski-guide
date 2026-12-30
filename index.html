@@ -783,6 +783,75 @@ function imgFb(el, fn) {
     white-space: nowrap;
   }
 
+  /* Multi-Item Kit Link List (Category 13) */
+  .kit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .kit-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 5px 7px;
+  }
+  .kit-lbl {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .kit-pr {
+    font-style: normal;
+    color: var(--orange);
+    font-weight: 800;
+    margin-left: 3px;
+  }
+  .kit-acts {
+    display: inline-flex;
+    gap: 4px;
+    flex: 0 0 auto;
+  }
+  .kit-open {
+    font-size: 11px;
+    padding: 5px 8px;
+    border-radius: 6px;
+  }
+  .kit-copy {
+    font-size: 11px;
+    padding: 5px 7px;
+    border-radius: 6px;
+  }
+  .kit-copy-all {
+    margin-top: 2px;
+    width: 100%;
+    text-align: center;
+    padding: 7px 10px;
+    font-size: 11.5px;
+    background: #334155;
+  }
+  .z-sublinks {
+    display: none;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 9px;
+    max-height: 128px;
+    overflow-y: auto;
+  }
+  .z-sublinks.show { display: flex; }
+  .z-sub-pill {
+    font-size: 11px;
+    padding: 5.5px 8.5px;
+    border-radius: 7px;
+  }
+
   /* Dynamic Pure-CSS :checked Tier & Panel Rules */
   #r-0-0:checked ~ .card-body .tile-row .tile-lbl-0 { border: 2px solid var(--t0-border); background: var(--t0-tint); box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
   #r-0-0:checked ~ .card-body .tile-row .tile-lbl-0 .p-price { color: var(--t0-fg); }
@@ -951,22 +1020,42 @@ function imgFb(el, fn) {
   }
   .ess-chip {
     display: flex;
-    align-items: flex-start;
-    gap: 7px;
+    flex-direction: column;
+    gap: 6px;
     padding: 8.5px 10px;
     border: 1px solid var(--line);
     border-radius: 10px;
     background: #fafbfc;
-    cursor: pointer;
     user-select: none;
   }
-  .ess-chip input {
+  .ess-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    cursor: pointer;
+  }
+  .ess-main input {
     margin-top: 2px;
     width: 16px;
     height: 16px;
     flex: 0 0 16px;
     accent-color: var(--t0-fg);
     cursor: pointer;
+  }
+  .ess-lnks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding-left: 23px;
+  }
+  .ess-lnk {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3.5px 8px;
+    border-radius: 6px;
+    background: #fff7ed;
+    color: #c2410c;
+    border: 1px solid #fed7aa;
   }
   .ess-txt {
     min-width: 0;
@@ -979,7 +1068,7 @@ function imgFb(el, fn) {
     color: var(--ink);
     line-height: 1.35;
   }
-  .ess-chip input:checked + .ess-txt .ess-name {
+  .ess-main input:checked + .ess-txt .ess-name {
     color: var(--t0-fg);
     text-decoration: line-through;
   }
@@ -1307,14 +1396,14 @@ function imgFb(el, fn) {
 <div class="top-bar">
   <div class="top-inner">
     <div class="presets">
-      <button type="button" class="p-btn b-sweet active" id="btn-sweet" onclick="applyPreset('sweet')">★混搭 ¥7,074</button>
-      <button type="button" class="p-btn b-t0" id="btn-t0" onclick="applyPreset(0)"><span class="dot"></span>入门 ¥3,162</button>
-      <button type="button" class="p-btn b-t1" id="btn-t1" onclick="applyPreset(1)"><span class="dot"></span>进阶 ¥6,969</button>
-      <button type="button" class="p-btn b-t2" id="btn-t2" onclick="applyPreset(2)"><span class="dot"></span>旗舰 ¥15,377</button>
+      <button type="button" class="p-btn b-sweet active" id="btn-sweet" onclick="applyPreset('sweet')">★混搭 ¥7,201</button>
+      <button type="button" class="p-btn b-t0" id="btn-t0" onclick="applyPreset(0)"><span class="dot"></span>入门 ¥3,206</button>
+      <button type="button" class="p-btn b-t1" id="btn-t1" onclick="applyPreset(1)"><span class="dot"></span>进阶 ¥7,096</button>
+      <button type="button" class="p-btn b-t2" id="btn-t2" onclick="applyPreset(2)"><span class="dot"></span>旗舰 ¥15,593</button>
     </div>
     <div class="summary-right">
       <div class="sum-left">
-        <span class="total-num" id="m-total">¥7,074</span>
+        <span class="total-num" id="m-total">¥7,201</span>
         <span class="mix-pills" id="m-mix">
           <span class="mpill tg-0">入门 2</span>
           <span class="mpill tg-1">进阶 10</span>
@@ -3338,7 +3427,7 @@ function imgFb(el, fn) {
             <span>计入</span>
           </label>
         </div>
-        <div class="cat-tip">分部位暖足贴/暖身贴与超轻杯直链，护肤见下方核对表</div>
+        <div class="cat-tip">包内每件小物均附独立直达链接，总价等于各单品实价之和</div>
         <div class="card-body">
           
           <div class="tile-row">
@@ -3347,17 +3436,17 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-12-0">
                 <label for="zm-12-0" class="p-img-inner" onclick="onImgTap(event, 12, 0)" title="点击查看高清大图">
                   
-                  <img id="img-c12-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.2.0/imgs/c12_t0.webp" alt="暖足贴+随身暖贴组" loading="lazy" decoding="async" onerror="imgFb(this,'c12_t0.webp')">
+                  <img id="img-c12-t0" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.2.0/imgs/c12_t0.webp" alt="基础暖贴冰爪 5件包" loading="lazy" decoding="async" onerror="imgFb(this,'c12_t0.webp')">
                   <span class="p-zoom">🔍</span>
-                  <span class="nojs-zbar">小林制药 8小时暖脚贴 12付 + 迪卡侬 10小时暖贴 · ¥66（再点关闭）</span>
+                  <span class="nojs-zbar">分部位暖足/手机/腰腹贴 + 曼秀雷敦唇膏 + 冰爪 · ¥110（再点关闭）</span>
                 </label>
               </div>
               <label for="r-12-0" class="p-pick-area">
                 <span class="p-tier-row">
                   <span class="p-tier-pill tg-0">入门</span>
-                  <span class="p-price">¥66</span>
+                  <span class="p-price">¥110</span>
                 </span>
-                <span class="p-brand">暖足贴+随身暖贴组</span>
+                <span class="p-brand">基础暖贴冰爪 5件包</span>
               </label>
             </div>
             <div class="p-tile tg-1 tile-lbl-1">
@@ -3365,17 +3454,17 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-12-1">
                 <label for="zm-12-1" class="p-img-inner" onclick="onImgTap(event, 12, 1)" title="点击查看高清大图">
                   
-                  <img id="img-c12-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.2.0/imgs/c12_t1.webp" alt="小林官旗分部位组" loading="lazy" decoding="async" onerror="imgFb(this,'c12_t1.webp')">
+                  <img id="img-c12-t1" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.2.0/imgs/c12_t1.webp" alt="小林护肤防雾 7件包" loading="lazy" decoding="async" onerror="imgFb(this,'c12_t1.webp')">
                   <span class="p-zoom">🔍</span>
-                  <span class="nojs-zbar">小林制药官旗 腰腹防寒暖身贴 + 鞋垫式暖足贴 · ¥79（再点关闭）</span>
+                  <span class="nojs-zbar">小林暖足/暖身贴 + 安热沙 + 依泉 + 防雾护鼻冰爪 · ¥206（再点关闭）</span>
                 </label>
               </div>
               <label for="r-12-1" class="p-pick-area">
                 <span class="p-tier-row">
                   <span class="p-tier-pill tg-1">进阶</span>
-                  <span class="p-price">¥79</span>
+                  <span class="p-price">¥206</span>
                 </span>
-                <span class="p-brand">小林官旗分部位组</span>
+                <span class="p-brand">小林护肤防雾 7件包</span>
               </label>
             </div>
             <div class="p-tile tg-2 tile-lbl-2">
@@ -3383,95 +3472,214 @@ function imgFb(el, fn) {
                 <input type="checkbox" class="vh-rad zm-chk" id="zm-12-2">
                 <label for="zm-12-2" class="p-img-inner" onclick="onImgTap(event, 12, 2)" title="点击查看高清大图">
                   
-                  <img id="img-c12-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.2.0/imgs/c12_t2.webp" alt="象印超轻杯+暖足贴" loading="lazy" decoding="async" onerror="imgFb(this,'c12_t2.webp')">
+                  <img id="img-c12-t2" src="https://testingcf.jsdelivr.net/gh/louis-lrs/ski-guide@v1.2.0/imgs/c12_t2.webp" alt="象印杯+全套奢护 8件" loading="lazy" decoding="async" onerror="imgFb(this,'c12_t2.webp')">
                   <span class="p-zoom">🔍</span>
-                  <span class="nojs-zbar">象印不锈钢超轻便携保温杯 + 小林官旗暖足贴 · ¥210（再点关闭）</span>
+                  <span class="nojs-zbar">象印超轻保温杯 + 小林暖贴组 + 安热沙60ml全套 · ¥426（再点关闭）</span>
                 </label>
               </div>
               <label for="r-12-2" class="p-pick-area">
                 <span class="p-tier-row">
                   <span class="p-tier-pill tg-2">旗舰</span>
-                  <span class="p-price">¥210</span>
+                  <span class="p-price">¥426</span>
                 </span>
-                <span class="p-brand">象印超轻杯+暖足贴</span>
+                <span class="p-brand">象印杯+全套奢护 8件</span>
               </label>
             </div></div>
           <div class="dp-stack">
             <div class="detail-panel dp-item dp-0 tg-0">
               <div class="dp-head">
                 <span class="dp-tier-badge tg-0">入门</span>
-                <span class="dp-name">小林制药 8小时暖脚贴 12付 + 迪卡侬 10小时暖贴</span>
+                <span class="dp-name">分部位暖足/手机/腰腹贴 + 曼秀雷敦唇膏 + 冰爪</span>
               </div>
               <div class="dp-specs">
-                <div class="sp-row"><span class="sp-k">规格</span><span class="sp-v">小林薄款暖足贴 12双 ¥46 + 迪卡侬随身暖贴 ¥20</span></div>
-                <div class="sp-row"><span class="sp-k">渠道</span><span class="sp-v">天猫超市 + 迪卡侬官旗 <em class="sv-pill">双件实价 ¥66</em></span></div>
+                <div class="sp-row"><span class="sp-k">规格</span><span class="sp-v">含 5 件单品独立直链 · 暖足/暖身/手机贴 + 唇膏 + 冰爪</span></div>
+                <div class="sp-row"><span class="sp-k">渠道</span><span class="sp-v">天猫超市 + 迪卡侬等5店 <em class="sv-pill">5件全直链 ¥110</em></span></div>
               </div>
               <details class="more-note">
                 <summary>展开好价与选款细节</summary>
-                <p>两件实价合计 ¥66（天猫超市小林制药暖脚贴 12 付 ¥46.1 + 迪卡侬官旗 10 小时自发热暖贴 ¥19.9；唇膏防晒可用家中现有）。务必区分鞋内薄款专用暖足贴与衣物暖身贴，普通大暖宝宝塞鞋里易鼓包且缺氧不发热。</p>
+                <p>5 件单品淘宝在售实价合计 ¥110（小林暖足贴12双 ¥46 + 迪卡侬暖身贴 ¥20 + 迷你暖手机贴 ¥10 + 曼秀雷敦唇膏2支 ¥14 + 硅胶防滑冰爪 ¥20）。务必区分鞋内薄款暖足贴与手机防冻小贴，普通大暖宝宝塞鞋里会鼓包缺氧。</p>
               </details>
               <div class="act-col">
-              <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://detail.tmall.com/item.htm?id=629477093673" onclick="this.select()" aria-label="商品主直链">
-                <a class="btn-open-tb" href="https://detail.tmall.com/item.htm?id=629477093673" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 12, 0, 1)">🚀 小林暖足 ¥46</a>
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 12, 0, 1)">📋 复制</button>
-              </div>
-              <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://detail.tmall.com/item.htm?id=41357434240" onclick="this.select()" aria-label="商品副直链">
-                <a class="btn-open-tb" href="https://detail.tmall.com/item.htm?id=41357434240" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 12, 0, 2)">🚀 随身暖贴 ¥20</a>
-                <button type="button" class="btn-copy-tb btn-copy-tb2" onclick="copyTaobaoQuery(this, 12, 0, 2)">📋 复制</button>
+              <div class="kit-list">
+                <div class="kit-row">
+                  <span class="kit-lbl">① 小林暖足贴12双 <em class="kit-pr">¥46</em></span>
+                  <span class="kit-acts">
+                    <a class="btn-open-tb kit-open" href="https://detail.tmall.com/item.htm?id=629477093673" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=629477093673', 'taobao://item.taobao.com/item.htm?id=629477093673', '① 小林暖足贴12双 ¥46')">🚀 跳转</a>
+                    <button type="button" class="btn-copy-tb kit-copy" onclick="copyRawUrl(this, 'https://detail.tmall.com/item.htm?id=629477093673')">📋 复制</button>
+                  </span>
+                </div>
+                <div class="kit-row">
+                  <span class="kit-lbl">② 迪卡侬随身暖贴 <em class="kit-pr">¥20</em></span>
+                  <span class="kit-acts">
+                    <a class="btn-open-tb kit-open" href="https://detail.tmall.com/item.htm?id=41357434240" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=41357434240', 'taobao://item.taobao.com/item.htm?id=41357434240', '② 迪卡侬随身暖贴 ¥20')">🚀 跳转</a>
+                    <button type="button" class="btn-copy-tb kit-copy" onclick="copyRawUrl(this, 'https://detail.tmall.com/item.htm?id=41357434240')">📋 复制</button>
+                  </span>
+                </div>
+                <div class="kit-row">
+                  <span class="kit-lbl">③ 手机防冻迷你贴 <em class="kit-pr">¥10</em></span>
+                  <span class="kit-acts">
+                    <a class="btn-open-tb kit-open" href="https://item.taobao.com/item.htm?id=989401104147" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://item.taobao.com/item.htm?id=989401104147', 'taobao://item.taobao.com/item.htm?id=989401104147', '③ 手机防冻迷你贴 ¥10')">🚀 跳转</a>
+                    <button type="button" class="btn-copy-tb kit-copy" onclick="copyRawUrl(this, 'https://item.taobao.com/item.htm?id=989401104147')">📋 复制</button>
+                  </span>
+                </div>
+                <div class="kit-row">
+                  <span class="kit-lbl">④ 曼秀雷敦唇膏×2 <em class="kit-pr">¥14</em></span>
+                  <span class="kit-acts">
+                    <a class="btn-open-tb kit-open" href="https://detail.tmall.com/item.htm?id=1091045563531" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=1091045563531', 'taobao://item.taobao.com/item.htm?id=1091045563531', '④ 曼秀雷敦唇膏×2 ¥14')">🚀 跳转</a>
+                    <button type="button" class="btn-copy-tb kit-copy" onclick="copyRawUrl(this, 'https://detail.tmall.com/item.htm?id=1091045563531')">📋 复制</button>
+                  </span>
+                </div>
+                <div class="kit-row">
+                  <span class="kit-lbl">⑤ 便携硅胶防滑冰爪 <em class="kit-pr">¥20</em></span>
+                  <span class="kit-acts">
+                    <a class="btn-open-tb kit-open" href="https://detail.tmall.com/item.htm?id=1068448226416" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=1068448226416', 'taobao://item.taobao.com/item.htm?id=1068448226416', '⑤ 便携硅胶防滑冰爪 ¥20')">🚀 跳转</a>
+                    <button type="button" class="btn-copy-tb kit-copy" onclick="copyRawUrl(this, 'https://detail.tmall.com/item.htm?id=1068448226416')">📋 复制</button>
+                  </span>
+                </div>
+                <button type="button" class="btn-copy-tb kit-copy-all" onclick="copyKitAll(this, 12, 0)">📋 一键复制本包全部 5 条商品直链</button>
               </div>
               </div>
             </div>
             <div class="detail-panel dp-item dp-1 tg-1">
               <div class="dp-head">
                 <span class="dp-tier-badge tg-1">进阶</span>
-                <span class="dp-name">小林制药官旗 腰腹防寒暖身贴 + 鞋垫式暖足贴</span>
+                <span class="dp-name">小林暖足/暖身贴 + 安热沙 + 依泉 + 防雾护鼻冰爪</span>
               </div>
               <div class="dp-specs">
-                <div class="sp-row"><span class="sp-k">规格</span><span class="sp-v">小林官旗暖身贴 ¥28 + 鞋垫式暖足贴 ¥51</span></div>
-                <div class="sp-row"><span class="sp-k">渠道</span><span class="sp-v">小林制药官方旗舰店 <em class="sv-pill">官旗双件 ¥79</em></span></div>
+                <div class="sp-row"><span class="sp-k">规格</span><span class="sp-v">含 7 件单品独立直链 · 均 ≤100ml 可随身登机</span></div>
+                <div class="sp-row"><span class="sp-k">渠道</span><span class="sp-v">小林/蔡司官旗 + 天猫补贴 <em class="sv-pill">7件全直链 ¥206</em></span></div>
               </div>
               <details class="more-note">
                 <summary>展开好价与选款细节</summary>
-                <p>小林制药天猫官旗两件实价合计 ¥79（腰腹 10 小时防烫暖身贴 ¥28.1 + 脚部专用 8 小时暖足贴 ¥51；防晒唇膏护鼻盐水按下方核对表备齐即可）。官旗正品控温稳定不低温烫伤；雪地紫外线反射率达 80%，记得同步带上 SPF50+ 防晒与润唇膏。</p>
+                <p>7 件单品在售实价合计 ¥206（小林官旗暖足贴 ¥51 + 暖身贴 ¥28 + 安热沙便携防晒 ¥28 + 依泉唇膏 ¥40 + 蔡司防雾湿巾 ¥28 + 海盐水护鼻喷雾 ¥11 + 硅胶冰爪 ¥20）。雪面反射 80% 紫外线必涂 SPF50+ 防晒；海盐水鼻喷专治 25°C 暖气房夜间鼻腔干痛。</p>
               </details>
               <div class="act-col">
-              <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://detail.tmall.com/item.htm?id=12410298635" onclick="this.select()" aria-label="商品主直链">
-                <a class="btn-open-tb" href="https://detail.tmall.com/item.htm?id=12410298635" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 12, 1, 1)">🚀 小林暖身 ¥28</a>
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 12, 1, 1)">📋 复制</button>
-              </div>
-              <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://detail.tmall.com/item.htm?id=530875986828" onclick="this.select()" aria-label="商品副直链">
-                <a class="btn-open-tb" href="https://detail.tmall.com/item.htm?id=530875986828" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 12, 1, 2)">🚀 小林暖足 ¥51</a>
-                <button type="button" class="btn-copy-tb btn-copy-tb2" onclick="copyTaobaoQuery(this, 12, 1, 2)">📋 复制</button>
+              <div class="kit-list">
+                <div class="kit-row">
+                  <span class="kit-lbl">① 小林官旗暖足贴 <em class="kit-pr">¥51</em></span>
+                  <span class="kit-acts">
+                    <a class="btn-open-tb kit-open" href="https://detail.tmall.com/item.htm?id=530875986828" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=530875986828', 'taobao://item.taobao.com/item.htm?id=530875986828', '① 小林官旗暖足贴 ¥51')">🚀 跳转</a>
+                    <button type="button" class="btn-copy-tb kit-copy" onclick="copyRawUrl(this, 'https://detail.tmall.com/item.htm?id=530875986828')">📋 复制</button>
+                  </span>
+                </div>
+                <div class="kit-row">
+                  <span class="kit-lbl">② 小林官旗暖身贴 <em class="kit-pr">¥28</em></span>
+                  <span class="kit-acts">
+                    <a class="btn-open-tb kit-open" href="https://detail.tmall.com/item.htm?id=12410298635" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=12410298635', 'taobao://item.taobao.com/item.htm?id=12410298635', '② 小林官旗暖身贴 ¥28')">🚀 跳转</a>
+                    <button type="button" class="btn-copy-tb kit-copy" onclick="copyRawUrl(this, 'https://detail.tmall.com/item.htm?id=12410298635')">📋 复制</button>
+                  </span>
+                </div>
+                <div class="kit-row">
+                  <span class="kit-lbl">③ 安热沙便携防晒 <em class="kit-pr">¥28</em></span>
+                  <span class="kit-acts">
+                    <a class="btn-open-tb kit-open" href="https://detail.tmall.com/item.htm?id=753719009835" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=753719009835', 'taobao://item.taobao.com/item.htm?id=753719009835', '③ 安热沙便携防晒 ¥28')">🚀 跳转</a>
+                    <button type="button" class="btn-copy-tb kit-copy" onclick="copyRawUrl(this, 'https://detail.tmall.com/item.htm?id=753719009835')">📋 复制</button>
+                  </span>
+                </div>
+                <div class="kit-row">
+                  <span class="kit-lbl">④ 依泉防裂润唇膏 <em class="kit-pr">¥40</em></span>
+                  <span class="kit-acts">
+                    <a class="btn-open-tb kit-open" href="https://item.taobao.com/item.htm?id=1027161369986" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://item.taobao.com/item.htm?id=1027161369986', 'taobao://item.taobao.com/item.htm?id=1027161369986', '④ 依泉防裂润唇膏 ¥40')">🚀 跳转</a>
+                    <button type="button" class="btn-copy-tb kit-copy" onclick="copyRawUrl(this, 'https://item.taobao.com/item.htm?id=1027161369986')">📋 复制</button>
+                  </span>
+                </div>
+                <div class="kit-row">
+                  <span class="kit-lbl">⑤ 蔡司官旗防雾巾 <em class="kit-pr">¥28</em></span>
+                  <span class="kit-acts">
+                    <a class="btn-open-tb kit-open" href="https://detail.tmall.com/item.htm?id=1057448082422" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=1057448082422', 'taobao://item.taobao.com/item.htm?id=1057448082422', '⑤ 蔡司官旗防雾巾 ¥28')">🚀 跳转</a>
+                    <button type="button" class="btn-copy-tb kit-copy" onclick="copyRawUrl(this, 'https://detail.tmall.com/item.htm?id=1057448082422')">📋 复制</button>
+                  </span>
+                </div>
+                <div class="kit-row">
+                  <span class="kit-lbl">⑥ 海盐水护鼻喷雾 <em class="kit-pr">¥11</em></span>
+                  <span class="kit-acts">
+                    <a class="btn-open-tb kit-open" href="https://detail.tmall.com/item.htm?id=637551518257" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=637551518257', 'taobao://item.taobao.com/item.htm?id=637551518257', '⑥ 海盐水护鼻喷雾 ¥11')">🚀 跳转</a>
+                    <button type="button" class="btn-copy-tb kit-copy" onclick="copyRawUrl(this, 'https://detail.tmall.com/item.htm?id=637551518257')">📋 复制</button>
+                  </span>
+                </div>
+                <div class="kit-row">
+                  <span class="kit-lbl">⑦ 便携硅胶防滑冰爪 <em class="kit-pr">¥20</em></span>
+                  <span class="kit-acts">
+                    <a class="btn-open-tb kit-open" href="https://detail.tmall.com/item.htm?id=1068448226416" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=1068448226416', 'taobao://item.taobao.com/item.htm?id=1068448226416', '⑦ 便携硅胶防滑冰爪 ¥20')">🚀 跳转</a>
+                    <button type="button" class="btn-copy-tb kit-copy" onclick="copyRawUrl(this, 'https://detail.tmall.com/item.htm?id=1068448226416')">📋 复制</button>
+                  </span>
+                </div>
+                <button type="button" class="btn-copy-tb kit-copy-all" onclick="copyKitAll(this, 12, 1)">📋 一键复制本包全部 7 条商品直链</button>
               </div>
               </div>
             </div>
             <div class="detail-panel dp-item dp-2 tg-2">
               <div class="dp-head">
                 <span class="dp-tier-badge tg-2">旗舰</span>
-                <span class="dp-name">象印不锈钢超轻便携保温杯 + 小林官旗暖足贴</span>
+                <span class="dp-name">象印超轻保温杯 + 小林暖贴组 + 安热沙60ml全套</span>
               </div>
               <div class="dp-specs">
-                <div class="sp-row"><span class="sp-k">规格</span><span class="sp-v">天猫自营象印超轻保温杯 ¥159 + 小林官旗暖足贴 ¥51</span></div>
-                <div class="sp-row"><span class="sp-k">渠道</span><span class="sp-v">天猫国际自营 + 小林官旗 <em class="sv-pill">双件实价 ¥210</em></span></div>
+                <div class="sp-row"><span class="sp-k">规格</span><span class="sp-v">含 8 件单品独立直链 · 超轻杯 + 暖贴护肤防静电全齐</span></div>
+                <div class="sp-row"><span class="sp-k">渠道</span><span class="sp-v">天猫国际自营 + 各官旗 <em class="sv-pill">8件全直链 ¥426</em></span></div>
               </div>
               <details class="more-note">
                 <summary>展开好价与选款细节</summary>
-                <p>两件实价合计 ¥210（天猫国际自营象印单手开盖超轻保温杯 ¥159 + 小林制药官旗暖足贴 ¥51）。零下 20°C 雪场休息随时喝口温水暖透全身，超轻杯身揣随身包毫无坠重感。</p>
+                <p>8 件单品在售实价合计 ¥426（天猫自营象印超轻杯 ¥159 + 小林暖足贴 ¥51 + 暖身贴 ¥28 + 安热沙60ml ¥75 + 依泉唇膏 ¥40 + 蔡司防雾巾 ¥28 + 花王除静电喷雾 ¥25 + 硅胶冰爪 ¥20）。零下 20°C 户外随时喝温水暖透全身；配齐花王衣物除静电喷雾，室内外穿脱毛衣不炸毛。</p>
               </details>
               <div class="act-col">
-              <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://detail.tmall.com/item.htm?id=718780016585" onclick="this.select()" aria-label="商品主直链">
-                <a class="btn-open-tb" href="https://detail.tmall.com/item.htm?id=718780016585" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 12, 2, 1)">🚀 象印超轻杯 ¥159</a>
-                <button type="button" class="btn-copy-tb" onclick="copyTaobaoQuery(this, 12, 2, 1)">📋 复制</button>
-              </div>
-              <div class="q-copy-box">
-                <input type="text" class="q-inp" readonly value="https://detail.tmall.com/item.htm?id=530875986828" onclick="this.select()" aria-label="商品副直链">
-                <a class="btn-open-tb" href="https://detail.tmall.com/item.htm?id=530875986828" target="_blank" rel="noopener" onclick="return openTaobaoDirect(event, 12, 2, 2)">🚀 小林暖足 ¥51</a>
-                <button type="button" class="btn-copy-tb btn-copy-tb2" onclick="copyTaobaoQuery(this, 12, 2, 2)">📋 复制</button>
+              <div class="kit-list">
+                <div class="kit-row">
+                  <span class="kit-lbl">① 象印超轻保温杯 <em class="kit-pr">¥159</em></span>
+                  <span class="kit-acts">
+                    <a class="btn-open-tb kit-open" href="https://detail.tmall.com/item.htm?id=718780016585" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=718780016585', 'taobao://item.taobao.com/item.htm?id=718780016585', '① 象印超轻保温杯 ¥159')">🚀 跳转</a>
+                    <button type="button" class="btn-copy-tb kit-copy" onclick="copyRawUrl(this, 'https://detail.tmall.com/item.htm?id=718780016585')">📋 复制</button>
+                  </span>
+                </div>
+                <div class="kit-row">
+                  <span class="kit-lbl">② 小林官旗暖足贴 <em class="kit-pr">¥51</em></span>
+                  <span class="kit-acts">
+                    <a class="btn-open-tb kit-open" href="https://detail.tmall.com/item.htm?id=530875986828" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=530875986828', 'taobao://item.taobao.com/item.htm?id=530875986828', '② 小林官旗暖足贴 ¥51')">🚀 跳转</a>
+                    <button type="button" class="btn-copy-tb kit-copy" onclick="copyRawUrl(this, 'https://detail.tmall.com/item.htm?id=530875986828')">📋 复制</button>
+                  </span>
+                </div>
+                <div class="kit-row">
+                  <span class="kit-lbl">③ 小林官旗暖身贴 <em class="kit-pr">¥28</em></span>
+                  <span class="kit-acts">
+                    <a class="btn-open-tb kit-open" href="https://detail.tmall.com/item.htm?id=12410298635" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=12410298635', 'taobao://item.taobao.com/item.htm?id=12410298635', '③ 小林官旗暖身贴 ¥28')">🚀 跳转</a>
+                    <button type="button" class="btn-copy-tb kit-copy" onclick="copyRawUrl(this, 'https://detail.tmall.com/item.htm?id=12410298635')">📋 复制</button>
+                  </span>
+                </div>
+                <div class="kit-row">
+                  <span class="kit-lbl">④ 安热沙小金瓶60ml <em class="kit-pr">¥75</em></span>
+                  <span class="kit-acts">
+                    <a class="btn-open-tb kit-open" href="https://detail.tmall.com/item.htm?id=941986742421" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=941986742421', 'taobao://item.taobao.com/item.htm?id=941986742421', '④ 安热沙小金瓶60ml ¥75')">🚀 跳转</a>
+                    <button type="button" class="btn-copy-tb kit-copy" onclick="copyRawUrl(this, 'https://detail.tmall.com/item.htm?id=941986742421')">📋 复制</button>
+                  </span>
+                </div>
+                <div class="kit-row">
+                  <span class="kit-lbl">⑤ 依泉防裂润唇膏 <em class="kit-pr">¥40</em></span>
+                  <span class="kit-acts">
+                    <a class="btn-open-tb kit-open" href="https://item.taobao.com/item.htm?id=1027161369986" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://item.taobao.com/item.htm?id=1027161369986', 'taobao://item.taobao.com/item.htm?id=1027161369986', '⑤ 依泉防裂润唇膏 ¥40')">🚀 跳转</a>
+                    <button type="button" class="btn-copy-tb kit-copy" onclick="copyRawUrl(this, 'https://item.taobao.com/item.htm?id=1027161369986')">📋 复制</button>
+                  </span>
+                </div>
+                <div class="kit-row">
+                  <span class="kit-lbl">⑥ 蔡司官旗防雾巾 <em class="kit-pr">¥28</em></span>
+                  <span class="kit-acts">
+                    <a class="btn-open-tb kit-open" href="https://detail.tmall.com/item.htm?id=1057448082422" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=1057448082422', 'taobao://item.taobao.com/item.htm?id=1057448082422', '⑥ 蔡司官旗防雾巾 ¥28')">🚀 跳转</a>
+                    <button type="button" class="btn-copy-tb kit-copy" onclick="copyRawUrl(this, 'https://detail.tmall.com/item.htm?id=1057448082422')">📋 复制</button>
+                  </span>
+                </div>
+                <div class="kit-row">
+                  <span class="kit-lbl">⑦ 花王除静电喷雾 <em class="kit-pr">¥25</em></span>
+                  <span class="kit-acts">
+                    <a class="btn-open-tb kit-open" href="https://detail.tmall.com/item.htm?id=969268182737" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=969268182737', 'taobao://item.taobao.com/item.htm?id=969268182737', '⑦ 花王除静电喷雾 ¥25')">🚀 跳转</a>
+                    <button type="button" class="btn-copy-tb kit-copy" onclick="copyRawUrl(this, 'https://detail.tmall.com/item.htm?id=969268182737')">📋 复制</button>
+                  </span>
+                </div>
+                <div class="kit-row">
+                  <span class="kit-lbl">⑧ 便携硅胶防滑冰爪 <em class="kit-pr">¥20</em></span>
+                  <span class="kit-acts">
+                    <a class="btn-open-tb kit-open" href="https://detail.tmall.com/item.htm?id=1068448226416" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=1068448226416', 'taobao://item.taobao.com/item.htm?id=1068448226416', '⑧ 便携硅胶防滑冰爪 ¥20')">🚀 跳转</a>
+                    <button type="button" class="btn-copy-tb kit-copy" onclick="copyRawUrl(this, 'https://detail.tmall.com/item.htm?id=1068448226416')">📋 复制</button>
+                  </span>
+                </div>
+                <button type="button" class="btn-copy-tb kit-copy-all" onclick="copyKitAll(this, 12, 2)">📋 一键复制本包全部 8 条商品直链</button>
               </div>
               </div>
             </div></div>
@@ -3479,74 +3687,92 @@ function imgFb(el, fn) {
       </div>
 
       <div class="sec-divider" id="sec-check">
-        <span class="sec-title">✈️ 出发前装箱核对表（9 样极寒贴心小物）</span>
+        <span class="sec-title">✈️ 出发前装箱核对表（9 样极寒贴心小物 · 均可单件直达）</span>
         <span class="ess-prog" id="ess-prog">已备齐 0/9</span>
       </div>
       <div class="cat-card full-card ess-standalone">
         <div class="ess-grid">
-        <label class="ess-chip" id="ess-chip-0">
-          <input type="checkbox" id="ess-cb-0" onchange="onEssChange(0, this.checked)">
-          <span class="ess-txt">
-            <span class="ess-name">🔥 薄款专用暖足贴 ×15双</span>
-            <span class="ess-note">贴羊毛袜底；普通暖贴塞靴内易鼓包缺氧</span>
-          </span>
-        </label>
-        <label class="ess-chip" id="ess-chip-1">
-          <input type="checkbox" id="ess-cb-1" onchange="onEssChange(1, this.checked)">
-          <span class="ess-txt">
-            <span class="ess-name">📱 手机防冻迷你贴 ×15片</span>
-            <span class="ess-note">贴手机壳背面，防 -20°C 拍视频掉电关机</span>
-          </span>
-        </label>
-        <label class="ess-chip" id="ess-chip-2">
-          <input type="checkbox" id="ess-cb-2" onchange="onEssChange(2, this.checked)">
-          <span class="ess-txt">
-            <span class="ess-name">🩹 腰腹衣物暖宝宝 ×20片</span>
-            <span class="ess-note">隔肌底衣贴后腰与小腹（勿直接贴皮肤）</span>
-          </span>
-        </label>
-        <label class="ess-chip" id="ess-chip-3">
-          <input type="checkbox" id="ess-cb-3" onchange="onEssChange(3, this.checked)">
-          <span class="ess-txt">
-            <span class="ess-name">☀️ SPF50+ 雪地防晒霜</span>
-            <span class="ess-note">雪面反射 80% 紫外线，防鼻梁脸颊晒伤</span>
-          </span>
-        </label>
-        <label class="ess-chip" id="ess-chip-4">
-          <input type="checkbox" id="ess-cb-4" onchange="onEssChange(4, this.checked)">
-          <span class="ess-txt">
-            <span class="ess-name">💄 防裂润唇膏 + 30ml护手霜</span>
-            <span class="ess-note">随身揣雪服兜，防寒风与暖气双重干裂</span>
-          </span>
-        </label>
-        <label class="ess-chip" id="ess-chip-5">
-          <input type="checkbox" id="ess-cb-5" onchange="onEssChange(5, this.checked)">
-          <span class="ess-txt">
-            <span class="ess-name">💧 生理盐水护鼻喷雾 + 次抛油</span>
-            <span class="ess-note">缓解室内暖气房夜间鼻腔干痛与卡粉</span>
-          </span>
-        </label>
-        <label class="ess-chip" id="ess-chip-6">
-          <input type="checkbox" id="ess-cb-6" onchange="onEssChange(6, this.checked)">
-          <span class="ess-txt">
-            <span class="ess-name">👓 日抛隐形眼镜 + 防雾湿巾</span>
-            <span class="ess-note">免框架镜起雾；进屋秒擦雪镜与手机水雾</span>
-          </span>
-        </label>
-        <label class="ess-chip" id="ess-chip-7">
-          <input type="checkbox" id="ess-cb-7" onchange="onEssChange(7, this.checked)">
-          <span class="ess-txt">
-            <span class="ess-name">⛓️ 便携硅胶冰爪鞋套 ×1副</span>
-            <span class="ess-note">走景区栈道或户外光滑黑冰路面随时套上</span>
-          </span>
-        </label>
-        <label class="ess-chip" id="ess-chip-8">
-          <input type="checkbox" id="ess-cb-8" onchange="onEssChange(8, this.checked)">
-          <span class="ess-txt">
-            <span class="ess-name">🫖 170g超轻保温杯 + 除静电喷雾</span>
-            <span class="ess-note">360ml 揣包随时喝温水；防脱衣静电炸毛</span>
-          </span>
-        </label></div>
+        <div class="ess-chip" id="ess-chip-0">
+          <label class="ess-main" for="ess-cb-0">
+            <input type="checkbox" id="ess-cb-0" onchange="onEssChange(0, this.checked)">
+            <span class="ess-txt">
+              <span class="ess-name">🔥 薄款专用暖足贴</span>
+              <span class="ess-note">贴羊毛袜底；普通暖贴塞靴内易鼓包缺氧</span>
+            </span>
+          </label><div class="ess-lnks"><a class="btn-open-tb ess-lnk" href="https://detail.tmall.com/item.htm?id=530875986828" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=530875986828', 'taobao://item.taobao.com/item.htm?id=530875986828', '小林暖足贴 ¥51')">🚀 小林暖足贴 ¥51</a></div>
+        </div>
+        <div class="ess-chip" id="ess-chip-1">
+          <label class="ess-main" for="ess-cb-1">
+            <input type="checkbox" id="ess-cb-1" onchange="onEssChange(1, this.checked)">
+            <span class="ess-txt">
+              <span class="ess-name">📱 手机防冻迷你贴</span>
+              <span class="ess-note">贴手机壳背面，防 -20°C 拍视频掉电关机</span>
+            </span>
+          </label><div class="ess-lnks"><a class="btn-open-tb ess-lnk" href="https://item.taobao.com/item.htm?id=989401104147" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://item.taobao.com/item.htm?id=989401104147', 'taobao://item.taobao.com/item.htm?id=989401104147', '迷你暖手机贴 ¥10')">🚀 迷你暖手机贴 ¥10</a></div>
+        </div>
+        <div class="ess-chip" id="ess-chip-2">
+          <label class="ess-main" for="ess-cb-2">
+            <input type="checkbox" id="ess-cb-2" onchange="onEssChange(2, this.checked)">
+            <span class="ess-txt">
+              <span class="ess-name">🩹 腰腹衣物暖宝宝</span>
+              <span class="ess-note">隔肌底衣贴后腰与小腹（勿直接贴皮肤）</span>
+            </span>
+          </label><div class="ess-lnks"><a class="btn-open-tb ess-lnk" href="https://detail.tmall.com/item.htm?id=12410298635" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=12410298635', 'taobao://item.taobao.com/item.htm?id=12410298635', '小林暖身贴 ¥28')">🚀 小林暖身贴 ¥28</a></div>
+        </div>
+        <div class="ess-chip" id="ess-chip-3">
+          <label class="ess-main" for="ess-cb-3">
+            <input type="checkbox" id="ess-cb-3" onchange="onEssChange(3, this.checked)">
+            <span class="ess-txt">
+              <span class="ess-name">☀️ SPF50+ 雪地防晒霜</span>
+              <span class="ess-note">雪面反射 80% 紫外线，防鼻梁脸颊晒伤</span>
+            </span>
+          </label><div class="ess-lnks"><a class="btn-open-tb ess-lnk" href="https://detail.tmall.com/item.htm?id=941986742421" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=941986742421', 'taobao://item.taobao.com/item.htm?id=941986742421', '安热沙60ml ¥75')">🚀 安热沙60ml ¥75</a></div>
+        </div>
+        <div class="ess-chip" id="ess-chip-4">
+          <label class="ess-main" for="ess-cb-4">
+            <input type="checkbox" id="ess-cb-4" onchange="onEssChange(4, this.checked)">
+            <span class="ess-txt">
+              <span class="ess-name">💄 防裂润唇膏 + 护手霜</span>
+              <span class="ess-note">随身揣雪服兜，防寒风与暖气双重干裂</span>
+            </span>
+          </label><div class="ess-lnks"><a class="btn-open-tb ess-lnk" href="https://item.taobao.com/item.htm?id=1027161369986" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://item.taobao.com/item.htm?id=1027161369986', 'taobao://item.taobao.com/item.htm?id=1027161369986', '依泉唇膏 ¥40')">🚀 依泉唇膏 ¥40</a><a class="btn-open-tb ess-lnk" href="https://detail.tmall.com/item.htm?id=543237678588" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=543237678588', 'taobao://item.taobao.com/item.htm?id=543237678588', '小甘菊护手 ¥28')">🚀 小甘菊护手 ¥28</a></div>
+        </div>
+        <div class="ess-chip" id="ess-chip-5">
+          <label class="ess-main" for="ess-cb-5">
+            <input type="checkbox" id="ess-cb-5" onchange="onEssChange(5, this.checked)">
+            <span class="ess-txt">
+              <span class="ess-name">💧 生理盐水护鼻喷雾</span>
+              <span class="ess-note">缓解室内 25°C 暖气房夜间鼻腔干痛</span>
+            </span>
+          </label><div class="ess-lnks"><a class="btn-open-tb ess-lnk" href="https://detail.tmall.com/item.htm?id=637551518257" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=637551518257', 'taobao://item.taobao.com/item.htm?id=637551518257', '海盐水鼻喷 ¥11')">🚀 海盐水鼻喷 ¥11</a></div>
+        </div>
+        <div class="ess-chip" id="ess-chip-6">
+          <label class="ess-main" for="ess-cb-6">
+            <input type="checkbox" id="ess-cb-6" onchange="onEssChange(6, this.checked)">
+            <span class="ess-txt">
+              <span class="ess-name">👓 蔡司镜片防雾湿巾</span>
+              <span class="ess-note">进屋秒擦雪镜与手机镜头水雾，独立小包</span>
+            </span>
+          </label><div class="ess-lnks"><a class="btn-open-tb ess-lnk" href="https://detail.tmall.com/item.htm?id=1057448082422" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=1057448082422', 'taobao://item.taobao.com/item.htm?id=1057448082422', '蔡司防雾巾 ¥28')">🚀 蔡司防雾巾 ¥28</a></div>
+        </div>
+        <div class="ess-chip" id="ess-chip-7">
+          <label class="ess-main" for="ess-cb-7">
+            <input type="checkbox" id="ess-cb-7" onchange="onEssChange(7, this.checked)">
+            <span class="ess-txt">
+              <span class="ess-name">⛓️ 便携硅胶冰爪鞋套</span>
+              <span class="ess-note">走景区栈道或户外光滑黑冰路面随时套上</span>
+            </span>
+          </label><div class="ess-lnks"><a class="btn-open-tb ess-lnk" href="https://detail.tmall.com/item.htm?id=1068448226416" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=1068448226416', 'taobao://item.taobao.com/item.htm?id=1068448226416', '硅胶防滑冰爪 ¥20')">🚀 硅胶防滑冰爪 ¥20</a></div>
+        </div>
+        <div class="ess-chip" id="ess-chip-8">
+          <label class="ess-main" for="ess-cb-8">
+            <input type="checkbox" id="ess-cb-8" onchange="onEssChange(8, this.checked)">
+            <span class="ess-txt">
+              <span class="ess-name">🫖 超轻保温杯 + 除静电</span>
+              <span class="ess-note">揣包随时喝温水；喷雾防毛衣脱衣静电炸毛</span>
+            </span>
+          </label><div class="ess-lnks"><a class="btn-open-tb ess-lnk" href="https://detail.tmall.com/item.htm?id=718780016585" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=718780016585', 'taobao://item.taobao.com/item.htm?id=718780016585', '象印超轻杯 ¥159')">🚀 象印超轻杯 ¥159</a><a class="btn-open-tb ess-lnk" href="https://detail.tmall.com/item.htm?id=969268182737" target="_blank" rel="noopener" onclick="return openRawLink(event, 'https://detail.tmall.com/item.htm?id=969268182737', 'taobao://item.taobao.com/item.htm?id=969268182737', '花王除静电 ¥25')">🚀 花王除静电 ¥25</a></div>
+        </div></div>
       </div></div>
 </div>
 
@@ -3573,6 +3799,7 @@ function imgFb(el, fn) {
       </div>
       <div class="z-sub" id="zoom-sub"></div>
     </div>
+    <div class="z-sublinks" id="zoom-sublinks"></div>
     <div class="z-actions">
       <button type="button" class="z-btn-pick" id="zoom-pick-btn" onclick="pickFromZoom()">✓ 选入清单</button>
       <a class="btn-open-tb" id="zoom-jump-btn" href="#" target="_blank" rel="noopener" onclick="return openFromZoom(event)">🚀 跳转淘宝</a>
@@ -3619,7 +3846,7 @@ function imgFb(el, fn) {
 
 <script>
 /* Ultra-Compatible ES5 Mobile Script — Zero DOM Rebuilds, Zero Base64 Duplication */
-var META = [{"num": "01", "short_cat": "半拉链保暖速干肌底衣", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 BL500上衣", "fn": "迪卡侬 BL500 女款半拉链滑雪保暖肌底衣", "sz": "女款 S（160/84A）· 雪山奶白 / 经典黑半拉链", "sp": "迪卡侬官方旗舰店", "price": 70, "raw_query": "迪卡侬旗舰店 BL500 半拉链 保暖内衣 女", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=682165516746", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=682165516746", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=682165516746", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=682165516746", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和美利奴肌底", "fn": "伯希和 女款美利奴羊毛高弹滑雪保暖肌底衣", "sz": "女款 S（160/84A）· 经典黑 / 浅色美利奴肌底", "sp": "天猫百亿补贴品牌优选", "price": 269, "raw_query": "伯希和 美利奴羊毛 保暖内衣 女 滑雪", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=1080361961582", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1080361961582", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=1080361961582", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=1080361961582", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 2, "tier_name": "旗舰", "sb": "Smartwool 半拉链", "fn": "Smartwool Merino 250 女款 1/4 半拉链纯羊毛衣", "sz": "女款 XS · 雪山白 / 燕麦色 / 经典黑立领半拉链", "sp": "淘宝全球购北美现货店", "price": 509, "raw_query": "Smartwool 250 1/4 半拉链 美利奴羊毛 女", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=1019787974594", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1019787974594", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=1019787974594", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=1019787974594", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}]}, {"num": "02", "short_cat": "暖盾抓绒 / P棉锁温中层", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 MH500抓绒", "fn": "迪卡侬 MH500 女款象牙白立领修身抓绒衣", "sz": "女款 S（160/84A）· 象牙白 / 燕麦米立领开衫", "sp": "迪卡侬官方旗舰店", "price": 150, "raw_query": "迪卡侬旗舰店 MH500 抓绒衣 女 白色", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=1103699662009", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1103699662009", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=1103699662009", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=1103699662009", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和 金标P棉服", "fn": "伯希和 PrimaLoft 金标 P棉保暖棉服", "sz": "女款 S · 冰川奶白金标 P棉（附暖盾备选链）", "sp": "伯希和官方奥莱旗舰店", "price": 699, "raw_query": "伯希和 金标 P棉 棉服 女", "raw_query_2": "pelliot_fleece", "share_text": "https://detail.tmall.com/item.htm?id=1007447380278", "share_text_2": "https://detail.tmall.com/item.htm?id=865061377868", "app_scheme": "taobao://item.taobao.com/item.htm?id=1007447380278", "app_scheme_2": "taobao://item.taobao.com/item.htm?id=865061377868", "m_h5_url": "https://detail.tmall.com/item.htm?id=1007447380278", "m_h5_url_2": "https://detail.tmall.com/item.htm?id=865061377868", "pc_url": "https://detail.tmall.com/item.htm?id=1007447380278", "pc_url_2": "https://detail.tmall.com/item.htm?id=865061377868", "exact_id": true, "exact_id_2": true, "q1_label": "🚀 金标P棉 ¥699", "q2_label": "🚀 备选暖盾 ¥390", "sum_both": false}, {"tg": 2, "tier_name": "旗舰", "sb": "Patagonia P棉服", "fn": "Patagonia Nano Puff 女款超轻拒水 P棉棉服", "sz": "女款 XS · 雾灰 / 浅色系（款号 84217 可收纳）", "sp": "13年北美户外正品老店", "price": 1100, "raw_query": "Patagonia Nano Puff 84217 棉服 女 现货", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=939305369932", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=939305369932", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=939305369932", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=939305369932", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}]}, {"num": "03", "short_cat": "修身微喇 3L 滑雪服套装", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 SNB500套", "fn": "迪卡侬 SNB500 女款滑雪服 + 高腰修身滑雪裤", "sz": "女款 XS/S · 冰川白雪服 ¥350 + 高腰防水雪裤 ¥400", "sp": "迪卡侬官方旗舰店", "price": 750, "raw_query": "迪卡侬旗舰店 SNB500 滑雪服 女", "raw_query_2": "decathlon_pants", "share_text": "https://detail.tmall.com/item.htm?id=1075139073382", "share_text_2": "https://detail.tmall.com/item.htm?id=520739118720", "app_scheme": "taobao://item.taobao.com/item.htm?id=1075139073382", "app_scheme_2": "taobao://item.taobao.com/item.htm?id=520739118720", "m_h5_url": "https://detail.tmall.com/item.htm?id=1075139073382", "m_h5_url_2": "https://detail.tmall.com/item.htm?id=520739118720", "pc_url": "https://detail.tmall.com/item.htm?id=1075139073382", "pc_url_2": "https://detail.tmall.com/item.htm?id=520739118720", "exact_id": true, "exact_id_2": true, "q1_label": "🚀 雪服 ¥350", "q2_label": "🚀 雪裤 ¥400", "sum_both": true}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和 3L 雪服套", "fn": "伯希和 3L 全压胶雪壳上衣 + 山壳 2.0 滑雪裤", "sz": "女款 XS/S · 3L雪壳上衣 ¥990 + 山壳2.0防风雪裤 ¥499", "sp": "伯希和官方旗舰店", "price": 1489, "raw_query": "伯希和官方旗舰店 雪壳 3L 滑雪服 女", "raw_query_2": "pelliot_pants", "share_text": "https://detail.tmall.com/item.htm?id=970153651330", "share_text_2": "https://detail.tmall.com/item.htm?id=1055297649854", "app_scheme": "taobao://item.taobao.com/item.htm?id=970153651330", "app_scheme_2": "taobao://item.taobao.com/item.htm?id=1055297649854", "m_h5_url": "https://detail.tmall.com/item.htm?id=970153651330", "m_h5_url_2": "https://detail.tmall.com/item.htm?id=1055297649854", "pc_url": "https://detail.tmall.com/item.htm?id=970153651330", "pc_url_2": "https://detail.tmall.com/item.htm?id=1055297649854", "exact_id": true, "exact_id_2": true, "q1_label": "🚀 3L雪壳 ¥990", "q2_label": "🚀 滑雪裤 ¥499", "sum_both": true}, {"tg": 2, "tier_name": "旗舰", "sb": "凯乐石 + Burton", "fn": "凯乐石 女款 MONT X 硬壳 + Burton 背带滑雪裤", "sz": "女款 MONT X ¥2800 + Burton 背带裤 ¥799", "sp": "凯乐石官旗 + BURTON官旗", "price": 3599, "raw_query": "凯乐石 MONT X 女 GORE-TEX", "raw_query_2": "burton_bib", "share_text": "https://detail.tmall.com/item.htm?id=770464925739", "share_text_2": "https://detail.tmall.com/item.htm?id=668225914237", "app_scheme": "taobao://item.taobao.com/item.htm?id=770464925739", "app_scheme_2": "taobao://item.taobao.com/item.htm?id=668225914237", "m_h5_url": "https://detail.tmall.com/item.htm?id=770464925739", "m_h5_url_2": "https://detail.tmall.com/item.htm?id=668225914237", "pc_url": "https://detail.tmall.com/item.htm?id=770464925739", "pc_url_2": "https://detail.tmall.com/item.htm?id=668225914237", "exact_id": true, "exact_id_2": true, "q1_label": "🚀 凯乐石 ¥2800", "q2_label": "🚀 Burton裤 ¥799", "sum_both": true}]}, {"num": "04", "short_cat": "奶油白短款泡芙羽绒", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬奶白羽绒", "fn": "迪卡侬 MT100 女款象牙白 800蓬轻羽绒", "sz": "女款 S（160/84A）· 象牙白立领（附连帽款）", "sp": "迪卡侬官方旗舰店", "price": 350, "raw_query": "迪卡侬旗舰店 MT100 羽绒服 女 白色", "raw_query_2": "decathlon_mt500_down", "share_text": "https://detail.tmall.com/item.htm?id=629722984467", "share_text_2": "https://detail.tmall.com/item.htm?id=739468666019", "app_scheme": "taobao://item.taobao.com/item.htm?id=629722984467", "app_scheme_2": "taobao://item.taobao.com/item.htm?id=739468666019", "m_h5_url": "https://detail.tmall.com/item.htm?id=629722984467", "m_h5_url_2": "https://detail.tmall.com/item.htm?id=739468666019", "pc_url": "https://detail.tmall.com/item.htm?id=629722984467", "pc_url_2": "https://detail.tmall.com/item.htm?id=739468666019", "exact_id": true, "exact_id_2": true, "q1_label": "🚀 轻薄款 ¥350", "q2_label": "🚀 加厚连帽 ¥600", "sum_both": false}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和 800蓬鹅绒", "fn": "伯希和 极光PRO 女款 800蓬 95%白鹅绒泡芙服", "sz": "女款 S（160/84A）· 冰川奶白连帽防风短廓形", "sp": "伯希和官方旗舰店", "price": 999, "raw_query": "伯希和 极光PRO 800蓬 鹅绒 羽绒服 女 白色", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=1087028606449", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1087028606449", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=1087028606449", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=1087028606449", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 2, "tier_name": "旗舰", "sb": "lululemon 泡芙", "fn": "lululemon Wunder Puff 女士短款鹅绒泡芙服", "sz": "女款 2/4 码 · Bone 骨白色（可拆帽 + 下摆抽绳）", "sp": "lululemon官方旗舰店", "price": 2380, "raw_query": "lululemon Wunder Puff 女士短款羽绒外套", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=1072024652190", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1072024652190", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=1072024652190", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=1072024652190", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}]}, {"num": "05", "short_cat": "高腰防风软壳微喇裤", "preset_idx": [0, 1, 2], "sweet_idx": 2, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 SH500裤", "fn": "迪卡侬 SH500 女款防风防泼水保暖软壳裤", "sz": "女款 S（160/68A）· 经典黑 / 浅色防泼水拉绒内里", "sp": "迪卡侬官方旗舰店", "price": 350, "raw_query": "迪卡侬旗舰店 SH500 软壳裤 女", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=1077514244909", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1077514244909", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=1077514244909", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=1077514244909", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和软壳微喇裤", "fn": "伯希和 女款高腰防风加绒修身软壳微喇长裤", "sz": "女款 S 常规款 · 烟灰黑 / 奶白高弹加绒软壳", "sp": "伯希和官方旗舰店", "price": 360, "raw_query": "伯希和官方旗舰店 软壳 微喇裤 女 加绒", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=1070123671751", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1070123671751", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=1070123671751", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=1070123671751", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 2, "tier_name": "旗舰", "sb": "lululemon Groove", "fn": "lululemon Groove Nulu 亚洲版高腰喇叭裤", "sz": "Asia Fit S 码 · 经典黑 / 深色系高腰微喇", "sp": "lululemon官方旗舰店", "price": 850, "raw_query": "lululemon Groove 亚洲版 女士喇叭裤", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=953764112086", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=953764112086", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=953764112086", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=953764112086", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}]}, {"num": "06", "short_cat": "美利奴羊毛高筒滑雪袜", "preset_idx": [0, 1, 2], "sweet_idx": 0, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬美利奴袜", "fn": "迪卡侬 美利奴羊毛压缩保暖高筒专业滑雪袜", "sz": "35-38 码 · 高筒胫骨毛圈缓震（单双价）", "sp": "迪卡侬官方旗舰店", "price": 80, "raw_query": "迪卡侬旗舰店 美利奴羊毛 滑雪袜 女", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=831258446834", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=831258446834", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=831258446834", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=831258446834", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和美利奴袜", "fn": "伯希和 美利奴羊毛缓震保暖户外滑雪长袜", "sz": "女款均码（35-39）· 灰白拼色高筒（单双秒杀价）", "sp": "伯希和官方旗舰店", "price": 59, "raw_query": "伯希和官方旗舰店 美利奴羊毛 保暖袜 女", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=976931399379", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=976931399379", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=976931399379", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=976931399379", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 2, "tier_name": "旗舰", "sb": "Smartwool 滑雪袜", "fn": "Smartwool PhD Ski 美利奴羊毛及膝滑雪长袜", "sz": "女款 S/M（35-38 码）· 山脉印花 / 分区缓震（单双价）", "sp": "11年北美户外正品老店", "price": 138, "raw_query": "Smartwool PhD Ski 美利奴羊毛 滑雪袜", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=1109139196578", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1109139196578", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=1109139196578", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=1109139196578", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}]}, {"num": "07", "short_cat": "高颜值防滑雪地靴（9款）", "preset_idx": [0, 3, 6], "sweet_idx": 3, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬毛领系带靴", "fn": "迪卡侬 SH500 奶油燕麦毛领系带防水雪地靴", "sz": "拍大 1 码（37/38）· 奶油燕麦白 + 羊毛毡毛领止滑底", "sp": "迪卡侬官方旗舰店", "price": 350, "raw_query": "迪卡侬旗舰店 防水保暖 雪地靴 女 ODSW", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=624480156452", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=624480156452", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=624480156452", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=624480156452", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 0, "tier_name": "入门", "sb": "斯凯奇奶茶雪饼靴", "fn": "斯凯奇 燕麦奶茶轻弹厚底保暖面包雪地靴", "sz": "拍大 1 码（37/38）· 燕麦奶茶泡芙面 + 轻弹锯齿厚底", "sp": "skechers官方旗舰店", "price": 319, "raw_query": "斯凯奇官方旗舰店 厚底 雪地靴 面包靴 女", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=827314905352", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=827314905352", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=827314905352", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=827314905352", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 0, "tier_name": "入门", "sb": "Rockfish 甜妹毛靴", "fn": "Rockfish 韩国直邮蓬松毛绒厚底翻毛雪地短靴", "sz": "拍大 1 码（37/38）· 栗棕牛反绒 + 奶油白蓬松毛领", "sp": "韩国首尔正品直邮店", "price": 459, "raw_query": "Rockfish 蓬松毛绒 短筒 厚底 雪地靴 韩国直邮", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=994600322213", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=994600322213", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=994600322213", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=994600322213", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 1, "tier_name": "进阶", "sb": "哥伦比亚奶茶系带", "fn": "Columbia Moritza 燕麦奶茶毛领系带防水冬靴", "sz": "拍大 1 码（37.5/38）· 燕麦奶茶热反射防水", "sp": "天猫户外品牌专营店", "price": 539, "raw_query": "哥伦比亚 BL9165 雪地靴 女 保暖冬靴", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=842512913555", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=842512913555", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=842512913555", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=842512913555", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 1, "tier_name": "进阶", "sb": "迈乐奶茶山系短靴", "fn": "Merrell 迈乐 Moab 3 Mid WP 燕麦沙色防水短靴", "sz": "拍大 1 码（37.5/38）· 燕麦奶茶沙色 + 防滑橡胶大底", "sp": "运动户外正品老店", "price": 648, "raw_query": "MERRELL迈乐 MOAB3 MID WP 防水徒步登山鞋", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=1086053261663", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1086053261663", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=1086053261663", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=1086053261663", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 1, "tier_name": "进阶", "sb": "UGG 5cm真厚底", "fn": "UGG Classic Ultra Mini Platform 厚底超短筒", "sz": "拍大 1 码（37/38）· 经典栗色 5cm 厚底短筒", "sp": "淘宝全球购球鞋现货店", "price": 715, "raw_query": "UGG 1135092 厚底 短筒 雪地靴 栗色", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=1101333194103", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1101333194103", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=1101333194103", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=1101333194103", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 2, "tier_name": "旗舰", "sb": "SOREL 奶油波浪底", "fn": "SOREL Kinetic Impact Nxt 奶油波浪底防水靴", "sz": "拍大 1 码（37.5/38）· 奶油泡芙波浪锯齿底", "sp": "北美正品海淘现货店", "price": 928, "raw_query": "SOREL Kinetic Impact Nxt Mid Waterproof 雪地靴", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=1105017819542", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1105017819542", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=1105017819542", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=1105017819542", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 2, "tier_name": "旗舰", "sb": "SOREL ONA绒领靴", "fn": "SOREL ONA AVE Alpine 奶油绒领系带防水靴", "sz": "拍大 1 码（37.5/38）· 奶油防水麂皮锯齿底", "sp": "天猫国际官方自营", "price": 1305, "raw_query": "天猫国际自营 SOREL ONA AVE ALPINE PLUS WP", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=1104133058188", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1104133058188", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=1104133058188", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=1104133058188", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 2, "tier_name": "旗舰", "sb": "HOKA 奶茶黄金底", "fn": "HOKA Kaha 2 Low GTX 燕麦奶茶防水徒步鞋", "sz": "拍大 1 码（37.5/38）· 燕麦奶茶 Vibram 底", "sp": "天猫百亿补贴品牌优选", "price": 869, "raw_query": "HOKA KAHA2 低帮 GTX 1130530 燕麦色", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=684678981130", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=684678981130", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=684678981130", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=684678981130", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}]}, {"num": "08", "short_cat": "奶茶/奶白轻量头盔", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 PST500盔", "fn": "迪卡侬 PST 500 女款哑光奶白轻量滑雪头盔", "sz": "S 码（52-55cm）· 哑光奶油白 / 燕麦白旋钮调节", "sp": "迪卡侬官方旗舰店", "price": 250, "raw_query": "迪卡侬旗舰店 滑雪头盔 白色 WWWT", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=983874649046", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=983874649046", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=983874649046", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=983874649046", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 1, "tier_name": "进阶", "sb": "GIRO Avera 女盔", "fn": "GIRO Avera MIPS 亚洲版女款哑光白滑雪头盔", "sz": "S 码（52-55.5cm）· 25/26款亚洲版哑光珍珠白", "sp": "19年户外雪具老店", "price": 958, "raw_query": "GIRO AVERA MIPS 女款 亚洲版 滑雪头盔", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=986967237911", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=986967237911", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=986967237911", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=986967237911", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 2, "tier_name": "旗舰", "sb": "Anon MIPS 磁吸盔", "fn": "BURTON Anon Rodan MIPS 哑光奶白磁吸扣头盔", "sz": "S 码（52-55cm）· 哑光奶白磁吸扣 + BOA", "sp": "BURTON官方旗舰店", "price": 1598, "raw_query": "BURTON官方 ANON RODAN MIPS 滑雪头盔", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=949808119848", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=949808119848", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=949808119848", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=949808119848", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}]}, {"num": "09", "short_cat": "白框香槟金大框防雾雪镜", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 G500雪镜", "fn": "迪卡侬 WEDZE 防雾可卡近视双层柱面滑雪镜", "sz": "成人 S/M · 纯白框防雾双层镜片（支持内戴近视镜）", "sp": "迪卡侬官方旗舰店", "price": 300, "raw_query": "迪卡侬旗舰店 WEDZE 滑雪镜 防雾 可戴近视镜", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=537451935311", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=537451935311", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=537451935311", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=537451935311", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 1, "tier_name": "进阶", "sb": "Oakley 白框雪镜", "fn": "Oakley Line Miner M 7093 谱锐智防雾滑雪镜", "sz": "M 号黄金尺寸 · 白带框 + Prizm 高对比度防雾柱面片", "sp": "天猫国际官方自营", "price": 575, "raw_query": "天猫国际自营 Oakley 7093 Line Miner M 滑雪镜", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=1104112884413", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1104112884413", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=1104112884413", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=1104112884413", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 2, "tier_name": "旗舰", "sb": "Anon WM3 磁吸镜", "fn": "BURTON Anon WM3 亚洲版女款磁吸换片滑雪镜", "sz": "女款亚洲版 · 柱面大视野磁吸双镜片 + 赠 MFI 磁吸护脸", "sp": "BURTON官方旗舰店", "price": 1299, "raw_query": "BURTON官方 女士 ANON WM3 亚洲版 滑雪镜", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=739235999188", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=739235999188", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=739235999188", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=739235999188", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}]}, {"num": "10", "short_cat": "V脸护脸 & 针织帽巾", "preset_idx": [0, 1, 2], "sweet_idx": 0, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "连帽围巾+羊毛护脸", "fn": "奶白巴拉克拉法针织连帽围巾 + 迪卡侬羊毛护脸", "sz": "女款均码 · 奶白连帽围巾 ¥44 + 迪卡侬美利奴护脸 ¥60", "sp": "真蔚旗舰店 + 迪卡侬官旗", "price": 104, "raw_query": "巴拉克拉法帽 针织 连帽围巾 女 奶白", "raw_query_2": "decathlon_mask", "share_text": "https://detail.tmall.com/item.htm?id=856471821814", "share_text_2": "https://detail.tmall.com/item.htm?id=979321323772", "app_scheme": "taobao://item.taobao.com/item.htm?id=856471821814", "app_scheme_2": "taobao://item.taobao.com/item.htm?id=979321323772", "m_h5_url": "https://detail.tmall.com/item.htm?id=856471821814", "m_h5_url_2": "https://detail.tmall.com/item.htm?id=979321323772", "pc_url": "https://detail.tmall.com/item.htm?id=856471821814", "pc_url_2": "https://detail.tmall.com/item.htm?id=979321323772", "exact_id": true, "exact_id_2": true, "q1_label": "🚀 连帽围巾 ¥44", "q2_label": "🚀 羊毛护脸 ¥60", "sum_both": true}, {"tg": 1, "tier_name": "进阶", "sb": "始祖鸟帽+羊毛护脸", "fn": "始祖鸟 Bird Head 羊毛冷帽 + 迪卡侬美利奴护脸", "sz": "Bird Head 冷帽 ¥450 + 美利奴护脸 ¥60", "sp": "天猫正品店 + 迪卡侬官旗", "price": 510, "raw_query": "始祖鸟 BIRD HEAD TOQUE 绒线帽 冷帽", "raw_query_2": "decathlon_mask", "share_text": "https://detail.tmall.com/item.htm?id=1059195651592", "share_text_2": "https://detail.tmall.com/item.htm?id=979321323772", "app_scheme": "taobao://item.taobao.com/item.htm?id=1059195651592", "app_scheme_2": "taobao://item.taobao.com/item.htm?id=979321323772", "m_h5_url": "https://detail.tmall.com/item.htm?id=1059195651592", "m_h5_url_2": "https://detail.tmall.com/item.htm?id=979321323772", "pc_url": "https://detail.tmall.com/item.htm?id=1059195651592", "pc_url_2": "https://detail.tmall.com/item.htm?id=979321323772", "exact_id": true, "exact_id_2": true, "q1_label": "🚀 始祖鸟帽 ¥450", "q2_label": "🚀 羊毛护脸 ¥60", "sum_both": true}, {"tg": 2, "tier_name": "旗舰", "sb": "Acne 格纹流苏围巾", "fn": "Acne Studios 羊驼毛/马海毛彩虹格纹流苏围巾", "sz": "经典宽幅格纹 · 冰蓝奶白 / 粉蓝柔和格纹多色可选", "sp": "欧洲买手代购现货店", "price": 1009, "raw_query": "Acne Studios 羊驼毛 马海毛 格纹 流苏围巾", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=1081020569813", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1081020569813", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=1081020569813", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=1081020569813", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}]}, {"num": "11", "short_cat": "奶白防水滑雪手套", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬防水手套", "fn": "迪卡侬 女款奶白拼色防水保暖带腕绳滑雪手套", "sz": "女款 S 码 · 浅粉白/灰白防水保暖 + 自带防丢腕绳", "sp": "迪卡侬官方旗舰店", "price": 150, "raw_query": "迪卡侬旗舰店 滑雪手套 防水 防丢绳 女", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=819886859536", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=819886859536", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=819886859536", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=819886859536", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 1, "tier_name": "进阶", "sb": "Burton 奶白闷指", "fn": "Burton GORE-TEX Under Mitt 奶白闷指手套", "sz": "女款 S 码 · 奶油纯白闷指外层（含可拆触屏抓绒内胆）", "sp": "12年专业雪具折扣老店", "price": 265, "raw_query": "Burton GORE-TEX Under Mitten 滑雪手焖子", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=742814273265", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=742814273265", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=742814273265", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=742814273265", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 2, "tier_name": "旗舰", "sb": "Hestra 奶白小羊皮", "fn": "Hestra Leather Box 奶白小羊皮连指滑雪手套", "sz": "女款 6~7 码 · 奶油白柔韧小羊皮 + 可拆抓绒毛内胆", "sp": "15年瑞典直购老店", "price": 699, "raw_query": "瑞典代购 Hestra Leather Box 连指羊皮滑雪手套", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=1083380837584", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1083380837584", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=1083380837584", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=1083380837584", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}]}, {"num": "12", "short_cat": "超薄无痕隐形护臀护膝", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "GOSKI 内穿护具套", "fn": "GOSKI 山海内穿硅胶吸能隐形护臀护膝套装", "sz": "女款 S 码 · 内穿防摔硅胶护臀裤 + 护膝组合套装", "sp": "GOSKI天猫旗舰店", "price": 192, "raw_query": "GOSKI 山海 滑雪 硅胶 内穿 护臀护膝套装", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=640277609119", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=640277609119", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=640277609119", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=640277609119", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 1, "tier_name": "进阶", "sb": "PROPRO 一体护具裤", "fn": "PROPRO 内穿隐形护臀护膝护大腿一体防摔长裤", "sz": "女款 S 码 · 护臀+护膝+护大腿一体贴身内穿长裤", "sp": "propro天猫旗舰店", "price": 168, "raw_query": "PROPRO 运动护臀护膝一体裤 内穿 滑雪", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=1103399883557", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1103399883557", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=1103399883557", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=1103399883557", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}, {"tg": 2, "tier_name": "旗舰", "sb": "铠武者 XRD 护臀裤", "fn": "铠武者 Poron XRD 内穿专业隐形长护臀护膝裤", "sz": "女款 XS/S 码 · 双层 XRD 分子吸能长款护臀护膝一体裤", "sp": "42滑雪天猫旗舰店", "price": 1058, "raw_query": "铠武者 XRD 滑雪护具 内穿 长护臀裤", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=540719848809", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=540719848809", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=540719848809", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=540719848809", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false}]}, {"num": "13", "short_cat": "雪场极寒贴心小物包", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "暖足贴+随身暖贴组", "fn": "小林制药 8小时暖脚贴 12付 + 迪卡侬 10小时暖贴", "sz": "小林薄款暖足贴 12双 ¥46 + 迪卡侬随身暖贴 ¥20", "sp": "天猫超市 + 迪卡侬官旗", "price": 66, "raw_query": "天猫超市 小林制药 暖脚贴 12付", "raw_query_2": "decathlon_warmer", "share_text": "https://detail.tmall.com/item.htm?id=629477093673", "share_text_2": "https://detail.tmall.com/item.htm?id=41357434240", "app_scheme": "taobao://item.taobao.com/item.htm?id=629477093673", "app_scheme_2": "taobao://item.taobao.com/item.htm?id=41357434240", "m_h5_url": "https://detail.tmall.com/item.htm?id=629477093673", "m_h5_url_2": "https://detail.tmall.com/item.htm?id=41357434240", "pc_url": "https://detail.tmall.com/item.htm?id=629477093673", "pc_url_2": "https://detail.tmall.com/item.htm?id=41357434240", "exact_id": true, "exact_id_2": true, "q1_label": "🚀 小林暖足 ¥46", "q2_label": "🚀 随身暖贴 ¥20", "sum_both": true}, {"tg": 1, "tier_name": "进阶", "sb": "小林官旗分部位组", "fn": "小林制药官旗 腰腹防寒暖身贴 + 鞋垫式暖足贴", "sz": "小林官旗暖身贴 ¥28 + 鞋垫式暖足贴 ¥51", "sp": "小林制药官方旗舰店", "price": 79, "raw_query": "小林制药官方旗舰店 暖宝宝 暖身贴 暖足贴", "raw_query_2": "xiaolin_foot", "share_text": "https://detail.tmall.com/item.htm?id=12410298635", "share_text_2": "https://detail.tmall.com/item.htm?id=530875986828", "app_scheme": "taobao://item.taobao.com/item.htm?id=12410298635", "app_scheme_2": "taobao://item.taobao.com/item.htm?id=530875986828", "m_h5_url": "https://detail.tmall.com/item.htm?id=12410298635", "m_h5_url_2": "https://detail.tmall.com/item.htm?id=530875986828", "pc_url": "https://detail.tmall.com/item.htm?id=12410298635", "pc_url_2": "https://detail.tmall.com/item.htm?id=530875986828", "exact_id": true, "exact_id_2": true, "q1_label": "🚀 小林暖身 ¥28", "q2_label": "🚀 小林暖足 ¥51", "sum_both": true}, {"tg": 2, "tier_name": "旗舰", "sb": "象印超轻杯+暖足贴", "fn": "象印不锈钢超轻便携保温杯 + 小林官旗暖足贴", "sz": "天猫自营象印超轻保温杯 ¥159 + 小林官旗暖足贴 ¥51", "sp": "天猫国际自营 + 小林官旗", "price": 210, "raw_query": "天猫国际自营 Zojirushi象印 超轻 保温杯", "raw_query_2": "xiaolin_foot", "share_text": "https://detail.tmall.com/item.htm?id=718780016585", "share_text_2": "https://detail.tmall.com/item.htm?id=530875986828", "app_scheme": "taobao://item.taobao.com/item.htm?id=718780016585", "app_scheme_2": "taobao://item.taobao.com/item.htm?id=530875986828", "m_h5_url": "https://detail.tmall.com/item.htm?id=718780016585", "m_h5_url_2": "https://detail.tmall.com/item.htm?id=530875986828", "pc_url": "https://detail.tmall.com/item.htm?id=718780016585", "pc_url_2": "https://detail.tmall.com/item.htm?id=530875986828", "exact_id": true, "exact_id_2": true, "q1_label": "🚀 象印超轻杯 ¥159", "q2_label": "🚀 小林暖足 ¥51", "sum_both": true}]}];
+var META = [{"num": "01", "short_cat": "半拉链保暖速干肌底衣", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 BL500上衣", "fn": "迪卡侬 BL500 女款半拉链滑雪保暖肌底衣", "sz": "女款 S（160/84A）· 雪山奶白 / 经典黑半拉链", "sp": "迪卡侬官方旗舰店", "price": 70, "raw_query": "迪卡侬旗舰店 BL500 半拉链 保暖内衣 女", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=682165516746", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=682165516746", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=682165516746", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=682165516746", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c00_t0.webp", "label": "迪卡侬 BL500上衣", "price": 70, "url": "https://detail.tmall.com/item.htm?id=682165516746", "scheme": "taobao://item.taobao.com/item.htm?id=682165516746", "included": true}]}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和美利奴肌底", "fn": "伯希和 女款美利奴羊毛高弹滑雪保暖肌底衣", "sz": "女款 S（160/84A）· 经典黑 / 浅色美利奴肌底", "sp": "天猫百亿补贴品牌优选", "price": 269, "raw_query": "伯希和 美利奴羊毛 保暖内衣 女 滑雪", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=1080361961582", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1080361961582", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=1080361961582", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=1080361961582", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c00_t1.webp", "label": "伯希和美利奴肌底", "price": 269, "url": "https://detail.tmall.com/item.htm?id=1080361961582", "scheme": "taobao://item.taobao.com/item.htm?id=1080361961582", "included": true}]}, {"tg": 2, "tier_name": "旗舰", "sb": "Smartwool 半拉链", "fn": "Smartwool Merino 250 女款 1/4 半拉链纯羊毛衣", "sz": "女款 XS · 雪山白 / 燕麦色 / 经典黑立领半拉链", "sp": "淘宝全球购北美现货店", "price": 509, "raw_query": "Smartwool 250 1/4 半拉链 美利奴羊毛 女", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=1019787974594", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1019787974594", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=1019787974594", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=1019787974594", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c00_t2.webp", "label": "Smartwool 半拉链", "price": 509, "url": "https://item.taobao.com/item.htm?id=1019787974594", "scheme": "taobao://item.taobao.com/item.htm?id=1019787974594", "included": true}]}]}, {"num": "02", "short_cat": "暖盾抓绒 / P棉锁温中层", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 MH500抓绒", "fn": "迪卡侬 MH500 女款象牙白立领修身抓绒衣", "sz": "女款 S（160/84A）· 象牙白 / 燕麦米立领开衫", "sp": "迪卡侬官方旗舰店", "price": 150, "raw_query": "迪卡侬旗舰店 MH500 抓绒衣 女 白色", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=1103699662009", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1103699662009", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=1103699662009", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=1103699662009", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c01_t0.webp", "label": "迪卡侬 MH500抓绒", "price": 150, "url": "https://detail.tmall.com/item.htm?id=1103699662009", "scheme": "taobao://item.taobao.com/item.htm?id=1103699662009", "included": true}]}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和 金标P棉服", "fn": "伯希和 PrimaLoft 金标 P棉保暖棉服", "sz": "女款 S · 冰川奶白金标 P棉（附暖盾备选链）", "sp": "伯希和官方奥莱旗舰店", "price": 699, "raw_query": "伯希和 金标 P棉 棉服 女", "raw_query_2": "pelliot_fleece", "share_text": "https://detail.tmall.com/item.htm?id=1007447380278", "share_text_2": "https://detail.tmall.com/item.htm?id=865061377868", "app_scheme": "taobao://item.taobao.com/item.htm?id=1007447380278", "app_scheme_2": "taobao://item.taobao.com/item.htm?id=865061377868", "m_h5_url": "https://detail.tmall.com/item.htm?id=1007447380278", "m_h5_url_2": "https://detail.tmall.com/item.htm?id=865061377868", "pc_url": "https://detail.tmall.com/item.htm?id=1007447380278", "pc_url_2": "https://detail.tmall.com/item.htm?id=865061377868", "exact_id": true, "exact_id_2": true, "q1_label": "🚀 金标P棉 ¥699", "q2_label": "🚀 备选暖盾 ¥390", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c01_t1.webp", "label": "金标P棉 ¥699", "price": 0, "url": "https://detail.tmall.com/item.htm?id=1007447380278", "scheme": "taobao://item.taobao.com/item.htm?id=1007447380278", "included": true}, {"key": "pelliot_fleece", "label": "备选暖盾 ¥390", "price": 0, "url": "https://detail.tmall.com/item.htm?id=865061377868", "scheme": "taobao://item.taobao.com/item.htm?id=865061377868", "included": false}]}, {"tg": 2, "tier_name": "旗舰", "sb": "Patagonia P棉服", "fn": "Patagonia Nano Puff 女款超轻拒水 P棉棉服", "sz": "女款 XS · 雾灰 / 浅色系（款号 84217 可收纳）", "sp": "13年北美户外正品老店", "price": 1100, "raw_query": "Patagonia Nano Puff 84217 棉服 女 现货", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=939305369932", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=939305369932", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=939305369932", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=939305369932", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c01_t2.webp", "label": "Patagonia P棉服", "price": 1100, "url": "https://item.taobao.com/item.htm?id=939305369932", "scheme": "taobao://item.taobao.com/item.htm?id=939305369932", "included": true}]}]}, {"num": "03", "short_cat": "修身微喇 3L 滑雪服套装", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 SNB500套", "fn": "迪卡侬 SNB500 女款滑雪服 + 高腰修身滑雪裤", "sz": "女款 XS/S · 冰川白雪服 ¥350 + 高腰防水雪裤 ¥400", "sp": "迪卡侬官方旗舰店", "price": 750, "raw_query": "迪卡侬旗舰店 SNB500 滑雪服 女", "raw_query_2": "decathlon_pants", "share_text": "https://detail.tmall.com/item.htm?id=1075139073382", "share_text_2": "https://detail.tmall.com/item.htm?id=520739118720", "app_scheme": "taobao://item.taobao.com/item.htm?id=1075139073382", "app_scheme_2": "taobao://item.taobao.com/item.htm?id=520739118720", "m_h5_url": "https://detail.tmall.com/item.htm?id=1075139073382", "m_h5_url_2": "https://detail.tmall.com/item.htm?id=520739118720", "pc_url": "https://detail.tmall.com/item.htm?id=1075139073382", "pc_url_2": "https://detail.tmall.com/item.htm?id=520739118720", "exact_id": true, "exact_id_2": true, "q1_label": "🚀 雪服 ¥350", "q2_label": "🚀 雪裤 ¥400", "sum_both": true, "is_kit_bundle": false, "links": [{"key": "c02_t0.webp", "label": "雪服 ¥350", "price": 0, "url": "https://detail.tmall.com/item.htm?id=1075139073382", "scheme": "taobao://item.taobao.com/item.htm?id=1075139073382", "included": true}, {"key": "decathlon_pants", "label": "雪裤 ¥400", "price": 0, "url": "https://detail.tmall.com/item.htm?id=520739118720", "scheme": "taobao://item.taobao.com/item.htm?id=520739118720", "included": true}]}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和 3L 雪服套", "fn": "伯希和 3L 全压胶雪壳上衣 + 山壳 2.0 滑雪裤", "sz": "女款 XS/S · 3L雪壳上衣 ¥990 + 山壳2.0防风雪裤 ¥499", "sp": "伯希和官方旗舰店", "price": 1489, "raw_query": "伯希和官方旗舰店 雪壳 3L 滑雪服 女", "raw_query_2": "pelliot_pants", "share_text": "https://detail.tmall.com/item.htm?id=970153651330", "share_text_2": "https://detail.tmall.com/item.htm?id=1055297649854", "app_scheme": "taobao://item.taobao.com/item.htm?id=970153651330", "app_scheme_2": "taobao://item.taobao.com/item.htm?id=1055297649854", "m_h5_url": "https://detail.tmall.com/item.htm?id=970153651330", "m_h5_url_2": "https://detail.tmall.com/item.htm?id=1055297649854", "pc_url": "https://detail.tmall.com/item.htm?id=970153651330", "pc_url_2": "https://detail.tmall.com/item.htm?id=1055297649854", "exact_id": true, "exact_id_2": true, "q1_label": "🚀 3L雪壳 ¥990", "q2_label": "🚀 滑雪裤 ¥499", "sum_both": true, "is_kit_bundle": false, "links": [{"key": "c02_t1.webp", "label": "3L雪壳 ¥990", "price": 0, "url": "https://detail.tmall.com/item.htm?id=970153651330", "scheme": "taobao://item.taobao.com/item.htm?id=970153651330", "included": true}, {"key": "pelliot_pants", "label": "滑雪裤 ¥499", "price": 0, "url": "https://detail.tmall.com/item.htm?id=1055297649854", "scheme": "taobao://item.taobao.com/item.htm?id=1055297649854", "included": true}]}, {"tg": 2, "tier_name": "旗舰", "sb": "凯乐石 + Burton", "fn": "凯乐石 女款 MONT X 硬壳 + Burton 背带滑雪裤", "sz": "女款 MONT X ¥2800 + Burton 背带裤 ¥799", "sp": "凯乐石官旗 + BURTON官旗", "price": 3599, "raw_query": "凯乐石 MONT X 女 GORE-TEX", "raw_query_2": "burton_bib", "share_text": "https://detail.tmall.com/item.htm?id=770464925739", "share_text_2": "https://detail.tmall.com/item.htm?id=668225914237", "app_scheme": "taobao://item.taobao.com/item.htm?id=770464925739", "app_scheme_2": "taobao://item.taobao.com/item.htm?id=668225914237", "m_h5_url": "https://detail.tmall.com/item.htm?id=770464925739", "m_h5_url_2": "https://detail.tmall.com/item.htm?id=668225914237", "pc_url": "https://detail.tmall.com/item.htm?id=770464925739", "pc_url_2": "https://detail.tmall.com/item.htm?id=668225914237", "exact_id": true, "exact_id_2": true, "q1_label": "🚀 凯乐石 ¥2800", "q2_label": "🚀 Burton裤 ¥799", "sum_both": true, "is_kit_bundle": false, "links": [{"key": "c02_t2.webp", "label": "凯乐石 ¥2800", "price": 0, "url": "https://detail.tmall.com/item.htm?id=770464925739", "scheme": "taobao://item.taobao.com/item.htm?id=770464925739", "included": true}, {"key": "burton_bib", "label": "Burton裤 ¥799", "price": 0, "url": "https://detail.tmall.com/item.htm?id=668225914237", "scheme": "taobao://item.taobao.com/item.htm?id=668225914237", "included": true}]}]}, {"num": "04", "short_cat": "奶油白短款泡芙羽绒", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬奶白羽绒", "fn": "迪卡侬 MT100 女款象牙白 800蓬轻羽绒", "sz": "女款 S（160/84A）· 象牙白立领（附连帽款）", "sp": "迪卡侬官方旗舰店", "price": 350, "raw_query": "迪卡侬旗舰店 MT100 羽绒服 女 白色", "raw_query_2": "decathlon_mt500_down", "share_text": "https://detail.tmall.com/item.htm?id=629722984467", "share_text_2": "https://detail.tmall.com/item.htm?id=739468666019", "app_scheme": "taobao://item.taobao.com/item.htm?id=629722984467", "app_scheme_2": "taobao://item.taobao.com/item.htm?id=739468666019", "m_h5_url": "https://detail.tmall.com/item.htm?id=629722984467", "m_h5_url_2": "https://detail.tmall.com/item.htm?id=739468666019", "pc_url": "https://detail.tmall.com/item.htm?id=629722984467", "pc_url_2": "https://detail.tmall.com/item.htm?id=739468666019", "exact_id": true, "exact_id_2": true, "q1_label": "🚀 轻薄款 ¥350", "q2_label": "🚀 加厚连帽 ¥600", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c03_t0.webp", "label": "轻薄款 ¥350", "price": 0, "url": "https://detail.tmall.com/item.htm?id=629722984467", "scheme": "taobao://item.taobao.com/item.htm?id=629722984467", "included": true}, {"key": "decathlon_mt500_down", "label": "加厚连帽 ¥600", "price": 0, "url": "https://detail.tmall.com/item.htm?id=739468666019", "scheme": "taobao://item.taobao.com/item.htm?id=739468666019", "included": false}]}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和 800蓬鹅绒", "fn": "伯希和 极光PRO 女款 800蓬 95%白鹅绒泡芙服", "sz": "女款 S（160/84A）· 冰川奶白连帽防风短廓形", "sp": "伯希和官方旗舰店", "price": 999, "raw_query": "伯希和 极光PRO 800蓬 鹅绒 羽绒服 女 白色", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=1087028606449", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1087028606449", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=1087028606449", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=1087028606449", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c03_t1.webp", "label": "伯希和 800蓬鹅绒", "price": 999, "url": "https://detail.tmall.com/item.htm?id=1087028606449", "scheme": "taobao://item.taobao.com/item.htm?id=1087028606449", "included": true}]}, {"tg": 2, "tier_name": "旗舰", "sb": "lululemon 泡芙", "fn": "lululemon Wunder Puff 女士短款鹅绒泡芙服", "sz": "女款 2/4 码 · Bone 骨白色（可拆帽 + 下摆抽绳）", "sp": "lululemon官方旗舰店", "price": 2380, "raw_query": "lululemon Wunder Puff 女士短款羽绒外套", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=1072024652190", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1072024652190", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=1072024652190", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=1072024652190", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c03_t2.webp", "label": "lululemon 泡芙", "price": 2380, "url": "https://detail.tmall.com/item.htm?id=1072024652190", "scheme": "taobao://item.taobao.com/item.htm?id=1072024652190", "included": true}]}]}, {"num": "05", "short_cat": "高腰防风软壳微喇裤", "preset_idx": [0, 1, 2], "sweet_idx": 2, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 SH500裤", "fn": "迪卡侬 SH500 女款防风防泼水保暖软壳裤", "sz": "女款 S（160/68A）· 经典黑 / 浅色防泼水拉绒内里", "sp": "迪卡侬官方旗舰店", "price": 350, "raw_query": "迪卡侬旗舰店 SH500 软壳裤 女", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=1077514244909", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1077514244909", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=1077514244909", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=1077514244909", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c04_t0.webp", "label": "迪卡侬 SH500裤", "price": 350, "url": "https://detail.tmall.com/item.htm?id=1077514244909", "scheme": "taobao://item.taobao.com/item.htm?id=1077514244909", "included": true}]}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和软壳微喇裤", "fn": "伯希和 女款高腰防风加绒修身软壳微喇长裤", "sz": "女款 S 常规款 · 烟灰黑 / 奶白高弹加绒软壳", "sp": "伯希和官方旗舰店", "price": 360, "raw_query": "伯希和官方旗舰店 软壳 微喇裤 女 加绒", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=1070123671751", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1070123671751", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=1070123671751", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=1070123671751", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c04_t1.webp", "label": "伯希和软壳微喇裤", "price": 360, "url": "https://detail.tmall.com/item.htm?id=1070123671751", "scheme": "taobao://item.taobao.com/item.htm?id=1070123671751", "included": true}]}, {"tg": 2, "tier_name": "旗舰", "sb": "lululemon Groove", "fn": "lululemon Groove Nulu 亚洲版高腰喇叭裤", "sz": "Asia Fit S 码 · 经典黑 / 深色系高腰微喇", "sp": "lululemon官方旗舰店", "price": 850, "raw_query": "lululemon Groove 亚洲版 女士喇叭裤", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=953764112086", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=953764112086", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=953764112086", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=953764112086", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c04_t2.webp", "label": "lululemon Groove", "price": 850, "url": "https://detail.tmall.com/item.htm?id=953764112086", "scheme": "taobao://item.taobao.com/item.htm?id=953764112086", "included": true}]}]}, {"num": "06", "short_cat": "美利奴羊毛高筒滑雪袜", "preset_idx": [0, 1, 2], "sweet_idx": 0, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬美利奴袜", "fn": "迪卡侬 美利奴羊毛压缩保暖高筒专业滑雪袜", "sz": "35-38 码 · 高筒胫骨毛圈缓震（单双价）", "sp": "迪卡侬官方旗舰店", "price": 80, "raw_query": "迪卡侬旗舰店 美利奴羊毛 滑雪袜 女", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=831258446834", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=831258446834", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=831258446834", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=831258446834", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c06_t0.webp", "label": "迪卡侬美利奴袜", "price": 80, "url": "https://detail.tmall.com/item.htm?id=831258446834", "scheme": "taobao://item.taobao.com/item.htm?id=831258446834", "included": true}]}, {"tg": 1, "tier_name": "进阶", "sb": "伯希和美利奴袜", "fn": "伯希和 美利奴羊毛缓震保暖户外滑雪长袜", "sz": "女款均码（35-39）· 灰白拼色高筒（单双秒杀价）", "sp": "伯希和官方旗舰店", "price": 59, "raw_query": "伯希和官方旗舰店 美利奴羊毛 保暖袜 女", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=976931399379", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=976931399379", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=976931399379", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=976931399379", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c06_t1.webp", "label": "伯希和美利奴袜", "price": 59, "url": "https://detail.tmall.com/item.htm?id=976931399379", "scheme": "taobao://item.taobao.com/item.htm?id=976931399379", "included": true}]}, {"tg": 2, "tier_name": "旗舰", "sb": "Smartwool 滑雪袜", "fn": "Smartwool PhD Ski 美利奴羊毛及膝滑雪长袜", "sz": "女款 S/M（35-38 码）· 山脉印花 / 分区缓震（单双价）", "sp": "11年北美户外正品老店", "price": 138, "raw_query": "Smartwool PhD Ski 美利奴羊毛 滑雪袜", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=1109139196578", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1109139196578", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=1109139196578", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=1109139196578", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c06_t2.webp", "label": "Smartwool 滑雪袜", "price": 138, "url": "https://item.taobao.com/item.htm?id=1109139196578", "scheme": "taobao://item.taobao.com/item.htm?id=1109139196578", "included": true}]}]}, {"num": "07", "short_cat": "高颜值防滑雪地靴（9款）", "preset_idx": [0, 3, 6], "sweet_idx": 3, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬毛领系带靴", "fn": "迪卡侬 SH500 奶油燕麦毛领系带防水雪地靴", "sz": "拍大 1 码（37/38）· 奶油燕麦白 + 羊毛毡毛领止滑底", "sp": "迪卡侬官方旗舰店", "price": 350, "raw_query": "迪卡侬旗舰店 防水保暖 雪地靴 女 ODSW", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=624480156452", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=624480156452", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=624480156452", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=624480156452", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "boot_0.webp", "label": "迪卡侬毛领系带靴", "price": 350, "url": "https://detail.tmall.com/item.htm?id=624480156452", "scheme": "taobao://item.taobao.com/item.htm?id=624480156452", "included": true}]}, {"tg": 0, "tier_name": "入门", "sb": "斯凯奇奶茶雪饼靴", "fn": "斯凯奇 燕麦奶茶轻弹厚底保暖面包雪地靴", "sz": "拍大 1 码（37/38）· 燕麦奶茶泡芙面 + 轻弹锯齿厚底", "sp": "skechers官方旗舰店", "price": 319, "raw_query": "斯凯奇官方旗舰店 厚底 雪地靴 面包靴 女", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=827314905352", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=827314905352", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=827314905352", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=827314905352", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "boot_1.webp", "label": "斯凯奇奶茶雪饼靴", "price": 319, "url": "https://detail.tmall.com/item.htm?id=827314905352", "scheme": "taobao://item.taobao.com/item.htm?id=827314905352", "included": true}]}, {"tg": 0, "tier_name": "入门", "sb": "Rockfish 甜妹毛靴", "fn": "Rockfish 韩国直邮蓬松毛绒厚底翻毛雪地短靴", "sz": "拍大 1 码（37/38）· 栗棕牛反绒 + 奶油白蓬松毛领", "sp": "韩国首尔正品直邮店", "price": 459, "raw_query": "Rockfish 蓬松毛绒 短筒 厚底 雪地靴 韩国直邮", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=994600322213", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=994600322213", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=994600322213", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=994600322213", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "boot_2.webp", "label": "Rockfish 甜妹毛靴", "price": 459, "url": "https://item.taobao.com/item.htm?id=994600322213", "scheme": "taobao://item.taobao.com/item.htm?id=994600322213", "included": true}]}, {"tg": 1, "tier_name": "进阶", "sb": "哥伦比亚奶茶系带", "fn": "Columbia Moritza 燕麦奶茶毛领系带防水冬靴", "sz": "拍大 1 码（37.5/38）· 燕麦奶茶热反射防水", "sp": "天猫户外品牌专营店", "price": 539, "raw_query": "哥伦比亚 BL9165 雪地靴 女 保暖冬靴", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=842512913555", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=842512913555", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=842512913555", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=842512913555", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "boot_3.webp", "label": "哥伦比亚奶茶系带", "price": 539, "url": "https://detail.tmall.com/item.htm?id=842512913555", "scheme": "taobao://item.taobao.com/item.htm?id=842512913555", "included": true}]}, {"tg": 1, "tier_name": "进阶", "sb": "迈乐奶茶山系短靴", "fn": "Merrell 迈乐 Moab 3 Mid WP 燕麦沙色防水短靴", "sz": "拍大 1 码（37.5/38）· 燕麦奶茶沙色 + 防滑橡胶大底", "sp": "运动户外正品老店", "price": 648, "raw_query": "MERRELL迈乐 MOAB3 MID WP 防水徒步登山鞋", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=1086053261663", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1086053261663", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=1086053261663", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=1086053261663", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "boot_4.webp", "label": "迈乐奶茶山系短靴", "price": 648, "url": "https://item.taobao.com/item.htm?id=1086053261663", "scheme": "taobao://item.taobao.com/item.htm?id=1086053261663", "included": true}]}, {"tg": 1, "tier_name": "进阶", "sb": "UGG 5cm真厚底", "fn": "UGG Classic Ultra Mini Platform 厚底超短筒", "sz": "拍大 1 码（37/38）· 经典栗色 5cm 厚底短筒", "sp": "淘宝全球购球鞋现货店", "price": 715, "raw_query": "UGG 1135092 厚底 短筒 雪地靴 栗色", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=1101333194103", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1101333194103", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=1101333194103", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=1101333194103", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "boot_5.webp", "label": "UGG 5cm真厚底", "price": 715, "url": "https://item.taobao.com/item.htm?id=1101333194103", "scheme": "taobao://item.taobao.com/item.htm?id=1101333194103", "included": true}]}, {"tg": 2, "tier_name": "旗舰", "sb": "SOREL 奶油波浪底", "fn": "SOREL Kinetic Impact Nxt 奶油波浪底防水靴", "sz": "拍大 1 码（37.5/38）· 奶油泡芙波浪锯齿底", "sp": "北美正品海淘现货店", "price": 928, "raw_query": "SOREL Kinetic Impact Nxt Mid Waterproof 雪地靴", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=1105017819542", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1105017819542", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=1105017819542", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=1105017819542", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "boot_6.webp", "label": "SOREL 奶油波浪底", "price": 928, "url": "https://item.taobao.com/item.htm?id=1105017819542", "scheme": "taobao://item.taobao.com/item.htm?id=1105017819542", "included": true}]}, {"tg": 2, "tier_name": "旗舰", "sb": "SOREL ONA绒领靴", "fn": "SOREL ONA AVE Alpine 奶油绒领系带防水靴", "sz": "拍大 1 码（37.5/38）· 奶油防水麂皮锯齿底", "sp": "天猫国际官方自营", "price": 1305, "raw_query": "天猫国际自营 SOREL ONA AVE ALPINE PLUS WP", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=1104133058188", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1104133058188", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=1104133058188", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=1104133058188", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "boot_7.webp", "label": "SOREL ONA绒领靴", "price": 1305, "url": "https://detail.tmall.com/item.htm?id=1104133058188", "scheme": "taobao://item.taobao.com/item.htm?id=1104133058188", "included": true}]}, {"tg": 2, "tier_name": "旗舰", "sb": "HOKA 奶茶黄金底", "fn": "HOKA Kaha 2 Low GTX 燕麦奶茶防水徒步鞋", "sz": "拍大 1 码（37.5/38）· 燕麦奶茶 Vibram 底", "sp": "天猫百亿补贴品牌优选", "price": 869, "raw_query": "HOKA KAHA2 低帮 GTX 1130530 燕麦色", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=684678981130", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=684678981130", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=684678981130", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=684678981130", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "boot_8.webp", "label": "HOKA 奶茶黄金底", "price": 869, "url": "https://detail.tmall.com/item.htm?id=684678981130", "scheme": "taobao://item.taobao.com/item.htm?id=684678981130", "included": true}]}]}, {"num": "08", "short_cat": "奶茶/奶白轻量头盔", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 PST500盔", "fn": "迪卡侬 PST 500 女款哑光奶白轻量滑雪头盔", "sz": "S 码（52-55cm）· 哑光奶油白 / 燕麦白旋钮调节", "sp": "迪卡侬官方旗舰店", "price": 250, "raw_query": "迪卡侬旗舰店 滑雪头盔 白色 WWWT", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=983874649046", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=983874649046", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=983874649046", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=983874649046", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c07_t0.webp", "label": "迪卡侬 PST500盔", "price": 250, "url": "https://detail.tmall.com/item.htm?id=983874649046", "scheme": "taobao://item.taobao.com/item.htm?id=983874649046", "included": true}]}, {"tg": 1, "tier_name": "进阶", "sb": "GIRO Avera 女盔", "fn": "GIRO Avera MIPS 亚洲版女款哑光白滑雪头盔", "sz": "S 码（52-55.5cm）· 25/26款亚洲版哑光珍珠白", "sp": "19年户外雪具老店", "price": 958, "raw_query": "GIRO AVERA MIPS 女款 亚洲版 滑雪头盔", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=986967237911", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=986967237911", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=986967237911", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=986967237911", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c07_t1.webp", "label": "GIRO Avera 女盔", "price": 958, "url": "https://item.taobao.com/item.htm?id=986967237911", "scheme": "taobao://item.taobao.com/item.htm?id=986967237911", "included": true}]}, {"tg": 2, "tier_name": "旗舰", "sb": "Anon MIPS 磁吸盔", "fn": "BURTON Anon Rodan MIPS 哑光奶白磁吸扣头盔", "sz": "S 码（52-55cm）· 哑光奶白磁吸扣 + BOA", "sp": "BURTON官方旗舰店", "price": 1598, "raw_query": "BURTON官方 ANON RODAN MIPS 滑雪头盔", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=949808119848", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=949808119848", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=949808119848", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=949808119848", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c07_t2.webp", "label": "Anon MIPS 磁吸盔", "price": 1598, "url": "https://detail.tmall.com/item.htm?id=949808119848", "scheme": "taobao://item.taobao.com/item.htm?id=949808119848", "included": true}]}]}, {"num": "09", "short_cat": "白框香槟金大框防雾雪镜", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬 G500雪镜", "fn": "迪卡侬 WEDZE 防雾可卡近视双层柱面滑雪镜", "sz": "成人 S/M · 纯白框防雾双层镜片（支持内戴近视镜）", "sp": "迪卡侬官方旗舰店", "price": 300, "raw_query": "迪卡侬旗舰店 WEDZE 滑雪镜 防雾 可戴近视镜", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=537451935311", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=537451935311", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=537451935311", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=537451935311", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c08_t0.webp", "label": "迪卡侬 G500雪镜", "price": 300, "url": "https://detail.tmall.com/item.htm?id=537451935311", "scheme": "taobao://item.taobao.com/item.htm?id=537451935311", "included": true}]}, {"tg": 1, "tier_name": "进阶", "sb": "Oakley 白框雪镜", "fn": "Oakley Line Miner M 7093 谱锐智防雾滑雪镜", "sz": "M 号黄金尺寸 · 白带框 + Prizm 高对比度防雾柱面片", "sp": "天猫国际官方自营", "price": 575, "raw_query": "天猫国际自营 Oakley 7093 Line Miner M 滑雪镜", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=1104112884413", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1104112884413", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=1104112884413", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=1104112884413", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c08_t1.webp", "label": "Oakley 白框雪镜", "price": 575, "url": "https://detail.tmall.com/item.htm?id=1104112884413", "scheme": "taobao://item.taobao.com/item.htm?id=1104112884413", "included": true}]}, {"tg": 2, "tier_name": "旗舰", "sb": "Anon WM3 磁吸镜", "fn": "BURTON Anon WM3 亚洲版女款磁吸换片滑雪镜", "sz": "女款亚洲版 · 柱面大视野磁吸双镜片 + 赠 MFI 磁吸护脸", "sp": "BURTON官方旗舰店", "price": 1299, "raw_query": "BURTON官方 女士 ANON WM3 亚洲版 滑雪镜", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=739235999188", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=739235999188", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=739235999188", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=739235999188", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c08_t2.webp", "label": "Anon WM3 磁吸镜", "price": 1299, "url": "https://detail.tmall.com/item.htm?id=739235999188", "scheme": "taobao://item.taobao.com/item.htm?id=739235999188", "included": true}]}]}, {"num": "10", "short_cat": "V脸护脸 & 针织帽巾", "preset_idx": [0, 1, 2], "sweet_idx": 0, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "连帽围巾+羊毛护脸", "fn": "奶白巴拉克拉法针织连帽围巾 + 迪卡侬羊毛护脸", "sz": "女款均码 · 奶白连帽围巾 ¥44 + 迪卡侬美利奴护脸 ¥60", "sp": "真蔚旗舰店 + 迪卡侬官旗", "price": 104, "raw_query": "巴拉克拉法帽 针织 连帽围巾 女 奶白", "raw_query_2": "decathlon_mask", "share_text": "https://detail.tmall.com/item.htm?id=856471821814", "share_text_2": "https://detail.tmall.com/item.htm?id=979321323772", "app_scheme": "taobao://item.taobao.com/item.htm?id=856471821814", "app_scheme_2": "taobao://item.taobao.com/item.htm?id=979321323772", "m_h5_url": "https://detail.tmall.com/item.htm?id=856471821814", "m_h5_url_2": "https://detail.tmall.com/item.htm?id=979321323772", "pc_url": "https://detail.tmall.com/item.htm?id=856471821814", "pc_url_2": "https://detail.tmall.com/item.htm?id=979321323772", "exact_id": true, "exact_id_2": true, "q1_label": "🚀 连帽围巾 ¥44", "q2_label": "🚀 羊毛护脸 ¥60", "sum_both": true, "is_kit_bundle": false, "links": [{"key": "c09_t0.webp", "label": "连帽围巾 ¥44", "price": 0, "url": "https://detail.tmall.com/item.htm?id=856471821814", "scheme": "taobao://item.taobao.com/item.htm?id=856471821814", "included": true}, {"key": "decathlon_mask", "label": "羊毛护脸 ¥60", "price": 0, "url": "https://detail.tmall.com/item.htm?id=979321323772", "scheme": "taobao://item.taobao.com/item.htm?id=979321323772", "included": true}]}, {"tg": 1, "tier_name": "进阶", "sb": "始祖鸟帽+羊毛护脸", "fn": "始祖鸟 Bird Head 羊毛冷帽 + 迪卡侬美利奴护脸", "sz": "Bird Head 冷帽 ¥450 + 美利奴护脸 ¥60", "sp": "天猫正品店 + 迪卡侬官旗", "price": 510, "raw_query": "始祖鸟 BIRD HEAD TOQUE 绒线帽 冷帽", "raw_query_2": "decathlon_mask", "share_text": "https://detail.tmall.com/item.htm?id=1059195651592", "share_text_2": "https://detail.tmall.com/item.htm?id=979321323772", "app_scheme": "taobao://item.taobao.com/item.htm?id=1059195651592", "app_scheme_2": "taobao://item.taobao.com/item.htm?id=979321323772", "m_h5_url": "https://detail.tmall.com/item.htm?id=1059195651592", "m_h5_url_2": "https://detail.tmall.com/item.htm?id=979321323772", "pc_url": "https://detail.tmall.com/item.htm?id=1059195651592", "pc_url_2": "https://detail.tmall.com/item.htm?id=979321323772", "exact_id": true, "exact_id_2": true, "q1_label": "🚀 始祖鸟帽 ¥450", "q2_label": "🚀 羊毛护脸 ¥60", "sum_both": true, "is_kit_bundle": false, "links": [{"key": "c09_t1.webp", "label": "始祖鸟帽 ¥450", "price": 0, "url": "https://detail.tmall.com/item.htm?id=1059195651592", "scheme": "taobao://item.taobao.com/item.htm?id=1059195651592", "included": true}, {"key": "decathlon_mask", "label": "羊毛护脸 ¥60", "price": 0, "url": "https://detail.tmall.com/item.htm?id=979321323772", "scheme": "taobao://item.taobao.com/item.htm?id=979321323772", "included": true}]}, {"tg": 2, "tier_name": "旗舰", "sb": "Acne 格纹流苏围巾", "fn": "Acne Studios 羊驼毛/马海毛彩虹格纹流苏围巾", "sz": "经典宽幅格纹 · 冰蓝奶白 / 粉蓝柔和格纹多色可选", "sp": "欧洲买手代购现货店", "price": 1009, "raw_query": "Acne Studios 羊驼毛 马海毛 格纹 流苏围巾", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=1081020569813", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1081020569813", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=1081020569813", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=1081020569813", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c09_t2.webp", "label": "Acne 格纹流苏围巾", "price": 1009, "url": "https://item.taobao.com/item.htm?id=1081020569813", "scheme": "taobao://item.taobao.com/item.htm?id=1081020569813", "included": true}]}]}, {"num": "11", "short_cat": "奶白防水滑雪手套", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "迪卡侬防水手套", "fn": "迪卡侬 女款奶白拼色防水保暖带腕绳滑雪手套", "sz": "女款 S 码 · 浅粉白/灰白防水保暖 + 自带防丢腕绳", "sp": "迪卡侬官方旗舰店", "price": 150, "raw_query": "迪卡侬旗舰店 滑雪手套 防水 防丢绳 女", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=819886859536", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=819886859536", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=819886859536", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=819886859536", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c10_t0.webp", "label": "迪卡侬防水手套", "price": 150, "url": "https://detail.tmall.com/item.htm?id=819886859536", "scheme": "taobao://item.taobao.com/item.htm?id=819886859536", "included": true}]}, {"tg": 1, "tier_name": "进阶", "sb": "Burton 奶白闷指", "fn": "Burton GORE-TEX Under Mitt 奶白闷指手套", "sz": "女款 S 码 · 奶油纯白闷指外层（含可拆触屏抓绒内胆）", "sp": "12年专业雪具折扣老店", "price": 265, "raw_query": "Burton GORE-TEX Under Mitten 滑雪手焖子", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=742814273265", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=742814273265", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=742814273265", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=742814273265", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c10_t1.webp", "label": "Burton 奶白闷指", "price": 265, "url": "https://item.taobao.com/item.htm?id=742814273265", "scheme": "taobao://item.taobao.com/item.htm?id=742814273265", "included": true}]}, {"tg": 2, "tier_name": "旗舰", "sb": "Hestra 奶白小羊皮", "fn": "Hestra Leather Box 奶白小羊皮连指滑雪手套", "sz": "女款 6~7 码 · 奶油白柔韧小羊皮 + 可拆抓绒毛内胆", "sp": "15年瑞典直购老店", "price": 699, "raw_query": "瑞典代购 Hestra Leather Box 连指羊皮滑雪手套", "raw_query_2": "", "share_text": "https://item.taobao.com/item.htm?id=1083380837584", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1083380837584", "app_scheme_2": "", "m_h5_url": "https://item.taobao.com/item.htm?id=1083380837584", "m_h5_url_2": "", "pc_url": "https://item.taobao.com/item.htm?id=1083380837584", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c10_t2.webp", "label": "Hestra 奶白小羊皮", "price": 699, "url": "https://item.taobao.com/item.htm?id=1083380837584", "scheme": "taobao://item.taobao.com/item.htm?id=1083380837584", "included": true}]}]}, {"num": "12", "short_cat": "超薄无痕隐形护臀护膝", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "GOSKI 内穿护具套", "fn": "GOSKI 山海内穿硅胶吸能隐形护臀护膝套装", "sz": "女款 S 码 · 内穿防摔硅胶护臀裤 + 护膝组合套装", "sp": "GOSKI天猫旗舰店", "price": 192, "raw_query": "GOSKI 山海 滑雪 硅胶 内穿 护臀护膝套装", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=640277609119", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=640277609119", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=640277609119", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=640277609119", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c11_t0.webp", "label": "GOSKI 内穿护具套", "price": 192, "url": "https://detail.tmall.com/item.htm?id=640277609119", "scheme": "taobao://item.taobao.com/item.htm?id=640277609119", "included": true}]}, {"tg": 1, "tier_name": "进阶", "sb": "PROPRO 一体护具裤", "fn": "PROPRO 内穿隐形护臀护膝护大腿一体防摔长裤", "sz": "女款 S 码 · 护臀+护膝+护大腿一体贴身内穿长裤", "sp": "propro天猫旗舰店", "price": 168, "raw_query": "PROPRO 运动护臀护膝一体裤 内穿 滑雪", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=1103399883557", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=1103399883557", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=1103399883557", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=1103399883557", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c11_t1.webp", "label": "PROPRO 一体护具裤", "price": 168, "url": "https://detail.tmall.com/item.htm?id=1103399883557", "scheme": "taobao://item.taobao.com/item.htm?id=1103399883557", "included": true}]}, {"tg": 2, "tier_name": "旗舰", "sb": "铠武者 XRD 护臀裤", "fn": "铠武者 Poron XRD 内穿专业隐形长护臀护膝裤", "sz": "女款 XS/S 码 · 双层 XRD 分子吸能长款护臀护膝一体裤", "sp": "42滑雪天猫旗舰店", "price": 1058, "raw_query": "铠武者 XRD 滑雪护具 内穿 长护臀裤", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=540719848809", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=540719848809", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=540719848809", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=540719848809", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": false, "links": [{"key": "c11_t2.webp", "label": "铠武者 XRD 护臀裤", "price": 1058, "url": "https://detail.tmall.com/item.htm?id=540719848809", "scheme": "taobao://item.taobao.com/item.htm?id=540719848809", "included": true}]}]}, {"num": "13", "short_cat": "雪场极寒贴心小物包", "preset_idx": [0, 1, 2], "sweet_idx": 1, "tiers": [{"tg": 0, "tier_name": "入门", "sb": "基础暖贴冰爪 5件包", "fn": "分部位暖足/手机/腰腹贴 + 曼秀雷敦唇膏 + 冰爪", "sz": "含 5 件单品独立直链 · 暖足/暖身/手机贴 + 唇膏 + 冰爪", "sp": "天猫超市 + 迪卡侬等5店", "price": 110, "raw_query": "天猫超市 小林制药 暖脚贴 12付", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=629477093673", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=629477093673", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=629477093673", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=629477093673", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": true, "links": [{"key": "c12_t0.webp", "label": "① 小林暖足贴12双", "price": 46, "url": "https://detail.tmall.com/item.htm?id=629477093673", "scheme": "taobao://item.taobao.com/item.htm?id=629477093673", "included": true}, {"key": "decathlon_warmer", "label": "② 迪卡侬随身暖贴", "price": 20, "url": "https://detail.tmall.com/item.htm?id=41357434240", "scheme": "taobao://item.taobao.com/item.htm?id=41357434240", "included": true}, {"key": "phone_mini_warmer", "label": "③ 手机防冻迷你贴", "price": 10, "url": "https://item.taobao.com/item.htm?id=989401104147", "scheme": "taobao://item.taobao.com/item.htm?id=989401104147", "included": true}, {"key": "mentholatum_lip", "label": "④ 曼秀雷敦唇膏×2", "price": 14, "url": "https://detail.tmall.com/item.htm?id=1091045563531", "scheme": "taobao://item.taobao.com/item.htm?id=1091045563531", "included": true}, {"key": "ice_cleats", "label": "⑤ 便携硅胶防滑冰爪", "price": 20, "url": "https://detail.tmall.com/item.htm?id=1068448226416", "scheme": "taobao://item.taobao.com/item.htm?id=1068448226416", "included": true}]}, {"tg": 1, "tier_name": "进阶", "sb": "小林护肤防雾 7件包", "fn": "小林暖足/暖身贴 + 安热沙 + 依泉 + 防雾护鼻冰爪", "sz": "含 7 件单品独立直链 · 均 ≤100ml 可随身登机", "sp": "小林/蔡司官旗 + 天猫补贴", "price": 206, "raw_query": "小林制药官方旗舰店 暖足贴 暖身贴", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=530875986828", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=530875986828", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=530875986828", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=530875986828", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": true, "links": [{"key": "xiaolin_foot", "label": "① 小林官旗暖足贴", "price": 51, "url": "https://detail.tmall.com/item.htm?id=530875986828", "scheme": "taobao://item.taobao.com/item.htm?id=530875986828", "included": true}, {"key": "xiaolin_body", "label": "② 小林官旗暖身贴", "price": 28, "url": "https://detail.tmall.com/item.htm?id=12410298635", "scheme": "taobao://item.taobao.com/item.htm?id=12410298635", "included": true}, {"key": "anessa_travel", "label": "③ 安热沙便携防晒", "price": 28, "url": "https://detail.tmall.com/item.htm?id=753719009835", "scheme": "taobao://item.taobao.com/item.htm?id=753719009835", "included": true}, {"key": "uriage_lip", "label": "④ 依泉防裂润唇膏", "price": 40, "url": "https://item.taobao.com/item.htm?id=1027161369986", "scheme": "taobao://item.taobao.com/item.htm?id=1027161369986", "included": true}, {"key": "zeiss_antifog", "label": "⑤ 蔡司官旗防雾巾", "price": 28, "url": "https://detail.tmall.com/item.htm?id=1057448082422", "scheme": "taobao://item.taobao.com/item.htm?id=1057448082422", "included": true}, {"key": "nasal_saline", "label": "⑥ 海盐水护鼻喷雾", "price": 11, "url": "https://detail.tmall.com/item.htm?id=637551518257", "scheme": "taobao://item.taobao.com/item.htm?id=637551518257", "included": true}, {"key": "ice_cleats", "label": "⑦ 便携硅胶防滑冰爪", "price": 20, "url": "https://detail.tmall.com/item.htm?id=1068448226416", "scheme": "taobao://item.taobao.com/item.htm?id=1068448226416", "included": true}]}, {"tg": 2, "tier_name": "旗舰", "sb": "象印杯+全套奢护 8件", "fn": "象印超轻保温杯 + 小林暖贴组 + 安热沙60ml全套", "sz": "含 8 件单品独立直链 · 超轻杯 + 暖贴护肤防静电全齐", "sp": "天猫国际自营 + 各官旗", "price": 426, "raw_query": "天猫国际自营 Zojirushi象印 超轻 保温杯", "raw_query_2": "", "share_text": "https://detail.tmall.com/item.htm?id=718780016585", "share_text_2": "", "app_scheme": "taobao://item.taobao.com/item.htm?id=718780016585", "app_scheme_2": "", "m_h5_url": "https://detail.tmall.com/item.htm?id=718780016585", "m_h5_url_2": "", "pc_url": "https://detail.tmall.com/item.htm?id=718780016585", "pc_url_2": "", "exact_id": true, "exact_id_2": false, "q1_label": "", "q2_label": "", "sum_both": false, "is_kit_bundle": true, "links": [{"key": "c12_t2.webp", "label": "① 象印超轻保温杯", "price": 159, "url": "https://detail.tmall.com/item.htm?id=718780016585", "scheme": "taobao://item.taobao.com/item.htm?id=718780016585", "included": true}, {"key": "xiaolin_foot", "label": "② 小林官旗暖足贴", "price": 51, "url": "https://detail.tmall.com/item.htm?id=530875986828", "scheme": "taobao://item.taobao.com/item.htm?id=530875986828", "included": true}, {"key": "xiaolin_body", "label": "③ 小林官旗暖身贴", "price": 28, "url": "https://detail.tmall.com/item.htm?id=12410298635", "scheme": "taobao://item.taobao.com/item.htm?id=12410298635", "included": true}, {"key": "anessa_60ml", "label": "④ 安热沙小金瓶60ml", "price": 75, "url": "https://detail.tmall.com/item.htm?id=941986742421", "scheme": "taobao://item.taobao.com/item.htm?id=941986742421", "included": true}, {"key": "uriage_lip", "label": "⑤ 依泉防裂润唇膏", "price": 40, "url": "https://item.taobao.com/item.htm?id=1027161369986", "scheme": "taobao://item.taobao.com/item.htm?id=1027161369986", "included": true}, {"key": "zeiss_antifog", "label": "⑥ 蔡司官旗防雾巾", "price": 28, "url": "https://detail.tmall.com/item.htm?id=1057448082422", "scheme": "taobao://item.taobao.com/item.htm?id=1057448082422", "included": true}, {"key": "kao_antistatic", "label": "⑦ 花王除静电喷雾", "price": 25, "url": "https://detail.tmall.com/item.htm?id=969268182737", "scheme": "taobao://item.taobao.com/item.htm?id=969268182737", "included": true}, {"key": "ice_cleats", "label": "⑧ 便携硅胶防滑冰爪", "price": 20, "url": "https://detail.tmall.com/item.htm?id=1068448226416", "scheme": "taobao://item.taobao.com/item.htm?id=1068448226416", "included": true}]}]}];
 var STORAGE_KEY = "ski_wardrobe_v17_exact";
 var ESS_KEY = "ski_essentials_v17";
 var curZoom = { cIdx: 0, tIdx: 0, magnified: false };
@@ -3801,6 +4028,73 @@ function syncCopyText(text) {
   return ok;
 }
 
+function copyRawUrl(btnEl, urlStr) {
+  var ok = syncCopyText(urlStr);
+  if (ok) {
+    if (btnEl) {
+      var orig = btnEl.getAttribute("data-orig") || btnEl.textContent;
+      btnEl.setAttribute("data-orig", orig);
+      if (btnEl.className.indexOf("copied") === -1) btnEl.className += " copied";
+      btnEl.textContent = "✅ 已复制";
+      setTimeout(function () {
+        btnEl.className = btnEl.className.replace(/\s*copied/g, "");
+        btnEl.textContent = orig;
+      }, 2200);
+    }
+    showToast("✅ 已复制该单品直链！打开手机淘宝自动弹窗");
+  } else {
+    var box = document.getElementById("tb-copy-box");
+    if (box) {
+      box.value = urlStr;
+      var modal = document.getElementById("copy-modal");
+      if (modal && modal.className.indexOf("open") === -1) modal.className += " open";
+      setTimeout(function () { box.focus(); box.select(); }, 60);
+    }
+  }
+}
+
+function copyKitAll(btnEl, cIdx, tIdx) {
+  var item = META[cIdx].tiers[tIdx];
+  var arr = [item.fn + "（共 " + item.links.length + " 件 · 合计 ¥" + fmtNum(item.price) + "）"];
+  for (var i = 0; i < item.links.length; i++) {
+    var lk = item.links[i];
+    arr.push(lk.label + " ¥" + lk.price + "：" + lk.url);
+  }
+  copyRawUrl(btnEl, arr.join("\n"));
+}
+
+function openRawLink(ev, urlStr, schemeStr, labelStr) {
+  var ua = navigator.userAgent || "";
+  var isWx = /MicroMessenger/i.test(ua);
+  var isMob = /iPhone|iPad|iPod|Android|Mobile/i.test(ua);
+  syncCopyText(urlStr);
+  if (isWx) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var kwEl = document.getElementById("wx-jump-kw");
+    if (kwEl) kwEl.textContent = labelStr;
+    var h5Btn = document.getElementById("wx-jump-h5");
+    if (h5Btn) h5Btn.href = urlStr;
+    var m = document.getElementById("wx-jump-modal");
+    if (m && m.className.indexOf("open") === -1) m.className += " open";
+    return false;
+  }
+  if (isMob) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var t0 = Date.now();
+    window.location.href = schemeStr;
+    setTimeout(function () {
+      if (!document.hidden && (Date.now() - t0) < 2300) {
+        window.location.href = urlStr;
+      }
+    }, 1500);
+    return false;
+  }
+  if (ev && ev.currentTarget) {
+    ev.currentTarget.href = urlStr;
+  }
+  return true;
+}
+
 function copyTaobaoQuery(btnEl, cIdx, tIdx, which) {
   var item = META[cIdx].tiers[tIdx];
   var qText = (which === 2 && item.share_text_2) ? item.share_text_2 : item.share_text;
@@ -3913,7 +4207,16 @@ function copyShareSummary() {
     count++;
     var t = META[i].tiers[st.tier];
     total += t.price;
-    var linksOut = "   " + t.share_text + ((t.share_text_2 && t.sum_both) ? ("\n   " + t.share_text_2) : "");
+    var linksOut = "   " + t.share_text;
+    if (t.is_kit_bundle && t.links && t.links.length > 1) {
+      var kLines = [];
+      for (var k = 0; k < t.links.length; k++) {
+        kLines.push("   " + t.links[k].label + " ¥" + t.links[k].price + " → " + t.links[k].url);
+      }
+      linksOut = kLines.join("\n");
+    } else if (t.share_text_2 && t.sum_both) {
+      linksOut = "   " + t.share_text + "\n   " + t.share_text_2;
+    }
     lines.push(META[i].num + " [" + t.tier_name + "] " + t.fn + "｜" + t.sz.split("（")[0] + "｜¥" + fmtNum(t.price) + "\n" + linksOut);
   }
   lines.splice(1, 0, "💰 已选 " + count + " 项总计：¥" + fmtNum(total), "──────────");
@@ -3970,10 +4273,40 @@ function updateZoomView() {
   pickBtn.textContent = isChosen ? "✓ 当前已选搭配" : "✓ 选入当前清单";
 
   var copyBtn = document.getElementById("zoom-copy-btn");
-  copyBtn.className = "z-btn-copy";
-  copyBtn.textContent = "📋 复制";
   var jumpBtn = document.getElementById("zoom-jump-btn");
-  if (jumpBtn) jumpBtn.href = item.m_h5_url;
+  var subBox = document.getElementById("zoom-sublinks");
+  if (subBox) {
+    if (item.links && item.links.length > 1) {
+      var sHtml = [];
+      for (var k = 0; k < item.links.length; k++) {
+        var lk = item.links[k];
+        var pTxt = lk.price > 0 ? (" ¥" + lk.price) : "";
+        sHtml.push(
+          '<a class="btn-open-tb z-sub-pill" href="' + lk.url + '" target="_blank" rel="noopener"' +
+          ' data-u="' + lk.url + '" data-s="' + lk.scheme + '" data-l="' + lk.label.replace(/"/g, "") + pTxt + '"' +
+          ' onclick="return openZoomSub(event, this)">🚀 ' + lk.label + pTxt + '</a>'
+        );
+      }
+      subBox.innerHTML = sHtml.join("");
+      subBox.className = "z-sublinks show";
+      if (jumpBtn) jumpBtn.style.display = "none";
+      copyBtn.className = "z-btn-copy";
+      copyBtn.textContent = item.is_kit_bundle ? ("📋 复制全部" + item.links.length + "条直链") : "📋 复制直链";
+    } else {
+      subBox.innerHTML = "";
+      subBox.className = "z-sublinks";
+      if (jumpBtn) {
+        jumpBtn.style.display = "";
+        jumpBtn.href = item.m_h5_url;
+      }
+      copyBtn.className = "z-btn-copy";
+      copyBtn.textContent = "📋 复制";
+    }
+  }
+}
+
+function openZoomSub(ev, el) {
+  return openRawLink(ev, el.getAttribute("data-u"), el.getAttribute("data-s"), el.getAttribute("data-l"));
 }
 
 function closeZoomModal() {
@@ -4017,6 +4350,11 @@ function pickFromZoom() {
 }
 
 function copyFromZoom(btnEl) {
+  var item = META[curZoom.cIdx].tiers[curZoom.tIdx];
+  if (item.is_kit_bundle && item.links && item.links.length > 1) {
+    copyKitAll(btnEl, curZoom.cIdx, curZoom.tIdx);
+    return;
+  }
   copyTaobaoQuery(btnEl, curZoom.cIdx, curZoom.tIdx, 1);
 }
 
